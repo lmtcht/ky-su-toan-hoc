@@ -34,7 +34,7 @@ firebase: {
   projectId: "ky-su-toan-hoc",
   appId: "1:...:web:..."
 },
-adminEmail: "thay.lop10@gmail.com",          // trùng với email trong firestore.rules
+adminEmailSha256: "…",                      // mã SHA-256 của email quản trị (không ghi email thật lên trang công khai)
 ```
 Đưa lên GitHub (commit vào `main`). Các khóa này được phép công khai; dữ liệu được bảo vệ bằng `firestore.rules`.
 

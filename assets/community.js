@@ -12,14 +12,16 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const math = el => window.KS ? window.KS.math(el) : null;
 const configured = !!(CFG.firebase && CFG.firebase.apiKey);
-const ADMIN = String(CFG.adminEmail || "").trim().toLowerCase();
+const ADMIN_HASH = String(CFG.adminEmailSha256 || "").trim().toLowerCase();
 const MAX_LEN = 3000;
 
 let fb = null;                 // các hàm Firebase sau khi tải
 let auth, db, app;
-const S = { user: null, member: null, ready: false, failed: false, unsub: null, post: null };
+const S = { user: null, admin: false, member: null, ready: false, failed: false, unsub: null, post: null };
 
-const isAdmin = () => !!(S.user && ADMIN && (S.user.email || "").toLowerCase() === ADMIN);
+const isAdmin = () => !!(S.user && S.admin);
+const sha256 = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))]
+  .map(b => b.toString(16).padStart(2, "0")).join("");
 const canUse = () => !!(S.member && S.member.active);
 const toEmail = u => (u = u.trim().toLowerCase()).includes("@") ? u : `${u}@${CFG.userDomain}`;
 const MSG = {
@@ -397,8 +399,9 @@ if (configured) {
   try {
     await loadFirebase();
     fb.onAuthStateChanged(auth, async user => {
-      S.user = user; S.member = null;
+      S.user = user; S.member = null; S.admin = false;
       if (user) {
+        S.admin = !!ADMIN_HASH && (await sha256((user.email || "").toLowerCase())) === ADMIN_HASH;
         try { S.member = await loadMember(user); }
         catch (err) { console.warn("Không đọc được hồ sơ thành viên:", err); }
       }

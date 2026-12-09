@@ -8,8 +8,10 @@ export default {
     projectId: "ky-su-toan-hoc",
     appId: "1:840935349277:web:370d02bd45df79fb863af4"
   },
-  /* Email tài khoản quản trị của thầy (chữ thường), phải trùng với email trong firestore.rules */
-  adminEmail: "",
+  /* Mã SHA-256 của email quản trị (chữ thường), để không lộ email trên trang công khai.
+     Email này phải trùng với email trong firestore.rules trên Firebase Console.
+     Đổi email quản trị: tính lại mã, ví dụ trên Git Bash: printf '%s' 'email@vd.vn' | sha256sum */
+  adminEmailSha256: "c0b52ff5174813b58806c1c1bfa41f984e09869c8512f900733b5e46612b471d",
   /* Học sinh đăng nhập bằng tên ngắn (vd: hs01); trang tự ghép thành hs01@<userDomain> cho Firebase.
      Đổi giá trị này sau khi đã tạo tài khoản sẽ làm các tài khoản cũ không đăng nhập được. */
   userDomain: "lop10.kysutoanhoc.vn",
