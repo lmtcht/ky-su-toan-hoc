@@ -519,3 +519,15 @@ label.sol-attach input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .pz-hint summary{color:#7fd3db}
 .pz-hint div{font-size:15px;margin-top:6px}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+
+/* phiếu bài tập nhiều bài */
+.ws-sub{font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+ol.ws{counter-reset:bai;list-style:none;padding:0;margin:0}
+ol.ws>li{counter-increment:bai;padding:12px 0;border-top:1px dashed var(--line)}
+ol.ws>li:first-child{border-top:0}
+ol.ws>li::before{content:"Bài " counter(bai) ". ";font:700 15px var(--sans);color:var(--teal)}
+ol.ws-p{list-style:lower-alpha;margin:6px 0 0;padding-left:1.6em}
+ol.ws-p>li{margin:3px 0;padding-left:2px}
+ol.ws-p>li::marker{font-weight:600;content:counter(list-item, lower-alpha) ") "}
+.dl-row{display:flex;gap:10px;flex-wrap:wrap}
+@media print{ol.ws>li{break-inside:avoid}.dl-row{display:none}}

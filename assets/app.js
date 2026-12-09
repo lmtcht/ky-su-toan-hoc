@@ -58,7 +58,7 @@
   let toolsLoading = null;
   const toolsReady = () => typeof TOOLS !== "undefined";
   const loadTools = () => toolsLoading || (toolsLoading = new Promise((ok, no) => {
-    const sc = document.createElement("script"); sc.src = "assets/tools.js?v=3";
+    const sc = document.createElement("script"); sc.src = "assets/tools.js?v=4";
     sc.onload = ok; sc.onerror = () => { toolsLoading = null; no(new Error("Không tải được assets/tools.js")); };
     document.head.appendChild(sc);
   }));
@@ -204,9 +204,10 @@
         <div class="meta">${fmtDate(p.date)} ${tags(p)}<span class="tag lvl">${p.level}</span></div>
         <h2 class="page-title">${p.title}</h2>
         <div class="box">${p.problem}</div>
-        ${p.pdf ? `<p><a class="btn" href="${esc(p.pdf)}" target="_blank" rel="noopener">Mở file PDF ↗</a></p>` : ""}
+        ${p.pdf || p.tex ? `<p class="dl-row">${p.pdf ? `<a class="btn" href="${esc(p.pdf)}" target="_blank" rel="noopener">Mở file PDF ↗</a>` : ""}
+          ${p.tex ? `<a class="btn ghost" href="${esc(p.tex)}" download>Tải mã LaTeX (.tex)</a>` : ""}</p>` : ""}
         ${p.exam ? `<p><button class="btn" data-exam="${p.exam}">Vào phòng thi ↗</button></p>` : ""}
-        ${p.hint ? `<details><summary>Gợi ý</summary><div class="box hint">${p.hint}</div></details>` : ""}
+        ${p.hint ? `<details><summary>${p.solution ? "Gợi ý" : "Gợi ý · Bổ đề cần nhớ"}</summary><div class="box hint">${p.hint}</div></details>` : ""}
         ${p.solution ? `<details><summary>Lời giải</summary><div>${p.solution}</div></details>` : ""}
         <button class="btn ${done ? "ghost" : ""}" data-mark="${p.id}">${done ? "✓ Đã giải — bỏ đánh dấu" : "Đánh dấu đã giải"}</button>
       </article>
