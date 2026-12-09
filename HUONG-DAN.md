@@ -63,27 +63,28 @@ Mã nằm trong `assets/tools.js`, mở tại `index.html#tool`:
 - **LaTeX-OCR** (`#tool-ocr`): cần máy chủ / dịch vụ OCR nên hiện chỉ là thẻ "Sắp có".
 
 ## 5. Câu đố trong tuần & nhận "Gửi lời giải của bạn"
-**Câu hỏi:** hai kho trong `assets/data.js`: `PUZZLES` (THCS) và `PUZZLES_OLYMPIC` (THPT/Olympic, tab "Olympic").
-Kho nào rỗng thì tab đó tự ẩn; cả hai rỗng thì ô "Câu đố trong tuần" ẩn.
+**Tự động mỗi tuần, lấy từ bài viết của bạn:** mỗi thứ Hai, trang tự chọn ngẫu nhiên một câu cho mỗi tab:
+- **THCS**: một bài trong các bài viết chuyên mục Toán Chuyên (mỗi bài trong phiếu `<ol class="ws">` là một câu;
+  bỏ qua chủ đề Luyện Đề và Trắc Nghiệm).
+- **Olympic (THPT)**: một bài trong các bài viết chuyên mục Olympic.
 
-**Tự động mỗi tuần:** mỗi thứ Hai, trang tự chọn ngẫu nhiên một câu trong mỗi kho. Câu được giữ nguyên cả tuần
-(mọi học sinh thấy cùng một câu) và không lặp lại cho tới khi đã dùng hết kho, sau đó xáo lại vòng mới.
-Không cần chạy lệnh hay máy chủ nào, chỉ cần thêm câu vào kho.
+Câu được giữ nguyên cả tuần (mọi học sinh thấy cùng một câu), không lặp lại cho tới khi đã dùng hết, sau đó bắt đầu
+vòng mới. Bài viết đăng giữa tuần được đưa vào bốc thăm **từ thứ Hai tuần sau**, nên câu của tuần đang chạy không bị đổi.
+Dưới đề có dòng "Chủ đề · Trích từ Bài n, <tên bài viết>" dẫn về bài gốc.
+Không muốn lấy một bài viết làm câu đố: thêm `puzzle: false` vào bài viết đó.
 
-**Thêm câu vào kho:** chép mẫu dưới đây vào trong dấu `[ ... ]` của `PUZZLES` hoặc `PUZZLES_OLYMPIC`
-(mỗi câu cách nhau bởi dấu phẩy), công thức viết như LaTeX trong `$...$`:
+**Kho riêng (tuỳ chọn):** muốn đưa thêm câu không nằm trong bài viết nào, chép mẫu dưới đây vào `PUZZLES` (THCS)
+hoặc `PUZZLES_OLYMPIC` (THPT) trong `assets/data.js`:
 
 ```js
-{ topic: "Số học",
+{ date: "2026-12-14", topic: "Số Học",
   q: R`Đề bài, công thức trong $...$. Nhiều ý thì dùng <ol type="a"><li>Ý a</li><li>Ý b</li></ol>`,
   hint: R`Gợi ý (cho bài chứng minh).` },
 ```
 
-- `topic`: chủ đề (Đại số, Số học, Hình học, Tổ hợp…), hiện ngay trên đề bài.
+- `date`: ngày đưa vào kho; câu được bốc từ thứ Hai đầu tiên kể từ ngày này (đặt ngày thứ Hai để dùng ngay tuần đó). `topic`: chủ đề.
 - `hint`: gợi ý thu gọn, học sinh bấm mới mở. Có thể bỏ.
 - Câu có đáp số dạng số: thêm `a: "29"` (hiện ô kiểm tra đáp số) và `why: R`...`` (giải thích khi đúng).
-- Lưu ý: số câu trong kho thay đổi thì thứ tự xáo cũng đổi, nên câu của tuần đang chạy có thể đổi theo.
-  Nên thêm câu vào cuối tuần (Chủ Nhật) hoặc sáng thứ Hai.
 
 **Nhận lời giải về email (làm một lần, khoảng 2 phút):**
 1. Mở `assets/data.js`, điền email của bạn: `solution: { email: "ten-ban@gmail.com", endpoint: "" }`.
@@ -101,7 +102,7 @@ Nếu đã có Formspree / Google Apps Script, điền vào `endpoint` thay cho 
 - `SITE.exams`: ngày thi để đếm ngược.
 - `SITE.sample = false` sau khi đã xóa hết bài mẫu (ẩn dòng "Đang hiển thị bài mẫu").
 - `SERIES`: các link chuỗi bài màu xanh ở thanh bên.  `CATEGORIES`: chuyên mục lớn và chủ đề con.
-- `PUZZLES`, `PUZZLES_OLYMPIC`: kho câu đố tuần (xem mục 5).  `EXAMS`: đề trong phòng thi thử.
+- `PUZZLES`, `PUZZLES_OLYMPIC`: kho câu đố riêng, bổ sung cho câu lấy từ bài viết (xem mục 5).  `EXAMS`: đề trong phòng thi thử.
 
 ## 7. Lưu ý khi cập nhật
 - **Tăng số phiên bản** `?v=2` → `?v=3` trong `index.html` (và `tools.js?v=` trong `assets/app.js`) mỗi khi sửa CSS/JS,
