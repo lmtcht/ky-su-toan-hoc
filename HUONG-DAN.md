@@ -113,3 +113,6 @@ Nếu đã có Formspree / Google Apps Script, điền vào `endpoint` thay cho 
 
 ## 8. Đưa lên mạng
 Tải cả thư mục lên GitHub Pages / Netlify / Vercel (trang tĩnh, không cần server).
+
+## 9. Đăng nhập và bình luận cho lớp
+Học sinh đăng nhập bằng tài khoản thầy cấp và bình luận dưới mỗi bài viết. Cách cài đặt (một lần, khoảng 15 phút) và cách cấp tài khoản: xem `HUONG-DAN-BINH-LUAN.md`.
