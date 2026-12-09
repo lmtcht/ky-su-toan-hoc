@@ -531,3 +531,9 @@ ol.ws-p>li{margin:3px 0;padding-left:2px}
 ol.ws-p>li::marker{font-weight:600;content:counter(list-item, lower-alpha) ") "}
 .dl-row{display:flex;gap:10px;flex-wrap:wrap}
 @media print{ol.ws>li{break-inside:avoid}.dl-row{display:none}}
+/* lộ trình: Phần I / Phần II */
+.rm-part{grid-column:1/-1;font:700 15px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a08240;
+  border-bottom:2px solid #cfae6c;padding-bottom:6px;margin:36px 0 4px}
+.toc .rm-part{margin:18px 0 4px}
+.rm-soon{grid-column:1/-1;font:13px var(--mono);color:var(--muted);margin:8px 0 12px}
+.mm-ch.mm-part{border:2px solid #cfae6c;font:700 14px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a08240}

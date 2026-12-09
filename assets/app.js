@@ -75,7 +75,7 @@
         `<a href="#muc-${c.id}-${t.id}" class="${(m && m.t === t) || (post && post.topic === t.id) ? "on" : ""}">${t.name} <small>${n(c.id, t.id) || ""}</small></a>`).join("")}</div>` : ""}`
     ).join("") + toolNav(route);
     $("#seriesNav").innerHTML = SERIES.map(s => `<a href="#chuoi-${s.id}">${s.name}</a>`).join("") +
-      `<a href="#" data-exam="chuyen">Thi Thử 10 Chuyên</a><a href="#" data-exam="vmo">Thi Thử VMO</a>`;
+      (EXAMS.chuyen ? `<a href="#" data-exam="chuyen">Thi Thử 10 Chuyên</a>` : "") + (EXAMS.vmo ? `<a href="#" data-exam="vmo">Thi Thử VMO</a>` : "");
     $("#mobileCollect").innerHTML = COLLECTIONS.map(c => `<a href="#tuyen-tap-${c.id}">${c.name}</a>`).join('<i>•</i>');
     $("#collectLinks").innerHTML = COLLECTIONS.map(c =>
       `<a href="#tuyen-tap-${c.id}" class="${route === "tuyen-tap-" + c.id ? "on" : ""}">${c.name}</a>`).join("");
@@ -150,7 +150,7 @@
   /* ---------- TRANG CHUYÊN MỤC (thanh tab + nút chủ đề có ký hiệu) ---------- */
   const SVG_GEO = '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="10" cy="10" r="7.5"/><polygon points="8,2.8 3.8,14.3 16.5,13.8"/></svg>';
   const SVG_EXAM = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
-  const TOPIC_ICON = { "all": "\\sum", "dai-so": "P(x)", "so-hoc": "\\mathbb{Z}", "hinh-hoc": "svg:geo", "bdt": "\\ge", "to-hop": "C_n^k",
+  const TOPIC_ICON = { "all": "\\sum", "trac-nghiem": "x = ?", "dai-so": "P(x)", "so-hoc": "\\mathbb{Z}", "hinh-hoc": "svg:geo", "bdt": "\\ge", "to-hop": "C_n^k",
     "de-thi": "svg:exam", "pth": "f(x)", "giai-tich": "\\int", "lo-trinh": "\\to", "phuong-phap": "\\checkmark", "chia-se": "\\heartsuit" };
   const iconHtml = ic => ic === "svg:geo" ? SVG_GEO : ic === "svg:exam" ? SVG_EXAM
     : (window.katex ? katex.renderToString(ic, { throwOnError: false }) : esc(ic));
@@ -175,7 +175,7 @@
       chips.push(chip(x.id, x.name, x.icon || TOPIC_ICON[x.id] || "\\bullet", t === x, inCat.filter(p => p.topic === x.id).length));
     });
     const banner = RM[c.id] && !t ? `<a class="rm-banner" href="#lo-trinh-${c.id}"><span class="kicker">Lộ trình học tập</span>
-      <b>${RM[c.id].title}</b><span>${RM[c.id].chapters.length} chuyên đề · ${RM[c.id].flat.length} bài học — học theo thứ tự từ cơ bản đến nâng cao →</span></a>` : "";
+      <b>${RM[c.id].title}</b><span>${RM[c.id].chapters.filter(ch => ch.name).length} chuyên đề · ${RM[c.id].flat.length} bài học — học theo thứ tự từ cơ bản đến nâng cao →</span></a>` : "";
     return `<div class="cat-head"><h2 class="page-title">Chuyên Mục Toán Học</h2>
         <p class="quote">“Nơi lưu giữ hành trình chinh phục Toán Chuyên và Olympic — từng chuyên đề, từng bài toán.”</p></div>
       ${mainTabs("muc-" + c.id)}
@@ -224,11 +224,17 @@
   /* Đánh số module liên tục qua các chuyên đề; tạo chỉ mục bài viết → vị trí trong lộ trình */
   const RM = {};
   for (const [cat, rm] of Object.entries(typeof ROADMAPS === "object" ? ROADMAPS : {})) {
-    let mNo = 0; const flat = [];
-    rm.chapters.forEach((ch, ci) => ch.modules.forEach(m => {
-      m.no = ++mNo; m.chapter = ci;
-      m.lessons.forEach((l, li) => { l.label = `${m.no}.${li + 1}`; l.module = m; flat.push(l); });
-    }));
+    /* numbering: "chapter" → mục nhỏ đánh số lại 01, 02… trong từng chuyên đề (bài học: 3.4.1) */
+    let mNo = 0, chNo = 0; const flat = [];
+    rm.chapters.forEach((ch, ci) => {
+      if (ch.name) ch.no = ++chNo;
+      ch.modules.forEach((m, mi) => {
+        m.no = ++mNo; m.chapter = ci;
+        const byCh = rm.numbering === "chapter";
+        m.disp = pad2(byCh ? mi + 1 : m.no);
+        m.lessons.forEach((l, li) => { l.label = byCh ? `${ch.no}.${mi + 1}.${li + 1}` : `${m.no}.${li + 1}`; l.module = m; flat.push(l); });
+      });
+    });
     RM[cat] = { ...rm, flat };
   }
   const rmOfPost = (id, prefer) => {
@@ -240,6 +246,9 @@
     return null;
   };
   let pendingScroll = null;
+  /* tên chuyên đề: "Chuyên đề 1. Đại số" (có label) hoặc "Chuyên đề I · Đại số" */
+  const chTitle = (ch, ci) => ch.label ? `${ch.label}. ${ch.name}` : `Chuyên đề ${ROMAN[ci]} · ${ch.name}`;
+  const SOON = `<p class="rm-soon">Sắp cập nhật</p>`;
 
   function lessonCard(l) {
     const done = l.post && store.get("done", []).includes(l.post);
@@ -256,30 +265,33 @@
     const done = store.get("done", []);
     const ready = rm.flat.filter(l => l.post || l.exam).length, solved = rm.flat.filter(l => l.post && done.includes(l.post)).length;
     const toc = rm.chapters.map((ch, ci) => `
-      <div class="toc-ch"><h3 class="sec-title">Chuyên đề ${ROMAN[ci]} · ${ch.name}</h3>
-        ${ch.modules.map(m => `<a href="#" class="toc-row" data-scroll="m-${m.no}"><b>${pad2(m.no)}</b><span>${m.title}</span><i></i>
-          <small>${m.lessons.length} bài</small></a>`).join("")}</div>`).join("");
+      ${ch.part ? `<h3 class="rm-part">${ch.part}</h3>` : ""}
+      ${ch.name ? `<div class="toc-ch"><h3 class="sec-title">${chTitle(ch, ci)}</h3>
+        ${ch.modules.map(m => `<a href="#" class="toc-row" data-scroll="m-${m.no}"><b>${m.disp}</b><span>${m.title}</span><i></i>
+          <small>${m.lessons.length} bài</small></a>`).join("") || SOON}</div>` : ch.modules.length ? "" : SOON}`).join("");
     const detail = rm.chapters.map((ch, ci) => `
-      <h3 class="sec-title rm-ch">Chuyên đề ${ROMAN[ci]} · ${ch.name}</h3>
+      ${ch.part ? `<h3 class="rm-part">${ch.part}</h3>` : ""}
+      ${ch.name ? `<h3 class="sec-title rm-ch">${chTitle(ch, ci)}</h3>` : ""}
       ${ch.modules.map(m => `
         <section class="rm-mod" id="m-${m.no}">
-          <span class="rm-dot">${pad2(m.no)}</span>
+          <span class="rm-dot">${m.disp}</span>
           <h4>${m.title} <small>${m.lessons.filter(l => l.post && done.includes(l.post)).length}/${m.lessons.length}</small></h4>
-          <div class="lessons">${m.lessons.map(lessonCard).join("")}</div>
-        </section>`).join("")}`).join("");
+          <div class="lessons">${m.lessons.map(lessonCard).join("") || `<div class="lesson soon"><h5>Sắp cập nhật</h5></div>`}</div>
+        </section>`).join("") || SOON}`).join("");
     let side = 0;
     const mind = `<div class="mm"><div class="mm-root">Ký Sự Toán Học · ${rm.title.replace("Lộ Trình ", "")}</div>
       ${rm.chapters.map((ch, ci) => `
-        <div class="mm-ch"><small>Chuyên đề ${ROMAN[ci]}</small>${ch.name}</div>
+        ${ch.part ? `<div class="mm-ch mm-part">${ch.part}</div>` : ""}
+        ${ch.name ? `<div class="mm-ch"><small>${ch.label || "Chuyên đề " + ROMAN[ci]}</small>${ch.name}</div>` : ""}
         ${ch.modules.map(m => {
           const right = side++ % 2 === 1;
-          const leaves = `<div class="mm-leaves">${m.lessons.map(l => l.post
+          const leaves = `<div class="mm-leaves">${m.lessons.length ? "" : `<span class="mm-leaf soon">Sắp cập nhật</span>`}${m.lessons.map(l => l.post
             ? `<a href="#bai-${l.post}" class="mm-leaf${done.includes(l.post) ? " done" : ""}">${l.title}</a>`
             : l.exam ? `<a href="#" data-exam="${l.exam}" class="mm-leaf">${l.title}</a>`
             : `<span class="mm-leaf soon">${l.title}</span>`).join("")}</div>`;
           return `<div class="mm-row ${right ? "r" : "l"}" id="m-${m.no}">
             ${right ? "<div></div>" : leaves}
-            <a href="#" class="mm-node" data-view="detail" data-scroll="m-${m.no}"><small>${pad2(m.no)}</small>${m.title}</a>
+            <a href="#" class="mm-node" data-view="detail" data-scroll="m-${m.no}"><small>${m.disp}</small>${m.title}</a>
             ${right ? leaves : "<div></div>"}</div>`;
         }).join("")}`).join("")}</div>`;
     return `<nav class="crumb"><a href="#">Trang chủ</a> / <a href="#muc-${cat}">${catName(cat)}</a> / Lộ trình</nav>
@@ -306,7 +318,7 @@
     const prev = near(-1), next = near(1);
     return `<div class="rm-box">
       <div><span class="kicker dark">${r.rm.title}</span>
-        <div>Bài <b>${r.l.label}</b> · Chủ đề ${pad2(r.l.module.no)}: ${r.l.module.title}</div></div>
+        <div>Bài <b>${r.l.label}</b> · Chủ đề ${r.l.module.disp}: ${r.l.module.title}</div></div>
       <div class="rm-box-links">
         ${prev ? `<a href="#bai-${prev.post}">← ${prev.label} ${prev.title}</a>` : ""}
         <a href="#" data-rm="${r.cat}" data-scroll="m-${r.l.module.no}">Về lộ trình</a>
@@ -659,6 +671,7 @@
 
   function openExam(kind) {
     const ex = EXAMS[kind], saved = store.get("exam:" + kind, null);
+    if (!ex) return;
     $("#examBody").innerHTML = `
       <span class="kicker">Phòng thi thử</span><h2>${ex.title}</h2>
       <p>Thời gian: <b>${ex.minutes} phút</b> · ${ex.questions.length} câu · Bài làm được tự động lưu trên trình duyệt.</p>
