@@ -75,7 +75,7 @@
         `<a href="#muc-${c.id}-${t.id}" class="${(m && m.t === t) || (post && post.topic === t.id) ? "on" : ""}">${t.name} <small>${n(c.id, t.id) || ""}</small></a>`).join("")}</div>` : ""}`
     ).join("") + toolNav(route);
     $("#seriesNav").innerHTML = SERIES.map(s => `<a href="#chuoi-${s.id}">${s.name}</a>`).join("") +
-      `<a href="#" data-exam="chuyen">Thi Thử 10 Chuyên</a><a href="#" data-exam="vmo">Thi Thử VMO</a>`;
+      (EXAMS.chuyen ? `<a href="#" data-exam="chuyen">Thi Thử 10 Chuyên</a>` : "") + (EXAMS.vmo ? `<a href="#" data-exam="vmo">Thi Thử VMO</a>` : "");
     $("#mobileCollect").innerHTML = COLLECTIONS.map(c => `<a href="#tuyen-tap-${c.id}">${c.name}</a>`).join('<i>•</i>');
     $("#collectLinks").innerHTML = COLLECTIONS.map(c =>
       `<a href="#tuyen-tap-${c.id}" class="${route === "tuyen-tap-" + c.id ? "on" : ""}">${c.name}</a>`).join("");
@@ -671,6 +671,7 @@
 
   function openExam(kind) {
     const ex = EXAMS[kind], saved = store.get("exam:" + kind, null);
+    if (!ex) return;
     $("#examBody").innerHTML = `
       <span class="kicker">Phòng thi thử</span><h2>${ex.title}</h2>
       <p>Thời gian: <b>${ex.minutes} phút</b> · ${ex.questions.length} câu · Bài làm được tự động lưu trên trình duyệt.</p>

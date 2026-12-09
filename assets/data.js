@@ -68,9 +68,7 @@ const SERIES = [
    - exam: "chuyen" hoặc "vmo" để mở phòng thi thử
    Đề chưa có post/pdf/exam sẽ hiện "sắp cập nhật". */
 const COLLECTIONS = [
-  { id: "tuyen-sinh-chuyen", name: "Tuyển sinh chuyên", items: [
-    { year: "Đề luyện", source: "Ký Sự Toán Học", title: "Đề luyện thi vào 10 Chuyên Toán — Số 01", exam: "chuyen" }
-  ]},
+  { id: "tuyen-sinh-chuyen", name: "Tuyển sinh chuyên", items: [] },
   { id: "vmo", name: "VMO", items: [
     { year: "Đề luyện", source: "Ký Sự Toán Học", title: "Đề luyện phong cách VMO — Mức khởi động", exam: "vmo" }
   ]}
@@ -214,21 +212,6 @@ const PUZZLES_OLYMPIC = [
 ];
 
 const EXAMS = {
-  chuyen: {
-    title: "Đề thi thử vào 10 Chuyên Toán — Số 01", minutes: 150,
-    questions: [
-      { pts: 2, q: R`a) Chứng minh $x = \sqrt[3]{2+\sqrt5} + \sqrt[3]{2-\sqrt5}$ là số nguyên.<br>b) Tìm $m$ để $x^2 - 2(m+1)x + m^2 + 2 = 0$ có hai nghiệm thỏa $x_1^2 + x_2^2 = 10$.`,
-        key: R`a) $x^3 = 4 - 3x \Rightarrow x = 1$. b) $m \ge \tfrac12$, $2m^2 + 8m = 10 \Rightarrow m = 1$.` },
-      { pts: 2, q: R`a) Giải phương trình $\sqrt{x+3} + \sqrt{6-x} = 3$.<br>b) Giải hệ $\begin{cases} x+y+xy = 5\\ x^2+y^2+xy = 7\end{cases}$`,
-        key: R`a) $x \in \{-3; 6\}$. b) $(1;2), (2;1)$.` },
-      { pts: 2, q: R`a) Chứng minh $n^5 - n$ chia hết cho $30$ với mọi số nguyên $n$.<br>b) Tìm các số nguyên dương $x, y$ thỏa $xy - 2x - 3y = 1$.`,
-        key: R`a) Tích 5 số liên tiếp + $5(n-1)n(n+1)$. b) $(x-3)(y-2) = 7$: $(4;9), (10;3)$.` },
-      { pts: 3, q: R`Tam giác nhọn $ABC$ ($AB < AC$) nội tiếp $(O)$, các đường cao $BE, CF$ cắt nhau tại $H$; $M$ là trung điểm $BC$.<br>a) Chứng minh tứ giác $BCEF$ nội tiếp.<br>b) Chứng minh $OA \perp EF$.<br>c) Chứng minh $AH = 2\,OM$.`,
-        key: R`a) $\widehat{BEC} = \widehat{BFC} = 90^\circ$. b) Tiếp tuyến tại $A$ song song $EF$. c) Lấy $A'$ đối xứng $A$ qua $O$, $BHCA'$ là hình bình hành, $OM$ là đường trung bình của $\triangle AHA'$.` },
-      { pts: 1, q: R`Cho $a, b, c > 0$, $a+b+c = 3$. Chứng minh $\dfrac{a}{1+b^2} + \dfrac{b}{1+c^2} + \dfrac{c}{1+a^2} \ge \dfrac32$.`,
-        key: R`Cô-si ngược dấu: $\dfrac{a}{1+b^2} \ge a - \dfrac{ab}{2}$, rồi $ab+bc+ca \le 3$.` }
-    ]
-  },
   vmo: {
     title: "Đề luyện phong cách VMO — Mức khởi động", minutes: 180,
     questions: [
