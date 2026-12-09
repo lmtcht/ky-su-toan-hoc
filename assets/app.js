@@ -498,12 +498,24 @@
     const prev = localDay(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() - 7));
     return { key, prev, label: `${fmtDate(key).slice(0, 5)} – ${fmtDate(localDay(sun))}`, idx: Math.round(Date.parse(key) / 6048e5) };
   }
+  /* Chọn ngẫu nhiên nhưng cố định theo tuần: kho được xáo trộn theo hạt giống (mục + vòng),
+     mỗi tuần lấy một câu, hết một vòng mới lặp lại — cả tuần mọi người thấy cùng một câu. */
+  function pickWeekly(set, idx) {
+    const n = set.list.length, cycle = Math.floor(idx / n);
+    let h = 2166136261;
+    for (const ch of set.id + ":" + cycle) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
+    for (let k = 0; k < 4; k++) rnd();
+    const order = [...Array(n).keys()];
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    return set.list[order[idx % n]];
+  }
   function renderPuzzle() {
     if (!PZ_SETS.length) { $("#puzzle").style.display = $("#puzzle").previousElementSibling.style.display = "none"; return; }
     const w = weekInfo();
     const tab = store.get("pzTab", "thcs");
     const set = PZ_SETS.find(s => s.id === tab) || PZ_SETS[0];
-    const pz = set.list[w.idx % set.list.length];
+    const pz = pickWeekly(set, w.idx);
     const solved = store.get(set.solvedKey(w.key), false);
     const streak = store.get(set.streakKey, { n: 0, last: "" });
     const sent = store.get(`solSent:${set.id}:${w.key}`, false);
@@ -513,6 +525,7 @@
         return `<button role="tab" aria-selected="${s === set}" class="${s === set ? "on" : ""}" data-pz="${s.id}">
           <b>${s.name}</b><small>${s.sub}</small>${done ? '<i title="Đã làm">✓</i>' : ""}</button>`; }).join("")}</div>
       <div class="top"><span class="kicker">✦ Câu đố tuần · ${set.name}</span><span class="badge">${w.label}</span></div>
+      ${pz.topic ? `<p class="streak">Chủ đề: ${esc(pz.topic)}</p>` : ""}
       <div class="q">${pz.q}</div>
       ${pz.a ? `
         <form id="pzForm"><input id="pzIn" placeholder="Nhập đáp số..." autocomplete="off" inputmode="decimal" aria-label="Đáp số" ${solved ? "disabled" : ""}>
