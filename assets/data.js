@@ -30,12 +30,12 @@ const SITE = {
 const CATEGORIES = [
   { id: "toan-chuyen", name: "Toán Chuyên", desc: "Ôn thi vào 10 Chuyên Toán — chương trình lớp 9 và nâng cao THCS.",
     topics: [
-      { id: "dai-so",   name: "Đại Số" },
-      { id: "so-hoc",   name: "Số Học" },
-      { id: "hinh-hoc", name: "Hình Học" },
-      { id: "bdt",      name: "Bất Đẳng Thức" },
-      { id: "to-hop",   name: "Tổ Hợp" },
-      { id: "de-thi",   name: "Đề Thi" }
+      { id: "trac-nghiem", name: "Trắc Nghiệm" },
+      { id: "dai-so",      name: "Đại Số" },
+      { id: "so-hoc",      name: "Số Học" },
+      { id: "hinh-hoc",    name: "Hình Học" },
+      { id: "to-hop",      name: "Tổ Hợp" },
+      { id: "de-thi",      name: "Luyện Đề" }
     ] },
   { id: "vmo", name: "Olympic", desc: "Toán Olympic THPT — bồi dưỡng đội tuyển HSG tỉnh, VMO và TST.",
     topics: [
@@ -69,7 +69,7 @@ const SERIES = [
    Đề chưa có post/pdf/exam sẽ hiện "sắp cập nhật". */
 const COLLECTIONS = [
   { id: "tuyen-sinh-chuyen", name: "Tuyển sinh chuyên", items: [
-    { year: "Đề luyện", source: "Ký Sự Toán Học", title: "Đề luyện thi vào 10 Chuyên Toán — Số 01", post: "de-luyen-1", exam: "chuyen" }
+    { year: "Đề luyện", source: "Ký Sự Toán Học", title: "Đề luyện thi vào 10 Chuyên Toán — Số 01", exam: "chuyen" }
   ]},
   { id: "vmo", name: "VMO", items: [
     { year: "Đề luyện", source: "Ký Sự Toán Học", title: "Đề luyện phong cách VMO — Mức khởi động", exam: "vmo" }
@@ -129,101 +129,7 @@ Dãy tăng và bị chặn trên nên hội tụ về $L$ với $0 < L \le 2$. C
 Vậy <b>$\lim u_n = 2$</b>.`
   },
   {
-    id: "vi-et-tham-so", date: "2026-12-08", cat: "toan-chuyen", topic: "dai-so", level: "Lớp 9",
-    title: "Vi-ét và bài toán tìm tham số $m$",
-    excerpt: "Dạng toán chắc chắn có trong đề vào 10: điều kiện có nghiệm + hệ thức Vi-ét. Sai lầm hay gặp là quên đối chiếu điều kiện.",
-    problem: R`Cho phương trình $x^2 - 2(m+1)x + m^2 + 2 = 0$. Tìm $m$ để phương trình có hai nghiệm $x_1, x_2$ thỏa mãn $x_1^2 + x_2^2 = 10$.`,
-    hint: R`Tính $\Delta'$ để có điều kiện của $m$, sau đó viết $x_1^2+x_2^2 = (x_1+x_2)^2 - 2x_1x_2$.`,
-    solution: R`$\Delta' = (m+1)^2 - (m^2+2) = 2m - 1 \ge 0 \iff m \ge \tfrac12$.<br>
-Theo Vi-ét: $x_1 + x_2 = 2(m+1)$, $x_1x_2 = m^2+2$. Khi đó
-$$x_1^2+x_2^2 = 4(m+1)^2 - 2(m^2+2) = 2m^2 + 8m.$$
-Do đó $2m^2+8m = 10 \iff m^2+4m-5=0 \iff m = 1$ hoặc $m=-5$.<br>
-Đối chiếu điều kiện $m \ge \tfrac12$ ta được <b>$m = 1$</b>.`
-  },
-  {
-    id: "can-bac-ba", date: "2026-12-06", cat: "toan-chuyen", topic: "dai-so", level: "Chuyên",
-    title: "Số nguyên ẩn sau căn bậc ba",
-    excerpt: "Kỹ thuật lập phương hai vế với hằng đẳng thức $(a+b)^3 = a^3+b^3+3ab(a+b)$.",
-    problem: R`Chứng minh rằng $x = \sqrt[3]{2+\sqrt5} + \sqrt[3]{2-\sqrt5}$ là một số nguyên.`,
-    hint: R`Đặt $a = \sqrt[3]{2+\sqrt5}$, $b=\sqrt[3]{2-\sqrt5}$, tính $a^3+b^3$ và $ab$.`,
-    solution: R`Ta có $a^3 + b^3 = 4$, $ab = \sqrt[3]{(2+\sqrt5)(2-\sqrt5)} = \sqrt[3]{-1} = -1$. Do đó
-$$x^3 = a^3 + b^3 + 3ab(a+b) = 4 - 3x \iff x^3 + 3x - 4 = 0 \iff (x-1)(x^2+x+4) = 0.$$
-Vì $x^2+x+4 = \left(x+\tfrac12\right)^2 + \tfrac{15}{4} > 0$ nên <b>$x = 1$</b>.`
-  },
-  {
-    id: "pt-vo-ti", date: "2026-12-04", cat: "toan-chuyen", topic: "dai-so", level: "Lớp 9",
-    title: "Phương trình vô tỉ: bình phương có kiểm soát",
-    excerpt: "Hai căn có tổng các biểu thức dưới căn là hằng số — dấu hiệu nên bình phương trực tiếp.",
-    problem: R`Giải phương trình $\sqrt{x+3} + \sqrt{6-x} = 3$.`,
-    hint: R`Để ý $(x+3) + (6-x) = 9$.`,
-    solution: R`Điều kiện $-3 \le x \le 6$. Bình phương hai vế (hai vế không âm):
-$$9 + 2\sqrt{(x+3)(6-x)} = 9 \iff (x+3)(6-x) = 0 \iff x = -3 \text{ hoặc } x = 6.$$
-Cả hai đều thỏa mãn. Vậy <b>$S = \{-3;\ 6\}$</b>.`
-  },
-  {
-    id: "he-doi-xung", date: "2026-12-01", cat: "toan-chuyen", topic: "dai-so", level: "Chuyên",
-    title: R`Hệ đối xứng loại I: đặt $S = x+y,\ P = xy$`,
-    excerpt: R`Đưa hệ hai ẩn về hệ theo $S, P$ rồi nhớ điều kiện $S^2 \ge 4P$.`,
-    problem: R`Giải hệ phương trình $\begin{cases} x + y + xy = 5 \\ x^2 + y^2 + xy = 7 \end{cases}$`,
-    hint: R`$x^2+y^2+xy = S^2 - P$.`,
-    solution: R`Đặt $S=x+y$, $P=xy$: $S + P = 5$, $S^2 - P = 7$. Cộng lại: $S^2 + S - 12 = 0 \Rightarrow S = 3$ hoặc $S = -4$.<br>
-• $S=3, P=2$: $x, y$ là nghiệm của $t^2 - 3t + 2 = 0$ nên $(x;y) \in \{(1;2),(2;1)\}$.<br>
-• $S=-4, P=9$: $S^2 - 4P = -20 < 0$, loại.<br>
-Vậy hệ có nghiệm <b>$(1;2), (2;1)$</b>.`
-  },
-  {
-    id: "chinh-phuong", date: "2026-11-29", cat: "toan-chuyen", topic: "so-hoc", level: "Chuyên",
-    title: "Kẹp giữa hai số chính phương và phân tích nhân tử",
-    excerpt: "Khi biểu thức bậc hai bằng $k^2$, hãy đưa về hiệu hai bình phương.",
-    problem: R`Tìm tất cả số nguyên dương $n$ sao cho $n^2 + 2n + 12$ là số chính phương.`,
-    hint: R`$n^2+2n+12 = (n+1)^2 + 11$.`,
-    solution: R`Đặt $n^2+2n+12 = k^2$ ($k \in \mathbb{N}$). Khi đó $k^2 - (n+1)^2 = 11$, tức
-$$(k - n - 1)(k + n + 1) = 11.$$
-Vì $k+n+1 > 0$ và $11$ nguyên tố nên $k+n+1 = 11$, $k-n-1 = 1$, suy ra $k = 6$, <b>$n = 4$</b>. Thử lại: $16+8+12 = 36 = 6^2$.`
-  },
-  {
-    id: "n5-n", date: "2026-11-26", cat: "toan-chuyen", topic: "so-hoc", level: "Lớp 9",
-    title: "Chứng minh $n^5 - n$ chia hết cho $30$",
-    excerpt: R`Tách $30 = 2\cdot 3\cdot 5$ và xử lý từng thừa số nguyên tố cùng nhau.`,
-    problem: R`Chứng minh rằng với mọi số nguyên $n$, $n^5 - n$ chia hết cho $30$.`,
-    hint: R`$n^5 - n = (n-1)n(n+1)(n^2+1)$ và $n^2 + 1 = (n^2 - 4) + 5$.`,
-    solution: R`$n^5 - n = (n-1)n(n+1)(n^2+1)$ chứa tích ba số nguyên liên tiếp nên chia hết cho $6$.<br>
-Mặt khác $n^5 - n = (n-1)n(n+1)(n^2-4) + 5(n-1)n(n+1) = (n-2)(n-1)n(n+1)(n+2) + 5(n-1)n(n+1)$.
-Số hạng đầu là tích 5 số nguyên liên tiếp nên chia hết cho $5$, số hạng sau chia hết cho $5$.<br>
-Vì $(5, 6) = 1$ nên $n^5 - n \ \vdots\ 30$. $\blacksquare$`
-  },
-  {
-    id: "nghiem-nguyen", date: "2026-11-22", cat: "toan-chuyen", topic: "so-hoc", level: "Lớp 9",
-    title: "Phương trình nghiệm nguyên: thêm bớt để phân tích",
-    excerpt: "Dạng $axy + bx + cy = d$ luôn đưa được về tích hai thừa số.",
-    problem: R`Tìm các cặp số nguyên dương $(x; y)$ thỏa mãn $xy - 2x - 3y = 1$.`,
-    hint: R`Cộng $6$ vào hai vế.`,
-    solution: R`$xy - 2x - 3y + 6 = 7 \iff (x-3)(y-2) = 7$. Vì $x \ge 1, y \ge 1$ nên $x - 3 \ge -2$, $y - 2 \ge -1$, các trường hợp âm $(-1;-7), (-7;-1)$ đều loại.<br>
-• $x-3 = 1, y-2 = 7 \Rightarrow (4; 9)$ &nbsp; • $x-3=7, y-2=1 \Rightarrow (10; 3)$.<br>
-Đáp số: <b>$(4;9), (10;3)$</b>.`
-  },
-  {
-    id: "tiep-tuyen-cat-tuyen", date: "2026-11-20", cat: "toan-chuyen", topic: "hinh-hoc", level: "Lớp 9",
-    title: R`Hệ thức tiếp tuyến – cát tuyến $MA^2 = MC\cdot MD$`,
-    excerpt: "Bổ đề nền tảng xuất hiện ở câu b) của gần như mọi đề hình vào 10.",
-    problem: R`Từ điểm $M$ nằm ngoài đường tròn $(O)$ kẻ tiếp tuyến $MA$ ($A$ là tiếp điểm) và cát tuyến $MCD$ ($C$ nằm giữa $M$ và $D$). Chứng minh $MA^2 = MC \cdot MD$.`,
-    hint: R`Góc tạo bởi tiếp tuyến và dây cung: $\widehat{MAC} = \widehat{ADC}$.`,
-    solution: R`Xét $\triangle MAC$ và $\triangle MDA$: chung $\widehat{M}$; $\widehat{MAC} = \widehat{MDA}$ (góc tạo bởi tiếp tuyến và dây cung bằng góc nội tiếp cùng chắn cung $AC$).<br>
-Suy ra $\triangle MAC \sim \triangle MDA$ (g.g) $\Rightarrow \dfrac{MA}{MD} = \dfrac{MC}{MA} \Rightarrow MA^2 = MC\cdot MD$. $\blacksquare$`
-  },
-  {
-    id: "oa-vuong-ef", date: "2026-11-17", cat: "toan-chuyen", topic: "hinh-hoc", level: "Chuyên",
-    title: R`Vì sao $OA \perp EF$?`,
-    excerpt: "Tiếp tuyến tại $A$ song song với $EF$ — một ý cực kỳ hay dùng trong hình chuyên.",
-    problem: R`Tam giác nhọn $ABC$ nội tiếp $(O)$, các đường cao $BE, CF$. Chứng minh $OA \perp EF$.`,
-    hint: R`Kẻ tiếp tuyến $Ax$ của $(O)$ tại $A$. So sánh $\widehat{xAB}$ với $\widehat{AFE}$.`,
-    solution: R`Tứ giác $BCEF$ nội tiếp (vì $\widehat{BEC} = \widehat{BFC} = 90^\circ$) nên $\widehat{AFE} = \widehat{ACB}$.<br>
-Gọi $Ax$ là tiếp tuyến tại $A$ (lấy $x$ khác phía $C$ đối với $AB$), có $\widehat{xAB} = \widehat{ACB}$ (cùng chắn cung $AB$).<br>
-Do đó $\widehat{xAB} = \widehat{AFE}$, hai góc ở vị trí so le trong nên $Ax \parallel EF$. Mà $OA \perp Ax$ nên $OA \perp EF$. $\blacksquare$`
-  },
-  {
     id: "ah-2om", date: "2026-11-13", cat: "vmo", topic: "hinh-hoc", level: "VMO",
-    alsoIn: ["toan-chuyen"],   // bài hiện ở cả mục Toán Chuyên
     title: R`Bổ đề $AH = 2\,OM$ và đường thẳng Euler`,
     excerpt: "Điểm đối xứng $A'$ của $A$ qua $O$ giúp tạo hình bình hành $BHCA'$.",
     problem: R`Tam giác $ABC$ có trực tâm $H$, tâm ngoại tiếp $O$, $M$ là trung điểm $BC$. Chứng minh $\vec{AH} = 2\,\vec{OM}$, từ đó suy ra $O, G, H$ thẳng hàng ($G$ là trọng tâm).`,
@@ -231,34 +137,6 @@ Do đó $\widehat{xAB} = \widehat{AFE}$, hai góc ở vị trí so le trong nên
     solution: R`$AA'$ là đường kính nên $A'B \perp AB$, mà $CH \perp AB$ nên $A'B \parallel CH$. Tương tự $A'C \parallel BH$. Vậy $BHCA'$ là hình bình hành, do đó $M$ là trung điểm $HA'$.<br>
 Trong $\triangle AHA'$, $OM$ là đường trung bình nên $\vec{AH} = 2\vec{OM}$.<br>
 Gọi $G = AM \cap OH$. Do $AH \parallel OM$ và $AH = 2OM$ nên $\dfrac{GA}{GM} = \dfrac{AH}{OM} = 2$, tức $G$ là trọng tâm. Vậy $O, G, H$ thẳng hàng và $GH = 2GO$. $\blacksquare$`
-  },
-  {
-    id: "bdt-cosi-nguoc", date: "2026-11-10", cat: "toan-chuyen", topic: "bdt", level: "Chuyên",
-    title: "Kỹ thuật Cô-si ngược dấu",
-    excerpt: "Không thể Cô-si trực tiếp ở mẫu? Hãy tách phân thức rồi đánh giá phần bị trừ.",
-    problem: R`Cho $a, b, c > 0$ và $a + b + c = 3$. Chứng minh $$\frac{a}{1+b^2} + \frac{b}{1+c^2} + \frac{c}{1+a^2} \ge \frac32.$$`,
-    hint: R`$\dfrac{a}{1+b^2} = a - \dfrac{ab^2}{1+b^2}$ và $1 + b^2 \ge 2b$.`,
-    solution: R`$\dfrac{a}{1+b^2} = a - \dfrac{ab^2}{1+b^2} \ge a - \dfrac{ab^2}{2b} = a - \dfrac{ab}{2}$. Cộng ba bất đẳng thức tương tự:
-$$VT \ge (a+b+c) - \frac{ab+bc+ca}{2} \ge 3 - \frac{(a+b+c)^2}{6} = 3 - \frac32 = \frac32.$$
-Dấu bằng khi $a = b = c = 1$. $\blacksquare$`
-  },
-  {
-    id: "min-tich", date: "2026-11-07", cat: "toan-chuyen", topic: "bdt", level: "Lớp 9",
-    title: R`Tìm GTNN của $(1+\tfrac1a)(1+\tfrac1b)$`,
-    excerpt: R`Bài nhập môn: khai triển, dùng $a + b = 1$ và $ab \le \frac14$.`,
-    problem: R`Cho $a, b > 0$, $a + b = 1$. Tìm giá trị nhỏ nhất của $P = \left(1+\dfrac1a\right)\left(1+\dfrac1b\right)$.`,
-    hint: R`$P = 1 + \dfrac{a+b}{ab} + \dfrac{1}{ab}$.`,
-    solution: R`$P = 1 + \dfrac{a+b+1}{ab} = 1 + \dfrac{2}{ab}$. Vì $ab \le \dfrac{(a+b)^2}{4} = \dfrac14$ nên $P \ge 1 + 8 = 9$.<br>
-Dấu bằng khi $a = b = \tfrac12$. Vậy <b>$\min P = 9$</b>.`
-  },
-  {
-    id: "dirichlet-51", date: "2026-11-03", cat: "toan-chuyen", topic: "to-hop", level: "Chuyên",
-    title: "Nguyên lý Dirichlet: 51 số trong 100 số đầu tiên",
-    excerpt: "Phân loại theo phần lẻ của mỗi số — một ý tưởng ngắn gọn mà đẹp.",
-    problem: R`Chọn ra $51$ số bất kỳ từ tập $\{1, 2, \dots, 100\}$. Chứng minh trong các số được chọn có hai số mà số này chia hết cho số kia.`,
-    hint: R`Mỗi số viết được duy nhất dưới dạng $2^k \cdot m$ với $m$ lẻ.`,
-    solution: R`Viết mỗi số đã chọn thành $2^k m$ với $m$ lẻ, $m \in \{1, 3, \dots, 99\}$ — chỉ có $50$ giá trị.<br>
-Theo Dirichlet, có hai số $2^{k_1} m$ và $2^{k_2} m$ cùng phần lẻ $m$. Giả sử $k_1 < k_2$ thì số thứ hai chia hết cho số thứ nhất. $\blacksquare$`
   },
   {
     id: "ban-co-domino", date: "2026-10-30", cat: "vmo", topic: "to-hop", level: "VMO",
@@ -288,15 +166,6 @@ Mỗi domino luôn phủ đúng một ô đen và một ô trắng, nên $31$ do
     solution: R`$x=y=0$: $f(0)^2 - f(0) = 0 \Rightarrow f(0) \in \{0; 1\}$.<br>
 $y = 0$: $f(x)f(0) - f(0) = x$. Nếu $f(0) = 0$ thì $0 = x$ với mọi $x$, vô lí. Vậy $f(0) = 1$ và $f(x) = x + 1$.<br>
 Thử lại: $(x+1)(y+1) - (xy+1) = x + y$ ✓. Đáp số <b>$f(x) = x + 1$</b>.`
-  },
-  {
-    id: "de-luyen-1", date: "2026-10-18", cat: "toan-chuyen", topic: "de-thi", level: "Chuyên",
-    title: "Đề luyện thi vào 10 Chuyên Toán — Số 01",
-    excerpt: "Đề 150 phút, 5 câu, bám sát cấu trúc đề chuyên các tỉnh. Có thể làm trực tiếp trong Phòng thi thử.",
-    problem: R`Đề gồm 5 câu: Đại số (căn thức, Vi-ét) · Phương trình & hệ · Số học · Hình học phẳng · Bất đẳng thức. Bấm nút bên dưới để vào phòng thi có đồng hồ đếm ngược.`,
-    hint: R`Phân bổ thời gian gợi ý: Câu 1–2: 45 phút, Câu 3: 25 phút, Câu 4: 50 phút, Câu 5: 20 phút, dò lại: 10 phút.`,
-    solution: R`Hướng dẫn chấm hiển thị sau khi nộp bài trong phòng thi.`,
-    exam: "chuyen"
   },
   {
     id: "lo-trinh-6-thang", date: "2026-10-12", cat: "kinh-nghiem", topic: "lo-trinh", level: "Lớp 9",
@@ -392,94 +261,45 @@ const ROADMAPS = {
   "toan-chuyen": {
     kicker: "THCS · Chuyên Toán",
     title: "Lộ Trình Chuyên Toán THCS",
-    desc: "Hệ thống chuyên đề và bài tập chọn lọc ôn thi vào lớp 10 Chuyên Toán và HSG lớp 9, đi qua Đại số, Số học, Hình học, Tổ hợp và kết thúc bằng luyện đề.",
+    desc: "<b>Tóm tắt.</b> Do đặc thù đề thi của tỉnh Hà Tĩnh nên cấu trúc sẽ có 2 phần chính là trắc nghiệm và tự luận. Phần trắc nghiệm là phần tổng hợp các kiến thức chung (Ví dụ: Xác suất, hình học không gian, Parabol, … ). Phần tự luận là phần kiến thức nâng cao.",
+    numbering: "chapter",   // mục nhỏ đánh số lại 01, 02… trong từng chuyên đề
     chapters: [
-      { name: "Đại số", modules: [
-        { title: "Hằng đẳng thức & Biến đổi đại số", lessons: [
-          { title: "Hằng đẳng thức & Phân tích nhân tử", desc: R`Bảy hằng đẳng thức đáng nhớ, hằng đẳng thức $a^3+b^3+c^3-3abc$ và các kỹ thuật thêm bớt, đặt nhân tử chung.` },
-          { title: "Tỉ lệ thức & Dãy tỉ số bằng nhau", desc: "Đặt tỉ số chung bằng k, tính chất dãy tỉ số và ứng dụng chứng minh đẳng thức." },
-          { title: "Đẳng thức có điều kiện", desc: R`Khai thác giả thiết $a+b+c=0$, $abc=1$, biến đổi phân thức đối xứng.` }
-        ]},
-        { title: "Căn thức", lessons: [
-          { title: "Rút gọn biểu thức chứa căn", desc: "Căn lồng nhau, trục căn thức, tìm giá trị nguyên và cực trị của biểu thức rút gọn." },
-          { title: "Căn bậc ba & Số nguyên ẩn sau căn", desc: R`Lập phương hai vế với $(a+b)^3 = a^3+b^3+3ab(a+b)$.`, post: "can-bac-ba" }
-        ]},
-        { title: "Phương trình & Hệ phương trình", lessons: [
-          { title: "Phương trình vô tỉ", desc: "Bình phương có kiểm soát, đặt ẩn phụ, nhân liên hợp và đánh giá.", post: "pt-vo-ti" },
-          { title: "Hệ phương trình đối xứng", desc: R`Đặt $S = x+y$, $P = xy$ và điều kiện $S^2 \ge 4P$.`, post: "he-doi-xung" },
-          { title: "Phương trình bậc cao", desc: "Phương trình trùng phương, đối xứng, đặt ẩn phụ đưa về bậc hai." }
-        ]},
-        { title: "Phương trình bậc hai & Vi-ét", lessons: [
-          { title: "Vi-ét & Bài toán tham số", desc: "Điều kiện có nghiệm, hệ thức đối xứng giữa hai nghiệm, đối chiếu điều kiện.", post: "vi-et-tham-so" },
-          { title: "Dấu và so sánh nghiệm", desc: "Hai nghiệm cùng dấu, trái dấu, so sánh nghiệm với một số cho trước." },
-          { title: "Parabol & Đường thẳng", desc: R`Tương giao giữa $(P): y = ax^2$ và $(d)$, bài toán tọa độ giao điểm.` }
-        ]},
-        { title: "Bất đẳng thức & Cực trị", lessons: [
-          { title: "AM – GM cơ bản & Tìm GTNN", desc: "Chọn điểm rơi, áp dụng cho tổng và tích.", post: "min-tich" },
-          { title: "Kỹ thuật Cô-si ngược dấu", desc: "Tách phân thức rồi đánh giá phần bị trừ.", post: "bdt-cosi-nguoc" },
-          { title: "Bunhiacopxki & Dạng cộng mẫu", desc: R`Bất đẳng thức Cauchy – Schwarz dạng $\sum \frac{a^2}{x} \ge \frac{(\sum a)^2}{\sum x}$.` }
-        ]}
+      { part: "Phần I. Trắc nghiệm trả lời ngắn", modules: [] },
+      { part: "Phần II. Tự luận", label: "Chuyên đề 1", name: "Đại số", modules: [
+        { title: "Hằng đẳng thức và biến đổi đại số", lessons: [] },
+        { title: "Biến đổi căn thức", lessons: [] },
+        { title: "Phương trình đại số và định lý Viete", lessons: [] },
+        { title: "Phương trình vô tỷ", lessons: [] },
+        { title: "Hệ phương trình", lessons: [] },
+        { title: "Bất đẳng thức và cực trị", lessons: [] }
       ]},
-      { name: "Số học", modules: [
-        { title: "Chia hết & Đồng dư", lessons: [
-          { title: "Chia hết & Tích số nguyên liên tiếp", desc: R`Tách số chia thành thừa số nguyên tố cùng nhau, ví dụ $n^5 - n \ \vdots\ 30$.`, post: "n5-n" },
-          { title: "ƯCLN, BCNN & Thuật toán Euclid", desc: "Tính chất ước chung, phân số tối giản, bài toán tìm n." },
-          { title: "Đồng dư thức", desc: "Xét số dư theo modulo, chữ số tận cùng, lũy thừa bậc cao." }
-        ]},
-        { title: "Số nguyên tố & Số chính phương", lessons: [
-          { title: "Số nguyên tố", desc: "Xét modulo 3, 6 để loại trừ, bài toán tìm số nguyên tố p." },
-          { title: "Số chính phương", desc: "Kẹp giữa hai số chính phương liên tiếp, số dư khi chia 3, 4, 8.", post: "chinh-phuong" },
-          { title: "Số vô tỉ", desc: R`Chứng minh phản chứng: $\sqrt2$, $\sqrt[3]{2}$ là số vô tỉ.` }
-        ]},
-        { title: "Phương trình nghiệm nguyên", lessons: [
-          { title: "Đưa về phương trình tích", desc: "Thêm bớt hằng số để phân tích thành tích, xét ước.", post: "nghiem-nguyen" },
-          { title: "Phương pháp kẹp & Đánh giá", desc: "Chặn miền giá trị của ẩn bằng bất đẳng thức." },
-          { title: "Dùng biệt thức Δ", desc: "Coi là phương trình bậc hai theo một ẩn, Δ là số chính phương." },
-          { title: "Ẩn ở số mũ", desc: "Xét tính chẵn lẻ của số mũ, đồng dư khống chế." }
-        ]}
+      { label: "Chuyên đề 2", name: "Số học", modules: [
+        { title: "Phép chia hết và đồng dư thức", lessons: [] },
+        { title: "Số nguyên tố", lessons: [] },
+        { title: "Số chính phương và số lập phương", lessons: [] },
+        { title: "Phương trình nghiệm nguyên", lessons: [] }
       ]},
-      { name: "Hình học", modules: [
-        { title: "Thales & Tam giác đồng dạng", lessons: [
-          { title: "Định lý Thales & Tỉ số", desc: "Tỉ số đoạn thẳng, đường song song, tính chất đường phân giác." },
-          { title: "Tam giác đồng dạng", desc: "Các trường hợp đồng dạng và hệ thức tích đoạn thẳng." }
-        ]},
-        { title: "Đường tròn & Tiếp tuyến", lessons: [
-          { title: "Hệ thức tiếp tuyến – cát tuyến", desc: R`Chứng minh $MA^2 = MC\cdot MD$ bằng tam giác đồng dạng.`, post: "tiep-tuyen-cat-tuyen" },
-          { title: "Hai tiếp tuyến cắt nhau", desc: "Tính chất hai tiếp tuyến, đường tròn nội tiếp, bàng tiếp." },
+      { label: "Chuyên đề 3", name: "Hình học", modules: [
+        { title: "Định lý Thales và tam giác đồng dạng", lessons: [] },
+        { title: "Đường tròn", lessons: [] },
+        { title: "Tứ giác nội tiếp", lessons: [] },
+        { title: "Mô hình tâm nội tiếp và bàng tiếp", lessons: [
           { title: "Mô hình đường tròn nội tiếp (Phần 1)", desc: R`11 bài về tâm nội tiếp: $MI = MB = MC$, phân giác cắt đường nối tiếp điểm, góc $60^\circ$.`, post: "mo-hinh-duong-tron-noi-tiep-1" }
-        ]},
-        { title: "Tứ giác nội tiếp & Phương tích", lessons: [
-          { title: "Chứng minh tứ giác nội tiếp", desc: "Các dấu hiệu nhận biết và cách chọn góc." },
-          { title: "Tiếp tuyến song song EF", desc: R`Mô hình ba đường cao và kết quả $OA \perp EF$.`, post: "oa-vuong-ef" },
-          { title: "Phương tích & Trục đẳng phương", desc: "Phương tích của một điểm, chứng minh thẳng hàng, đồng quy." }
-        ]},
-        { title: "Bổ đề hình học thường gặp", lessons: [
-          { title: "Trực tâm & Tâm ngoại tiếp", desc: R`Bổ đề $AH = 2\,OM$ và đường thẳng Euler.`, post: "ah-2om" },
-          { title: "Đường thẳng Simson", desc: "Chân ba đường vuông góc thẳng hàng và ứng dụng." },
-          { title: "Cực trị hình học", desc: "Tìm vị trí điểm để độ dài, diện tích lớn nhất, nhỏ nhất." }
-        ]}
+        ] },
+        { title: "Mô hình bài toán đường cao", lessons: [] },
+        { title: "Mô hình bài toán tiếp tuyến", lessons: [] },
+        { title: "Một số định lý hình học", lessons: [] }
       ]},
-      { name: "Tổ hợp", modules: [
-        { title: "Nguyên lý Dirichlet", lessons: [
-          { title: "Dirichlet cơ bản", desc: "Chọn “lồng” và “thỏ” phù hợp.", post: "dirichlet-51" },
-          { title: "Dirichlet trong hình học", desc: "Chia hình thành các phần để áp dụng nguyên lý." }
-        ]},
-        { title: "Bất biến & Tô màu", lessons: [
-          { title: "Tô màu bàn cờ", desc: "Tô màu để chứng minh không thể phủ, không thể đạt trạng thái.", post: "ban-co-domino" },
-          { title: "Bất biến & Đơn biến", desc: "Tìm đại lượng không đổi qua mỗi bước biến đổi." },
-          { title: "Trò chơi", desc: "Chiến thuật thắng, đối xứng, vị trí thắng – thua." }
-        ]},
-        { title: "Đếm & Cực hạn", lessons: [
-          { title: "Quy tắc đếm", desc: "Quy tắc cộng, nhân, đếm phần bù." },
-          { title: "Nguyên lý cực hạn", desc: "Xét phần tử lớn nhất, nhỏ nhất để tạo mâu thuẫn." }
-        ]}
+      { label: "Chuyên đề 4", name: "Tổ hợp", modules: [
+        { title: "Nguyên lý Dirichlet", lessons: [] },
+        { title: "Nguyên lý cực hạn", lessons: [] },
+        { title: "Nguyên lý đơn biến - bất biến", lessons: [] },
+        { title: "Bài toán về bảng ô vuông", lessons: [] },
+        { title: "Bài toán tô màu", lessons: [] },
+        { title: "Bài toán đếm", lessons: [] },
+        { title: "Bài toán trò chơi", lessons: [] }
       ]},
-      { name: "Luyện đề", modules: [
-        { title: "Đề thi vào 10 Chuyên", lessons: [
-          { title: "Đề luyện số 01", desc: "Đề 150 phút, 5 câu, có phòng thi bấm giờ và hướng dẫn chấm.", post: "de-luyen-1" },
-          { title: "Đề luyện số 02", desc: "Đề tổng hợp theo cấu trúc đề chuyên các tỉnh." }
-        ]}
-      ]}
+      { label: "Chuyên đề 5", name: "Luyện đề", modules: [] }
     ]
   }
   ,

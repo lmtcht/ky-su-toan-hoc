@@ -20,7 +20,7 @@ Mỗi bài có dạng:
 ```
 - `cat`: chuyên mục lớn — `toan-chuyen`, `vmo` (hiển thị là **Olympic**) hoặc `kinh-nghiem`.
 - `topic`: chủ đề trong chuyên mục đó, xem danh sách `topics` của từng mục trong `CATEGORIES`
-  (Toán Chuyên: dai-so, so-hoc, hinh-hoc, bdt, to-hop, de-thi; Olympic: dai-so, pth, giai-tich, so-hoc, hinh-hoc, to-hop, de-thi; Kinh Nghiệm: lo-trinh, phuong-phap, chia-se).
+  (Toán Chuyên: trac-nghiem, dai-so, so-hoc, hinh-hoc, to-hop, de-thi (Luyện Đề); Olympic: dai-so, pth, giai-tich, so-hoc, hinh-hoc, to-hop, de-thi; Kinh Nghiệm: lo-trinh, phuong-phap, chia-se).
   Muốn thêm chủ đề mới, chỉ cần thêm một dòng `{ id: "...", name: "..." }` vào `topics` của mục đó.
   Có thể thêm `icon: String.raw`\\int`` để đổi ký hiệu trên nút chủ đề (trang `#muc-...`).
 - `level`: "Lớp 9", "Chuyên" hoặc "VMO".
@@ -47,6 +47,9 @@ chuyên đề (`chapters`) → chủ đề đánh số 01, 02… (`modules`) →
   "Lộ trình · Bài 4.2" với nút bài trước / về lộ trình / bài sau.
 - Số thứ tự (01, 4.2…) được đánh tự động theo vị trí, không cần gõ.
 - Có 2 lộ trình: `"toan-chuyen"` (Toán Chuyên) và `"vmo"` (Olympic, trang `#lo-trinh-vmo`).
+- Lộ trình Toán Chuyên chia **Phần I. Trắc nghiệm trả lời ngắn** / **Phần II. Tự luận**: ghi `part: "Phần II. Tự luận"` ở chuyên đề đầu tiên của phần đó.
+  Chuyên đề có `label: "Chuyên đề 1"` thì hiện "Chuyên đề 1. Đại số"; `numbering: "chapter"` cho mục nhỏ đánh số lại 01, 02… trong từng chuyên đề (bài học dạng 3.4.1).
+  Muốn thêm mục vào Phần I thì điền `modules` cho dòng `{ part: "Phần I. …", modules: [] }`.
 - Bài học có thể mở phòng thi thay cho bài viết: `exam: "chuyen"` hoặc `exam: "vmo"`.
 
 ## 4. Mục Tool (công cụ)
