@@ -63,7 +63,7 @@ Mã nằm trong `assets/tools.js`, mở tại `index.html#tool`:
 - **LaTeX-OCR** (`#tool-ocr`): cần máy chủ / dịch vụ OCR nên hiện chỉ là thẻ "Sắp có".
 
 ## 5. Câu đố trong tuần & nhận "Gửi lời giải của bạn"
-**Câu hỏi:** hai mục trong `assets/data.js` — `PUZZLES` (THCS) và `PUZZLES_OLYMPIC` (Olympic).
+**Câu hỏi:** hai mục trong `assets/data.js` — `PUZZLES` (THCS) và `PUZZLES_OLYMPIC` (Olympic). Hiện cả hai đang rỗng nên ô "Câu đố trong tuần" ở trang chủ tự ẩn; thêm câu vào là hiện lại.
 Mỗi thứ Hai, mỗi mục tự chuyển sang câu tiếp theo trong danh sách. Câu có `a` (đáp số dạng số) thì hiện ô kiểm tra
 đáp số; câu chứng minh thì bỏ `a`, thêm `hint` (gợi ý).
 

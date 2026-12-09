@@ -499,6 +499,7 @@
     return { key, prev, label: `${fmtDate(key).slice(0, 5)} – ${fmtDate(localDay(sun))}`, idx: Math.round(Date.parse(key) / 6048e5) };
   }
   function renderPuzzle() {
+    if (!PZ_SETS.length) { $("#puzzle").style.display = $("#puzzle").previousElementSibling.style.display = "none"; return; }
     const w = weekInfo();
     const tab = store.get("pzTab", "thcs");
     const set = PZ_SETS.find(s => s.id === tab) || PZ_SETS[0];
@@ -659,6 +660,7 @@
   }
 
   function renderRoadmap() {
+    if (!ROADMAP.length) { $("#roadmap").style.display = "none"; return; }
     $("#roadmap").innerHTML = ROADMAP.map((r, i) =>
       `<li class="${i === 2 ? "now" : ""}"><span class="when">${r.when}</span><b>${r.title}</b><p>${r.text}</p></li>`).join("");
   }

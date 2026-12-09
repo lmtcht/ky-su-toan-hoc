@@ -119,15 +119,7 @@ const POSTS = [
    Hai mục: PUZZLES (THCS) và PUZZLES_OLYMPIC. Mỗi tuần lấy lần lượt một câu của mỗi mục.
    Mỗi câu: q (đề), a (đáp số dạng số — có thì hiện ô kiểm tra đáp số), why (giải thích khi đúng),
    hint (gợi ý, cho bài chứng minh không có đáp số). Bài nào cũng có nút "Gửi lời giải". */
-const PUZZLES = [
-  { q: R`Tìm số dư khi chia $2^{2026}$ cho $7$.`, a: "2", why: R`$2^3 \equiv 1 \pmod 7$, $2026 = 3\cdot 675 + 1$ nên $2^{2026} \equiv 2$.` },
-  { q: R`Tổng các chữ số của $10^{2026} - 2026$ bằng bao nhiêu?`, a: "18225", why: R`Số đó gồm $2022$ chữ số $9$ rồi đến $7974$: $9\cdot 2022 + 27 = 18225$.` },
-  { q: R`Giá trị nhỏ nhất của $x^2 - 6x + 2026$ là?`, a: "2017", why: R`$(x-3)^2 + 2017 \ge 2017$.` },
-  { q: R`Đa giác lồi $12$ cạnh có bao nhiêu đường chéo?`, a: "54", why: R`$\frac{12\cdot 9}{2} = 54$.` },
-  { q: R`Cho $a + b = 5$, $ab = 3$. Tính $a^3 + b^3$.`, a: "80", why: R`$(a+b)^3 - 3ab(a+b) = 125 - 45 = 80$.` },
-  { q: R`Số $2026$ có bao nhiêu ước nguyên dương?`, a: "4", why: R`$2026 = 2 \cdot 1013$ với $1013$ nguyên tố, nên có $2\cdot2 = 4$ ước.` },
-  { q: R`Có bao nhiêu số nguyên dương $n \le 100$ để $n^2 + n$ chia hết cho $6$?`, a: "66", why: R`$n(n+1)$ luôn chẵn; cần $n \equiv 0$ hoặc $2 \pmod 3$: $33 + 33 = 66$ số.` }
-];
+const PUZZLES = [];
 
 /* ---------- PHÒNG THI THỬ ---------- */
 const PUZZLES_OLYMPIC = [];
@@ -135,14 +127,7 @@ const PUZZLES_OLYMPIC = [];
 const EXAMS = {
 };
 
-const ROADMAP = [
-  { when: "Hè lớp 8 → 9", title: "Nền tảng", text: "Hằng đẳng thức, phân tích nhân tử, chia hết cơ bản, tam giác đồng dạng." },
-  { when: "Lớp 9 · HK1", title: "Chương trình chính khóa vững", text: "Căn thức, hàm số bậc nhất, hệ thức lượng, đường tròn." },
-  { when: "Lớp 9 · HK2", title: "Chuyên đề nâng cao", text: "Vi-ét, phương trình vô tỉ, nghiệm nguyên, BĐT Cô-si – Bunhiacopxki, tứ giác nội tiếp." },
-  { when: "Tháng 5 – 6", title: "Luyện đề vào 10 Chuyên", text: "Đề bấm giờ 150 phút, sổ lỗi sai, bổ đề hình học." },
-  { when: "Lớp 10", title: "Đội tuyển HSG tỉnh", text: "Đồng dư, Fermat nhỏ, phương trình hàm, hình học olympic, tổ hợp đếm." },
-  { when: "Lớp 11 – 12", title: "VMO & TST", text: "Luyện đề VMO, APMO, ISL; tham gia các kỳ thi thử Ngày 1 – Ngày 2." }
-];
+const ROADMAP = [];   // các mốc ở ô "Lộ trình ôn thi" trang chủ: { when, title, text }
 
 /* =========================================================
    LỘ TRÌNH HỌC TẬP THEO CHUYÊN MỤC  (trang #lo-trinh-<id chuyên mục>)
@@ -200,37 +185,14 @@ const ROADMAPS = {
   "vmo": {
     kicker: "THPT · Olympic",
     title: "Lộ Trình Toán Olympic (VMO)",
-    desc: "Hệ thống chuyên đề bồi dưỡng đội tuyển HSG tỉnh, VMO và TST, gồm Đại số, Giải tích, Số học, Hình học, Tổ hợp và luyện đề hai ngày thi.",
+    desc: "Bồi dưỡng đội tuyển HSG tỉnh, VMO và TST.",
     chapters: [
-      { name: "Đại số", modules: [
-        { title: "Đa thức", lessons: [] },
-        { title: "Bất đẳng thức Olympic", lessons: [] },
-        { title: "Phương trình hàm", lessons: [] }
-      ]},
-      { name: "Giải tích", modules: [
-        { title: "Dãy số & Giới hạn", lessons: [] },
-        { title: "Hàm số liên tục", lessons: [] },
-        { title: "Đạo hàm & Ứng dụng", lessons: [] }
-      ]},
-      { name: "Số học", modules: [
-        { title: "Đồng dư nâng cao", lessons: [] },
-        { title: "Số nguyên tố & Lũy thừa", lessons: [] },
-        { title: "Phương trình Diophant", lessons: [] }
-      ]},
-      { name: "Hình học", modules: [
-        { title: "Điểm & Đường đặc biệt", lessons: [] },
-        { title: "Phương tích & Đẳng phương", lessons: [] },
-        { title: "Phép biến hình", lessons: [] },
-        { title: "Hàng điểm điều hòa & Cực đối cực", lessons: [] }
-      ]},
-      { name: "Tổ hợp", modules: [
-        { title: "Phép đếm nâng cao", lessons: [] },
-        { title: "Bất biến, Tô màu & Trò chơi", lessons: [] },
-        { title: "Đồ thị & Cực hạn", lessons: [] }
-      ]},
-      { name: "Luyện đề", modules: [
-        { title: "Đề thi VMO", lessons: [] }
-      ]}
+      { name: "Đại số", modules: [] },
+      { name: "Giải tích", modules: [] },
+      { name: "Số học", modules: [] },
+      { name: "Hình học", modules: [] },
+      { name: "Tổ hợp", modules: [] },
+      { name: "Luyện đề", modules: [] }
     ]
   }
 };
