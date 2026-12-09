@@ -50,7 +50,7 @@ chuyên đề (`chapters`) → chủ đề đánh số 01, 02… (`modules`) →
 - Lộ trình Toán Chuyên chia **Phần I. Trắc nghiệm trả lời ngắn** / **Phần II. Tự luận**: ghi `part: "Phần II. Tự luận"` ở chuyên đề đầu tiên của phần đó.
   Chuyên đề có `label: "Chuyên đề 1"` thì hiện "Chuyên đề 1. Đại số"; `numbering: "chapter"` cho mục nhỏ đánh số lại 01, 02… trong từng chuyên đề (bài học dạng 3.4.1).
   Muốn thêm mục vào Phần I thì điền `modules` cho dòng `{ part: "Phần I. …", modules: [] }`.
-- Bài học có thể mở phòng thi thay cho bài viết: `exam: "vmo"` (đề thi thử vào 10 Chuyên đã bỏ; muốn thêm lại thì tạo `EXAMS.chuyen` trong data.js, link "Thi Thử 10 Chuyên" ở thanh bên sẽ tự hiện).
+- Bài học có thể mở phòng thi thay cho bài viết: `exam: "chuyen"` hoặc `exam: "vmo"` (hiện chưa có đề nào; tạo `EXAMS.chuyen` / `EXAMS.vmo` trong data.js thì link "Thi Thử" ở thanh bên tự hiện).
 
 ## 4. Mục Tool (công cụ)
 Mã nằm trong `assets/tools.js`, mở tại `index.html#tool`:
@@ -63,7 +63,7 @@ Mã nằm trong `assets/tools.js`, mở tại `index.html#tool`:
 - **LaTeX-OCR** (`#tool-ocr`): cần máy chủ / dịch vụ OCR nên hiện chỉ là thẻ "Sắp có".
 
 ## 5. Câu đố trong tuần & nhận "Gửi lời giải của bạn"
-**Câu hỏi:** hai mục trong `assets/data.js` — `PUZZLES` (THCS) và `PUZZLES_OLYMPIC` (Olympic).
+**Câu hỏi:** hai mục trong `assets/data.js` — `PUZZLES` (THCS) và `PUZZLES_OLYMPIC` (Olympic). Hiện cả hai đang rỗng nên ô "Câu đố trong tuần" ở trang chủ tự ẩn; thêm câu vào là hiện lại.
 Mỗi thứ Hai, mỗi mục tự chuyển sang câu tiếp theo trong danh sách. Câu có `a` (đáp số dạng số) thì hiện ô kiểm tra
 đáp số; câu chứng minh thì bỏ `a`, thêm `hint` (gợi ý).
 
