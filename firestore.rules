@@ -1,0 +1,39 @@
+rules_version = '2';
+// Quy tắc bảo mật cho đăng nhập và bình luận của lớp.
+// Dán toàn bộ tệp này vào Firebase Console → Firestore Database → Rules, rồi bấm Publish.
+// NHỚ thay email ở hàm adminEmail() bằng email tài khoản quản trị của thầy (chữ thường).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function adminEmail() { return 'email-cua-thay@example.com'; }
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.email == adminEmail(); }
+    function memberPath() { return /databases/$(database)/documents/members/$(request.auth.uid); }
+    function isMember() { return signedIn() && exists(memberPath()) && get(memberPath()).data.active == true; }
+
+    // Hồ sơ thành viên: chỉ quản trị tạo/sửa; học sinh chỉ đọc được hồ sơ của mình
+    match /members/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Bình luận: chỉ thành viên đang hoạt động được đọc và viết; xóa bài của mình, quản trị xóa mọi bài
+    match /comments/{id} {
+      allow read: if isMember();
+      allow create: if isMember()
+        && request.resource.data.keys().hasOnly(['post', 'uid', 'name', 'text', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name == get(memberPath()).data.name
+        && request.resource.data.post is string && request.resource.data.post.size() <= 200
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 3000
+        && request.resource.data.createdAt == request.time;
+      allow delete: if isAdmin() || (isMember() && resource.data.uid == request.auth.uid);
+    }
+
+    // Mọi dữ liệu khác: khóa
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

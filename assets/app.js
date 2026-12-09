@@ -215,7 +215,8 @@
         ${older ? `<a href="#bai-${older.id}"><small>← Bài trước</small>${older.title}</a>` : "<span></span>"}
         ${newer ? `<a class="r" href="#bai-${newer.id}"><small>Bài sau →</small>${newer.title}</a>` : "<span></span>"}
       </nav>
-      ${related.length ? `<h2 class="sec-title">Cùng chuyên mục</h2><div class="post-list cols">${related.map(card).join("")}</div>` : ""}`;
+      ${related.length ? `<h2 class="sec-title">Cùng chuyên mục</h2><div class="post-list cols">${related.map(card).join("")}</div>` : ""}
+      <section class="comments" id="binh-luan" data-post="${p.id}"></section>`;
   }
 
   /* ---------- LỘ TRÌNH HỌC TẬP ---------- */
@@ -458,6 +459,8 @@
     } else if ((m = h.match(/^tool-(.+)/)) && TOOLS[m[1]]) {
       const t = TOOLS[m[1]]; html = `<div class="nomath">${t.html()}</div>`; after = () => t.bind();
       title = t.name; desc = t.desc;
+    } else if (h === "quan-tri") {
+      html = `<div id="adminRoot"><p class="empty" style="margin-top:30px">Đang tải trang quản trị…</p></div>`; title = "Quản trị lớp";
     } else if (h === "soan-bai") {
       html = editorPage(); after = bindEditor; title = "Soạn bài mới";
     } else if (h && !["lo-trinh", "main"].includes(h)) {
@@ -482,6 +485,8 @@
       else if (isBack) scrollTo(0, scrollMem[h]);
       else if (!h) scrollTo(0, 0);
     }
+    /* báo cho assets/community.js (đăng nhập, bình luận) biết trang vừa đổi */
+    dispatchEvent(new CustomEvent("ks:page", { detail: { hash: h } }));
   }
 
   /* ---------- VIDEO, CÂU ĐỐ, ĐẾM NGƯỢC, LỘ TRÌNH ---------- */
