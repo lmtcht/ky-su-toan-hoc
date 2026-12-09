@@ -69,9 +69,7 @@ const SERIES = [
    Đề chưa có post/pdf/exam sẽ hiện "sắp cập nhật". */
 const COLLECTIONS = [
   { id: "tuyen-sinh-chuyen", name: "Tuyển sinh chuyên", items: [] },
-  { id: "vmo", name: "VMO", items: [
-    { year: "Đề luyện", source: "Ký Sự Toán Học", title: "Đề luyện phong cách VMO — Mức khởi động", exam: "vmo" }
-  ]}
+  { id: "vmo", name: "VMO", items: [] }
 ];
 
 /* level: "Lớp 9" | "Chuyên" | "VMO"
@@ -114,56 +112,6 @@ const POSTS = [
 <li><b>Góc $60^\circ$:</b> $\widehat{A} = 60^\circ \Rightarrow \widehat{BOC} = \widehat{BIC} = 120^\circ$ nên $B, O, I, C$ đồng viên. Dùng cho bài 7.</li>
 </ol>`,
     solution: ""
-  },
-  {
-    id: "day-can-long", date: "2026-12-09", cat: "vmo", topic: "giai-tich", level: "VMO",
-    title: R`Dãy căn lồng nhau $u_{n+1} = \sqrt{2 + u_n}$`,
-    excerpt: R`Bài mở đầu chuyên đề dãy số: dãy đơn điệu và bị chặn thì hội tụ (định lý Weierstrass).`,
-    problem: R`Cho dãy số $(u_n)$ xác định bởi $u_1 = \sqrt2$ và $u_{n+1} = \sqrt{2 + u_n}$ với mọi $n \ge 1$. Chứng minh dãy có giới hạn hữu hạn và tìm giới hạn đó.`,
-    hint: R`Chứng minh $0 < u_n < 2$ bằng quy nạp, rồi xét $u_{n+1}^2 - u_n^2$.`,
-    solution: R`<b>Bị chặn.</b> $u_1 = \sqrt2 < 2$; nếu $0 < u_n < 2$ thì $0 < u_{n+1} = \sqrt{2+u_n} < \sqrt4 = 2$. Vậy $0 < u_n < 2$ với mọi $n$.<br>
-<b>Tăng.</b> $u_{n+1}^2 - u_n^2 = 2 + u_n - u_n^2 = (2 - u_n)(1 + u_n) > 0$, nên $u_{n+1} > u_n$.<br>
-Dãy tăng và bị chặn trên nên hội tụ về $L$ với $0 < L \le 2$. Chuyển qua giới hạn: $L = \sqrt{2+L} \iff L^2 - L - 2 = 0 \iff L = 2$ (loại $L=-1$).<br>
-Vậy <b>$\lim u_n = 2$</b>.`
-  },
-  {
-    id: "ah-2om", date: "2026-11-13", cat: "vmo", topic: "hinh-hoc", level: "VMO",
-    title: R`Bổ đề $AH = 2\,OM$ và đường thẳng Euler`,
-    excerpt: "Điểm đối xứng $A'$ của $A$ qua $O$ giúp tạo hình bình hành $BHCA'$.",
-    problem: R`Tam giác $ABC$ có trực tâm $H$, tâm ngoại tiếp $O$, $M$ là trung điểm $BC$. Chứng minh $\vec{AH} = 2\,\vec{OM}$, từ đó suy ra $O, G, H$ thẳng hàng ($G$ là trọng tâm).`,
-    hint: R`Gọi $A'$ là điểm đối xứng của $A$ qua $O$. Chứng minh $BHCA'$ là hình bình hành.`,
-    solution: R`$AA'$ là đường kính nên $A'B \perp AB$, mà $CH \perp AB$ nên $A'B \parallel CH$. Tương tự $A'C \parallel BH$. Vậy $BHCA'$ là hình bình hành, do đó $M$ là trung điểm $HA'$.<br>
-Trong $\triangle AHA'$, $OM$ là đường trung bình nên $\vec{AH} = 2\vec{OM}$.<br>
-Gọi $G = AM \cap OH$. Do $AH \parallel OM$ và $AH = 2OM$ nên $\dfrac{GA}{GM} = \dfrac{AH}{OM} = 2$, tức $G$ là trọng tâm. Vậy $O, G, H$ thẳng hàng và $GH = 2GO$. $\blacksquare$`
-  },
-  {
-    id: "ban-co-domino", date: "2026-10-30", cat: "vmo", topic: "to-hop", level: "VMO",
-    title: "Tô màu bàn cờ và quân domino",
-    excerpt: "Bất biến tô màu — công cụ số 1 cho các bài phủ hình.",
-    problem: R`Bỏ đi hai ô ở hai góc đối diện của bàn cờ $8 \times 8$. Có thể phủ kín $62$ ô còn lại bằng $31$ quân domino $1 \times 2$ được không?`,
-    hint: R`Hai ô góc đối diện có cùng màu.`,
-    solution: R`Tô bàn cờ đen trắng xen kẽ. Hai ô góc đối diện cùng màu (giả sử trắng), nên còn lại $32$ ô đen và $30$ ô trắng.<br>
-Mỗi domino luôn phủ đúng một ô đen và một ô trắng, nên $31$ domino phủ $31$ đen, $31$ trắng — mâu thuẫn. <b>Không thể</b>.`
-  },
-  {
-    id: "nguyen-to-2p", date: "2026-10-26", cat: "vmo", topic: "so-hoc", level: "VMO",
-    title: "Số nguyên tố $p$ để $2^p + p^2$ nguyên tố",
-    excerpt: "Xét số dư theo modulo 3 — mẹo kinh điển của số học olympic.",
-    problem: R`Tìm tất cả số nguyên tố $p$ sao cho $2^p + p^2$ cũng là số nguyên tố.`,
-    hint: R`Với $p > 3$ thì $p^2 \equiv 1 \pmod 3$ và $2^p \equiv 2 \pmod 3$.`,
-    solution: R`• $p = 2$: $4 + 4 = 8$, loại. • $p = 3$: $8 + 9 = 17$ nguyên tố, thỏa mãn.<br>
-• $p > 3$: $p$ lẻ nên $2^p \equiv (-1)^p \equiv 2 \pmod 3$; $p \not\equiv 0$ nên $p^2 \equiv 1 \pmod 3$. Do đó $3 \mid 2^p + p^2 > 3$, loại.<br>
-Đáp số <b>$p = 3$</b>.`
-  },
-  {
-    id: "pth-co-ban", date: "2026-10-22", cat: "vmo", topic: "pth", level: "VMO",
-    title: "Phương trình hàm: thế $x = 0$, $y = 0$",
-    excerpt: "Bước đầu tiên của mọi bài phương trình hàm — thế các giá trị đặc biệt.",
-    problem: R`Tìm tất cả hàm $f:\mathbb{R}\to\mathbb{R}$ thỏa mãn $f(x)f(y) - f(xy) = x + y$ với mọi $x, y \in \mathbb{R}$.`,
-    hint: R`Thế $x = y = 0$ để tìm $f(0)$.`,
-    solution: R`$x=y=0$: $f(0)^2 - f(0) = 0 \Rightarrow f(0) \in \{0; 1\}$.<br>
-$y = 0$: $f(x)f(0) - f(0) = x$. Nếu $f(0) = 0$ thì $0 = x$ với mọi $x$, vô lí. Vậy $f(0) = 1$ và $f(x) = x + 1$.<br>
-Thử lại: $(x+1)(y+1) - (xy+1) = x + y$ ✓. Đáp số <b>$f(x) = x + 1$</b>.`
   },
   {
     id: "lo-trinh-6-thang", date: "2026-10-12", cat: "kinh-nghiem", topic: "lo-trinh", level: "Lớp 9",
@@ -212,16 +160,6 @@ const PUZZLES_OLYMPIC = [
 ];
 
 const EXAMS = {
-  vmo: {
-    title: "Đề luyện phong cách VMO — Mức khởi động", minutes: 180,
-    questions: [
-      { pts: 5, q: R`Tìm tất cả số nguyên tố $p$ sao cho $2^p + p^2$ là số nguyên tố.`, key: R`Xét mod 3: $p = 3$.` },
-      { pts: 5, q: R`Tìm tất cả hàm $f:\mathbb{R}\to\mathbb{R}$ thỏa $f(x)f(y) - f(xy) = x + y$ với mọi $x, y$.`, key: R`$f(0) = 1$, $f(x) = x + 1$.` },
-      { pts: 5, q: R`Tam giác $ABC$ có trực tâm $H$, tâm ngoại tiếp $O$, trọng tâm $G$. Chứng minh $O, G, H$ thẳng hàng và $GH = 2GO$.`, key: R`$\vec{AH} = 2\vec{OM}$ qua hình bình hành $BHCA'$.` },
-      { pts: 5, q: R`Chọn $51$ số từ $\{1, 2, \dots, 100\}$. Chứng minh có hai số mà số này chia hết cho số kia. Kết luận còn đúng không nếu chỉ chọn $50$ số?`,
-        key: R`Dirichlet theo phần lẻ. Với 50 số: chọn $\{51, 52, \dots, 100\}$ thì không có cặp nào — kết luận sai.` }
-    ]
-  }
 };
 
 const ROADMAP = [
@@ -303,7 +241,7 @@ const ROADMAPS = {
           { title: "Dồn biến & Phương pháp pqr", desc: "Đưa về trường hợp hai biến bằng nhau, đổi biến theo p, q, r." }
         ]},
         { title: "Phương trình hàm", lessons: [
-          { title: "Thế biến & Giá trị đặc biệt", desc: "Thế x = 0, y = 0, x = y để thu thông tin ban đầu.", post: "pth-co-ban" },
+          { title: "Thế biến & Giá trị đặc biệt", desc: "Thế x = 0, y = 0, x = y để thu thông tin ban đầu." },
           { title: "Hàm cộng tính Cauchy", desc: R`Phương trình $f(x+y) = f(x) + f(y)$ trên $\mathbb{Q}$, điều kiện đơn điệu, liên tục.` },
           { title: "Đơn ánh, toàn ánh & Điểm bất động", desc: "Khai thác tính chất ánh xạ để giải phương trình hàm." },
           { title: "Phương trình hàm trên tập số nguyên", desc: R`Hàm $f: \mathbb{N} \to \mathbb{N}$, quy nạp và kẹp giá trị.` }
@@ -311,7 +249,7 @@ const ROADMAPS = {
       ]},
       { name: "Giải tích", modules: [
         { title: "Dãy số & Giới hạn", lessons: [
-          { title: "Dãy đơn điệu & bị chặn", desc: "Định lý Weierstrass, quy nạp chứng minh tính bị chặn.", post: "day-can-long" },
+          { title: "Dãy đơn điệu & bị chặn", desc: "Định lý Weierstrass, quy nạp chứng minh tính bị chặn." },
           { title: "Dãy truy hồi tuyến tính", desc: "Phương trình đặc trưng, công thức số hạng tổng quát." },
           { title: "Dãy sinh bởi hàm số", desc: R`Dãy $u_{n+1} = f(u_n)$, điểm bất động, ánh xạ co.` },
           { title: "Định lý Stolz & Trung bình Cesàro", desc: R`Tìm giới hạn dạng $\frac{a_n}{b_n}$ và tốc độ hội tụ.` }
@@ -333,7 +271,7 @@ const ROADMAPS = {
           { title: "Định lý thặng dư Trung Hoa", desc: "Giải hệ đồng dư và bài toán tồn tại." }
         ]},
         { title: "Số nguyên tố & Lũy thừa", lessons: [
-          { title: "Số nguyên tố trong bài toán Olympic", desc: "Xét số dư để loại trừ, tìm số nguyên tố thỏa mãn.", post: "nguyen-to-2p" },
+          { title: "Số nguyên tố trong bài toán Olympic", desc: "Xét số dư để loại trừ, tìm số nguyên tố thỏa mãn." },
           { title: "Bổ đề nâng lũy thừa (LTE)", desc: R`Số mũ của $p$ trong $a^n - b^n$.` },
           { title: "Thặng dư bình phương", desc: "Ký hiệu Legendre, luật thuận nghịch bình phương." }
         ]},
@@ -345,7 +283,7 @@ const ROADMAPS = {
       ]},
       { name: "Hình học", modules: [
         { title: "Điểm & Đường đặc biệt", lessons: [
-          { title: "Trực tâm, tâm ngoại tiếp & Đường thẳng Euler", desc: R`Bổ đề $AH = 2\,OM$, đường tròn Euler.`, post: "ah-2om" },
+          { title: "Trực tâm, tâm ngoại tiếp & Đường thẳng Euler", desc: R`Bổ đề $AH = 2\,OM$, đường tròn Euler.` },
           { title: "Tâm nội tiếp & Bàng tiếp", desc: "Bổ đề cái lá (trillium), điểm chính giữa cung." }
         ]},
         { title: "Phương tích & Đẳng phương", lessons: [
@@ -368,7 +306,7 @@ const ROADMAPS = {
           { title: "Hàm sinh", desc: "Biểu diễn dãy đếm bằng chuỗi lũy thừa." }
         ]},
         { title: "Bất biến, Tô màu & Trò chơi", lessons: [
-          { title: "Tô màu & Phủ hình", desc: "Bất biến tô màu cho bài toán phủ bàn cờ.", post: "ban-co-domino" },
+          { title: "Tô màu & Phủ hình", desc: "Bất biến tô màu cho bài toán phủ bàn cờ." },
           { title: "Bất biến & Đơn biến", desc: "Đại lượng không đổi hoặc đơn điệu qua mỗi bước." },
           { title: "Trò chơi tổ hợp", desc: "Vị trí thắng – thua, chiến thuật đối xứng." }
         ]},
@@ -379,7 +317,6 @@ const ROADMAPS = {
       ]},
       { name: "Luyện đề", modules: [
         { title: "Đề thi VMO", lessons: [
-          { title: "Đề luyện phong cách VMO — Mức khởi động", desc: "4 bài, 180 phút, có phòng thi bấm giờ và hướng dẫn chấm.", exam: "vmo" },
           { title: "Đề luyện VMO — Ngày 1 & Ngày 2", desc: "Đề hai ngày theo cấu trúc kỳ thi chọn HSG Quốc gia." }
         ]}
       ]}
