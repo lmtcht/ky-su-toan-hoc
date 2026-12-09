@@ -3,10 +3,10 @@
    Khi apiKey còn để trống, trang chạy như cũ: không hiện nút đăng nhập và khung bình luận. */
 export default {
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    appId: ""
+    apiKey: "AIzaSyD6fsSge7m03GXq1yKHB6OzYFtqhq6tzLw",
+    authDomain: "ky-su-toan-hoc.firebaseapp.com",
+    projectId: "ky-su-toan-hoc",
+    appId: "1:840935349277:web:370d02bd45df79fb863af4"
   },
   /* Email tài khoản quản trị của thầy (chữ thường), phải trùng với email trong firestore.rules */
   adminEmail: "",
