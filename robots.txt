@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Khi có tên miền, sửa địa chỉ bên dưới
+Sitemap: https://lmtcht.github.io/To-n-1-Kho-36/sitemap.xml

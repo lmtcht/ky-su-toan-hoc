@@ -1,0 +1,16 @@
+{
+  "name": "Ký Sự Toán Học",
+  "short_name": "Ký Sự Toán",
+  "description": "Ôn thi vào 10 Chuyên Toán và Olympic Toán: chuyên đề, lộ trình, đề thi thử và công cụ LaTeX.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f1",
+  "theme_color": "#0e8a96",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
