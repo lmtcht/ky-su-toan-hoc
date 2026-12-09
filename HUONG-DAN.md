@@ -63,9 +63,28 @@ Mã nằm trong `assets/tools.js`, mở tại `index.html#tool`:
 - **LaTeX-OCR** (`#tool-ocr`): cần máy chủ / dịch vụ OCR nên hiện chỉ là thẻ "Sắp có".
 
 ## 5. Câu đố trong tuần & nhận "Gửi lời giải của bạn"
-**Câu hỏi:** hai mục trong `assets/data.js` — `PUZZLES` (THCS) và `PUZZLES_OLYMPIC` (Olympic). Hiện cả hai đang rỗng nên ô "Câu đố trong tuần" ở trang chủ tự ẩn; thêm câu vào là hiện lại.
-Mỗi thứ Hai, mỗi mục tự chuyển sang câu tiếp theo trong danh sách. Câu có `a` (đáp số dạng số) thì hiện ô kiểm tra
-đáp số; câu chứng minh thì bỏ `a`, thêm `hint` (gợi ý).
+**Tự động mỗi tuần, lấy từ bài viết của bạn:** mỗi thứ Hai, trang tự chọn ngẫu nhiên một câu cho mỗi tab:
+- **THCS**: một bài trong các bài viết chuyên mục Toán Chuyên (mỗi bài trong phiếu `<ol class="ws">` là một câu;
+  bỏ qua chủ đề Luyện Đề và Trắc Nghiệm).
+- **Olympic (THPT)**: một bài trong các bài viết chuyên mục Olympic.
+
+Câu được giữ nguyên cả tuần (mọi học sinh thấy cùng một câu), không lặp lại cho tới khi đã dùng hết, sau đó bắt đầu
+vòng mới. Bài viết đăng giữa tuần được đưa vào bốc thăm **từ thứ Hai tuần sau**, nên câu của tuần đang chạy không bị đổi.
+Dưới đề có dòng "Chủ đề · Trích từ Bài n, <tên bài viết>" dẫn về bài gốc.
+Không muốn lấy một bài viết làm câu đố: thêm `puzzle: false` vào bài viết đó.
+
+**Kho riêng (tuỳ chọn):** muốn đưa thêm câu không nằm trong bài viết nào, chép mẫu dưới đây vào `PUZZLES` (THCS)
+hoặc `PUZZLES_OLYMPIC` (THPT) trong `assets/data.js`:
+
+```js
+{ date: "2026-12-14", topic: "Số Học",
+  q: R`Đề bài, công thức trong $...$. Nhiều ý thì dùng <ol type="a"><li>Ý a</li><li>Ý b</li></ol>`,
+  hint: R`Gợi ý (cho bài chứng minh).` },
+```
+
+- `date`: ngày đưa vào kho; câu được bốc từ thứ Hai đầu tiên kể từ ngày này (đặt ngày thứ Hai để dùng ngay tuần đó). `topic`: chủ đề.
+- `hint`: gợi ý thu gọn, học sinh bấm mới mở. Có thể bỏ.
+- Câu có đáp số dạng số: thêm `a: "29"` (hiện ô kiểm tra đáp số) và `why: R`...`` (giải thích khi đúng).
 
 **Nhận lời giải về email (làm một lần, khoảng 2 phút):**
 1. Mở `assets/data.js`, điền email của bạn: `solution: { email: "ten-ban@gmail.com", endpoint: "" }`.
@@ -83,7 +102,7 @@ Nếu đã có Formspree / Google Apps Script, điền vào `endpoint` thay cho 
 - `SITE.exams`: ngày thi để đếm ngược.
 - `SITE.sample = false` sau khi đã xóa hết bài mẫu (ẩn dòng "Đang hiển thị bài mẫu").
 - `SERIES`: các link chuỗi bài màu xanh ở thanh bên.  `CATEGORIES`: chuyên mục lớn và chủ đề con.
-- `PUZZLES`: câu đố trong tuần (đáp án là số).  `EXAMS`: đề trong phòng thi thử.
+- `PUZZLES`, `PUZZLES_OLYMPIC`: kho câu đố riêng, bổ sung cho câu lấy từ bài viết (xem mục 5).  `EXAMS`: đề trong phòng thi thử.
 
 ## 7. Lưu ý khi cập nhật
 - **Tăng số phiên bản** `?v=2` → `?v=3` trong `index.html` (và `tools.js?v=` trong `assets/app.js`) mỗi khi sửa CSS/JS,

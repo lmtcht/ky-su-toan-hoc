@@ -485,11 +485,30 @@
   }
 
   /* ---------- VIDEO, CÂU ĐỐ, ĐẾM NGƯỢC, LỘ TRÌNH ---------- */
-  /* Câu đố trong tuần: hai mục THCS / Olympic, đổi câu vào thứ Hai hằng tuần */
+  /* Câu đố trong tuần: hai mục THCS / Olympic, đổi câu vào thứ Hai hằng tuần.
+     Nguồn câu: (1) từng bài trong các bài viết đã đăng (THCS: Toán Chuyên, Olympic: chuyên mục vmo),
+     (2) kho riêng PUZZLES / PUZZLES_OLYMPIC trong data.js. */
   const weekStart = d => new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7);
+  const PZ_SKIP_TOPICS = ["de-thi", "trac-nghiem"];       // đề thi trọn bộ, trắc nghiệm: không lấy làm câu đố
+  function postPuzzles(cat) {
+    const out = [];
+    POSTS.filter(p => p.cat === cat && p.puzzle !== false && !PZ_SKIP_TOPICS.includes(p.topic) && p.problem).forEach(p => {
+      const t = document.createElement("template"); t.innerHTML = p.problem;
+      const topic = topicName(p.cat, p.topic);
+      const items = t.content.querySelectorAll("ol.ws > li");
+      if (items.length) items.forEach((li, i) => out.push({ key: `${p.id}#${i + 1}`, date: p.date, q: li.innerHTML.trim(), topic,
+        src: { id: p.id, title: p.title, n: i + 1 } }));
+      else out.push({ key: p.id, date: p.date, q: p.problem, topic, src: { id: p.id, title: p.title } });
+    });
+    return out;
+  }
+  const ownPuzzles = (list, id) => (list || []).map((z, i) => ({ ...z, key: z.key || `${id}:${i + 1}`, date: z.date || "" }));
   const PZ_SETS = [
-    { id: "thcs", name: "THCS", sub: "Chuyên Toán lớp 9", list: PUZZLES, solvedKey: k => "pzw:" + k, streakKey: "streakw" },
-    { id: "olympic", name: "Olympic", sub: "THPT · VMO", list: typeof PUZZLES_OLYMPIC !== "undefined" ? PUZZLES_OLYMPIC : [],
+    { id: "thcs", name: "THCS", sub: "Chuyên Toán lớp 9",
+      list: [...ownPuzzles(PUZZLES, "thcs"), ...postPuzzles("toan-chuyen")],
+      solvedKey: k => "pzw:" + k, streakKey: "streakw" },
+    { id: "olympic", name: "Olympic", sub: "THPT · VMO",
+      list: [...ownPuzzles(typeof PUZZLES_OLYMPIC !== "undefined" ? PUZZLES_OLYMPIC : [], "olympic"), ...postPuzzles("vmo")],
       solvedKey: k => "pzw:olympic:" + k, streakKey: "streakw:olympic" }
   ].filter(s => s.list.length);
   function weekInfo() {
@@ -498,12 +517,38 @@
     const prev = localDay(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() - 7));
     return { key, prev, label: `${fmtDate(key).slice(0, 5)} – ${fmtDate(localDay(sun))}`, idx: Math.round(Date.parse(key) / 6048e5) };
   }
+  /* Chọn ngẫu nhiên nhưng cố định theo tuần. Đi lần lượt từng tuần kể từ PZ_START: mỗi tuần chỉ xét các câu
+     có ngày đăng không muộn hơn thứ Hai tuần đó, bốc ngẫu nhiên (hạt giống = mục + tuần) một câu chưa dùng;
+     dùng hết thì bắt đầu vòng mới. Bài đăng giữa tuần chỉ vào kho từ tuần sau, nên câu của tuần đang chạy
+     và các tuần trước không bị đổi khi thêm bài. */
+  const PZ_START = "2026-12-07";
+  function seededRandom(seed) {
+    let h = 2166136261;
+    for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
+    for (let k = 0; k < 4; k++) rnd();
+    return rnd;
+  }
+  function pickWeekly(set, weekKey) {
+    const used = new Set();
+    let pick = null;
+    for (let d = new Date(PZ_START + "T00:00"); localDay(d) <= weekKey; d.setDate(d.getDate() + 7)) {
+      const wk = localDay(d);
+      let pool = set.list.filter(z => z.date <= wk);
+      if (!pool.length) continue;
+      let fresh = pool.filter(z => !used.has(z.key));
+      if (!fresh.length) { used.clear(); fresh = pool; }
+      pick = fresh[Math.floor(seededRandom(set.id + ":" + wk)() * fresh.length)];
+      used.add(pick.key);
+    }
+    return pick || set.list[0];
+  }
   function renderPuzzle() {
     if (!PZ_SETS.length) { $("#puzzle").style.display = $("#puzzle").previousElementSibling.style.display = "none"; return; }
     const w = weekInfo();
     const tab = store.get("pzTab", "thcs");
     const set = PZ_SETS.find(s => s.id === tab) || PZ_SETS[0];
-    const pz = set.list[w.idx % set.list.length];
+    const pz = pickWeekly(set, w.key);
     const solved = store.get(set.solvedKey(w.key), false);
     const streak = store.get(set.streakKey, { n: 0, last: "" });
     const sent = store.get(`solSent:${set.id}:${w.key}`, false);
@@ -513,6 +558,8 @@
         return `<button role="tab" aria-selected="${s === set}" class="${s === set ? "on" : ""}" data-pz="${s.id}">
           <b>${s.name}</b><small>${s.sub}</small>${done ? '<i title="Đã làm">✓</i>' : ""}</button>`; }).join("")}</div>
       <div class="top"><span class="kicker">✦ Câu đố tuần · ${set.name}</span><span class="badge">${w.label}</span></div>
+      ${pz.topic || pz.src ? `<p class="streak">${pz.topic ? "Chủ đề: " + esc(pz.topic) : ""}${pz.topic && pz.src ? " · " : ""}${pz.src
+        ? `Trích từ <a href="#bai-${pz.src.id}">${pz.src.n ? "Bài " + pz.src.n + ", " : ""}${pz.src.title}</a>` : ""}</p>` : ""}
       <div class="q">${pz.q}</div>
       ${pz.a ? `
         <form id="pzForm"><input id="pzIn" placeholder="Nhập đáp số..." autocomplete="off" inputmode="decimal" aria-label="Đáp số" ${solved ? "disabled" : ""}>
