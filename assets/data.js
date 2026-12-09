@@ -113,6 +113,71 @@ const POSTS = [
 </ol>`,
     solution: ""
   }
+  ,
+  {
+    id: "bo-de-lte", date: "2026-12-09", cat: "vmo", topic: "so-hoc", level: "VMO",
+    tex: "tai-lieu/bo-de-lte.tex",
+    title: R`Bổ đề nâng lũy thừa (LTE)`,
+    excerpt: R`19 bài tập dùng bổ đề LTE $v_p(a^n - b^n) = v_p(a - b) + v_p(n)$: ước lượng số mũ, giải phương trình nghiệm nguyên và gọi ước nguyên tố nhỏ nhất để đánh giá.`,
+    problem: R`<p class="ws-sub">I. Sử dụng LTE để ước lượng</p>
+<ol class="ws">
+<li>Tìm số tự nhiên $n$ lớn nhất sao cho $5^n \mid 7^{1000} - 2^{1000}$.</li>
+<li>Tìm tất cả số nguyên dương $n$ thỏa mãn $v_2(n^{n-1} - 1) = 2025$.</li>
+<li>Cho $n$ là số nguyên dương. Chứng minh rằng tồn tại số nguyên dương $k$ sao cho $2^n \mid 51^k - 17$.</li>
+</ol>
+<p class="ws-sub">II. Giải phương trình nghiệm nguyên</p>
+<ol class="ws" style="counter-reset:bai 3">
+<li>Tìm tất cả các số nguyên dương $n$ sao cho $\dfrac{10^n}{n^3 + n^2 + n + 1}$ là số nguyên.</li>
+<li>Tìm tất cả các số nguyên tố $p > 3$, số nguyên dương lẻ $k$ và số nguyên dương $a$ sao cho $(p - 1)! + a^{p-1} = p^k$.</li>
+<li>Tìm tất cả các bộ ba số nguyên dương $(p, n, k)$, trong đó $p$ là số nguyên tố Fermat (tức $p = 2^{2^m} + 1$ với $m$ là số tự nhiên), thỏa mãn $$p^n + n = (n + 1)^k.$$</li>
+<li>Tìm tất cả số nguyên dương $k$ sao cho với $k$ số nguyên tố đầu tiên $p_1, p_2, \dots, p_k$ tồn tại các số tự nhiên $a, n$ ($n > 1$) thỏa mãn <span style="white-space:nowrap">$p_1p_2\cdots p_k - 1 = a^n$.</span></li>
+<li>Tìm tất cả các bộ bốn số nguyên dương $(x, r, p, n)$ sao cho $p$ là số nguyên tố, $n, r > 1$ và $x^r - 1 = p^n$.</li>
+</ol>
+<p class="ws-sub">III. Gọi ước nguyên tố và dùng LTE đánh giá</p>
+<ol class="ws" style="counter-reset:bai 8">
+<li><ol class="ws-p"><li>Tìm tất cả số nguyên dương $n$ thỏa mãn $n^3 \mid 3^n - 1$.</li>
+  <li>Tìm tất cả số nguyên dương $n$ thỏa mãn $n(2n + 1)^2 \mid 7^n + 1$.</li></ol></li>
+<li>Xác định tất cả các số nguyên $n > 1$ sao cho $\dfrac{2^n + 1}{n^2}$ là số nguyên.</li>
+<li>Tìm tất cả các số nguyên $a, b > 1$ thỏa mãn $b^a \mid a^b - 1$.</li>
+<li><ol class="ws-p"><li>Tìm tất cả các số nguyên dương $a$ sao cho có vô hạn số nguyên dương $n$ thỏa mãn $n \mid a^n - 1$.</li>
+  <li>Cho số nguyên dương $n$ thỏa mãn: với mọi số nguyên dương lẻ $a$ nguyên tố cùng nhau với $n$ thì $2n^2 \mid a^n - 1$. Chứng minh rằng $n$ không chia hết cho bình phương của số nguyên tố nào.</li></ol></li>
+<li>Cho $a, b$ là hai số thực phân biệt sao cho các số $a - b,\ a^2 - b^2,\ a^3 - b^3,\ \dots$ đều là số nguyên. Chứng minh rằng $a, b$ đều là số nguyên.</li>
+<li>Cho các số nguyên dương $a > b > 1$ với $b$ lẻ, và số nguyên dương $n$. Chứng minh rằng nếu $b^n \mid a^n - 1$ thì $a^b > \dfrac{3^n}{n}$.</li>
+<li>Cho số nguyên tố $p \ne 3$ và các số nguyên $a, b$ sao cho $p \mid a + b$ và $p^2 \mid a^3 + b^3$. Chứng minh rằng $p^2 \mid a + b$ hoặc $p^3 \mid a^3 + b^3$.</li>
+<li>Cho $m$ và $n$ là các số nguyên dương. Chứng minh rằng nếu với mỗi số nguyên dương $l$ có vô số số nguyên tố $p$ sao cho $p^m \equiv 1 \pmod{b^m}$ thì $b^{m-1} \mid n$.</li>
+<li>Tìm tất cả các số nguyên $b \ge 9$ sao cho với mọi $n$, số
+$$\underbrace{11\dots1}_{n-1 \text{ chữ số } 1}\,0\,\underbrace{77\dots7}_{n-1 \text{ chữ số } 7}\,8\,\underbrace{11\dots1}_{n-1 \text{ chữ số } 1}$$
+khi biểu diễn trong hệ cơ số $b$ là một số lập phương khi chuyển sang hệ cơ số $10$.</li>
+<li>Cho số nguyên dương $n$ không chia hết cho bình phương của số nguyên tố nào. Chứng minh rằng không tồn tại cặp số nguyên dương $(x, y)$ nguyên tố cùng nhau sao cho $(x + y)^3 \mid x^n + y^n$.</li>
+<li>Tìm các số nguyên dương $a, m, n$ với $a > 1$, $m > n$ sao cho mọi ước nguyên tố của $a^m - 1$ đều là ước của $a^n - 1$.</li>
+</ol>`,
+    hint: R`<b>Bổ đề LTE.</b> Cho $p$ là số nguyên tố lẻ, $a, b$ nguyên, $p \mid a - b$, $p \nmid ab$. Khi đó với mọi $n \ge 1$:
+$$v_p(a^n - b^n) = v_p(a - b) + v_p(n),$$
+và nếu $n$ lẻ, $p \mid a + b$ thì $v_p(a^n + b^n) = v_p(a + b) + v_p(n)$. Với $p = 2$, $a, b$ lẻ: $v_2(a^n - b^n) = v_2(a - b)$ khi $n$ lẻ, và $v_2(a^n - b^n) = v_2(a - b) + v_2(a + b) + v_2(n) - 1$ khi $n$ chẵn.
+<p><b>Gợi ý và đáp số:</b></p>
+<ol>
+<li>$v_5 = v_5(7 - 2) + v_5(1000) = 1 + 3$, nên $n = 4$.</li>
+<li>$n$ lẻ, $n - 1$ chẵn: $v_2 = 2v_2(n-1) + v_2(n+1) - 1$. Đáp số $n = 2^{2024}m - 1$ với $m$ lẻ.</li>
+<li>$v_2(51^2 - 1) = 3$, nên các lũy thừa của $51^2$ cho mọi số dư $\equiv 1 \pmod 8$ theo modulo $2^n$; chọn $k$ chẵn.</li>
+<li>Mẫu bằng $(n + 1)(n^2 + 1)$. Đáp số $n \in \{1, 3, 7\}$.</li>
+<li>Không có bộ số nào (bộ duy nhất với $p > 3$ là $p = 5, a = 1, k = 2$ nhưng $k$ chẵn).</li>
+<li>$(p, n, k) = (3, 1, 2)$ và $(5, 2, 3)$.</li>
+<li>Chỉ có $k = 1$ ($2 - 1 = 1^n$).</li>
+<li>$(x, r, p, n) = (3, 2, 2, 3)$.</li>
+<li>a) $n \in \{1, 2\}$; b) $n = 2$. Xét ước nguyên tố nhỏ nhất của $n$.</li>
+<li>$n = 3$ (IMO 1990).</li>
+<li>$(a, b) = (3, 2)$.</li>
+<li>a) Mọi $a \ne 2$ (với $a \ge 3$ chọn $n = q^t$, $q$ là ước nguyên tố của $a - 1$).</li>
+<li>Xét $a^n - b^n$ với $n = 1, 2$ để có $a + b$, $ab$ hữu tỉ rồi dùng LTE cho mẫu số.</li>
+<li>Gọi $p$ là ước nguyên tố của $b$, dùng LTE ước lượng $v_p(a^n - 1)$.</li>
+<li>$a^2 - ab + b^2 \equiv 3a^2 \pmod p$.</li>
+<li>Bài 16: chưa có gợi ý.</li>
+<li>Bài 17: chưa có gợi ý.</li>
+<li>Xét riêng $n$ chẵn, $n$ lẻ; với ước nguyên tố lẻ $p$ của $x + y$ dùng LTE.</li>
+<li>$a = 2^s - 1$ ($s \ge 2$), $m = 2$, $n = 1$.</li>
+</ol>`,
+    solution: ""
+  }
 ];
 
 /* ---------- CÂU ĐỐ TRONG TUẦN ----------
@@ -204,7 +269,11 @@ const ROADMAPS = {
     chapters: [
       { name: "Đại số", modules: [] },
       { name: "Giải tích", modules: [] },
-      { name: "Số học", modules: [] },
+      { name: "Số học", modules: [
+        { title: "Bổ đề nâng lũy thừa (LTE)", lessons: [
+          { title: "Bổ đề nâng lũy thừa (LTE)", desc: R`19 bài: ước lượng số mũ, phương trình nghiệm nguyên, gọi ước nguyên tố và đánh giá.`, post: "bo-de-lte" }
+        ] }
+      ] },
       { name: "Hình học", modules: [] },
       { name: "Tổ hợp", modules: [] },
       { name: "Luyện đề", modules: [] }
