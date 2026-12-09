@@ -7,7 +7,7 @@ const R = String.raw;
 
 const SITE = {
   // Đặt false khi đã thay toàn bộ bài mẫu bằng tài liệu của bạn
-  sample: true,
+  sample: false,
   /* NƠI NHẬN "GỬI LỜI GIẢI" (câu đố trong tuần) — chọn MỘT trong hai cách:
      1) email: điền email của bạn. Trang gửi qua dịch vụ miễn phí FormSubmit (formsubmit.co), không cần tài khoản.
         Lần gửi đầu tiên, FormSubmit gửi tới email này một thư "Activate Form" → bấm kích hoạt một lần là xong.
@@ -112,18 +112,6 @@ const POSTS = [
 <li><b>Góc $60^\circ$:</b> $\widehat{A} = 60^\circ \Rightarrow \widehat{BOC} = \widehat{BIC} = 120^\circ$ nên $B, O, I, C$ đồng viên. Dùng cho bài 7.</li>
 </ol>`,
     solution: ""
-  },
-  {
-    id: "lo-trinh-6-thang", date: "2026-10-12", cat: "kinh-nghiem", topic: "lo-trinh", level: "Lớp 9",
-    title: "Lộ trình 6 tháng nước rút thi chuyên Toán",
-    excerpt: "Học gì, làm bao nhiêu đề, khi nào bắt đầu luyện hình — kinh nghiệm từ các anh chị khóa trước.",
-    problem: R`<b>Tháng 12–1:</b> Chắc chắn toàn bộ chương trình lớp 9 (căn thức, hàm số, Vi-ét, hệ phương trình, đường tròn).<br>
-<b>Tháng 2–3:</b> Chuyên đề nâng cao: phương trình vô tỉ, nghiệm nguyên, chia hết, Cô-si & Bunhiacopxki, các mô hình hình học (tứ giác nội tiếp, hệ thức lượng).<br>
-<b>Tháng 4:</b> Tổ hợp – Dirichlet, cực hạn, bất biến; mỗi tuần 2 đề chuyên các tỉnh.<br>
-<b>Tháng 5:</b> Mỗi tuần 3 đề bấm giờ 150 phút, ghi sổ lỗi sai, ôn lại bổ đề hình.<br>
-<b>Tuần cuối:</b> Không học mới — làm lại các bài từng sai, giữ sức khỏe.`,
-    hint: R`Mẹo: luôn viết lời giải đầy đủ như khi thi, đừng chỉ "nghĩ ra" là bỏ qua.`,
-    solution: R`Sau khi đỗ chuyên, hãy bắt đầu sớm với hình học olympic, số học (đồng dư, Fermat nhỏ) và phương trình hàm để chuẩn bị cho đội tuyển HSG tỉnh và VMO.`
   }
 ];
 
@@ -142,22 +130,7 @@ const PUZZLES = [
 ];
 
 /* ---------- PHÒNG THI THỬ ---------- */
-const PUZZLES_OLYMPIC = [
-  { q: R`Tìm tất cả số nguyên dương $n$ sao cho $n^4 + 4$ là số nguyên tố.`, a: "1",
-    why: R`Hằng đẳng thức Sophie Germain: $n^4 + 4 = (n^2 - 2n + 2)(n^2 + 2n + 2)$. Thừa số nhỏ bằng $1$ khi và chỉ khi $n = 1$, khi đó $n^4+4 = 5$.` },
-  { q: R`Chứng minh rằng với mọi số thực dương $a, b, c$: $$\frac{a}{b+c} + \frac{b}{c+a} + \frac{c}{a+b} \ge \frac32.$$`,
-    hint: R`Viết $\frac{a}{b+c} = \frac{a^2}{ab+ac}$ rồi dùng bất đẳng thức Cauchy – Schwarz dạng Engel, sau đó $(a+b+c)^2 \ge 3(ab+bc+ca)$.` },
-  { q: R`Tìm số dư khi chia $3^{2026}$ cho $100$.`, a: "29",
-    why: R`$3^{20} \equiv 1 \pmod{100}$ và $2026 = 20\cdot 101 + 6$ nên $3^{2026} \equiv 3^6 = 729 \equiv 29$.` },
-  { q: R`Tìm tất cả hàm liên tục $f:\mathbb{R}\to\mathbb{R}$ thỏa mãn $f(x+y) = f(x) + f(y) + 2xy$ với mọi $x, y$.`,
-    hint: R`Đặt $g(x) = f(x) - x^2$, chứng minh $g$ cộng tính và liên tục, từ đó $g(x) = cx$. Đáp số $f(x) = x^2 + cx$.` },
-  { q: R`Có bao nhiêu cách lát kín bảng $2 \times 10$ bằng các quân domino $1\times 2$?`, a: "89",
-    why: R`Gọi $T_n$ là số cách lát bảng $2\times n$: $T_n = T_{n-1} + T_{n-2}$, $T_1 = 1$, $T_2 = 2$, suy ra $T_{10} = 89$.` },
-  { q: R`Cho dãy $u_1 = 1$, $u_{n+1} = u_n + \dfrac{1}{u_n}$. Chứng minh $u_{2026} > 63$.`,
-    hint: R`Bình phương: $u_{n+1}^2 = u_n^2 + 2 + \frac{1}{u_n^2} > u_n^2 + 2$, suy ra $u_n^2 > 2n - 1$ với $n \ge 2$, và $63^2 = 3969 < 4051$.` },
-  { q: R`Có bao nhiêu số nguyên dương $n \le 1000$ sao cho $n^2 + 1$ chia hết cho $5$?`, a: "400",
-    why: R`$n^2 \equiv -1 \equiv 4 \pmod 5 \iff n \equiv 2$ hoặc $3 \pmod 5$: mỗi $5$ số liên tiếp có $2$ số, nên có $400$ số.` }
-];
+const PUZZLES_OLYMPIC = [];
 
 const EXAMS = {
 };
@@ -230,95 +203,33 @@ const ROADMAPS = {
     desc: "Hệ thống chuyên đề bồi dưỡng đội tuyển HSG tỉnh, VMO và TST, gồm Đại số, Giải tích, Số học, Hình học, Tổ hợp và luyện đề hai ngày thi.",
     chapters: [
       { name: "Đại số", modules: [
-        { title: "Đa thức", lessons: [
-          { title: "Nghiệm & Định lý Vi-ét tổng quát", desc: "Định lý Bézout, đa thức đối xứng, Vi-ét cho đa thức bậc n." },
-          { title: "Đa thức hệ số nguyên", desc: R`Tính chất $a - b \mid P(a) - P(b)$, tiêu chuẩn Eisenstein, đa thức bất khả quy.` },
-          { title: "Nội suy Lagrange", desc: "Xây dựng đa thức qua các điểm cho trước và ước lượng hệ số." }
-        ]},
-        { title: "Bất đẳng thức Olympic", lessons: [
-          { title: "AM – GM & Cauchy – Schwarz nâng cao", desc: "Chọn điểm rơi, cân bằng hệ số, dạng Engel và Hölder." },
-          { title: "Kỹ thuật SOS & Schur", desc: R`Phân tích tổng bình phương, bất đẳng thức Schur bậc $t$.` },
-          { title: "Dồn biến & Phương pháp pqr", desc: "Đưa về trường hợp hai biến bằng nhau, đổi biến theo p, q, r." }
-        ]},
-        { title: "Phương trình hàm", lessons: [
-          { title: "Thế biến & Giá trị đặc biệt", desc: "Thế x = 0, y = 0, x = y để thu thông tin ban đầu." },
-          { title: "Hàm cộng tính Cauchy", desc: R`Phương trình $f(x+y) = f(x) + f(y)$ trên $\mathbb{Q}$, điều kiện đơn điệu, liên tục.` },
-          { title: "Đơn ánh, toàn ánh & Điểm bất động", desc: "Khai thác tính chất ánh xạ để giải phương trình hàm." },
-          { title: "Phương trình hàm trên tập số nguyên", desc: R`Hàm $f: \mathbb{N} \to \mathbb{N}$, quy nạp và kẹp giá trị.` }
-        ]}
+        { title: "Đa thức", lessons: [] },
+        { title: "Bất đẳng thức Olympic", lessons: [] },
+        { title: "Phương trình hàm", lessons: [] }
       ]},
       { name: "Giải tích", modules: [
-        { title: "Dãy số & Giới hạn", lessons: [
-          { title: "Dãy đơn điệu & bị chặn", desc: "Định lý Weierstrass, quy nạp chứng minh tính bị chặn." },
-          { title: "Dãy truy hồi tuyến tính", desc: "Phương trình đặc trưng, công thức số hạng tổng quát." },
-          { title: "Dãy sinh bởi hàm số", desc: R`Dãy $u_{n+1} = f(u_n)$, điểm bất động, ánh xạ co.` },
-          { title: "Định lý Stolz & Trung bình Cesàro", desc: R`Tìm giới hạn dạng $\frac{a_n}{b_n}$ và tốc độ hội tụ.` }
-        ]},
-        { title: "Hàm số liên tục", lessons: [
-          { title: "Giới hạn & Liên tục", desc: "Giới hạn hàm số, tính liên tục trên đoạn." },
-          { title: "Định lý giá trị trung gian", desc: "Chứng minh phương trình có nghiệm, bài toán tồn tại." }
-        ]},
-        { title: "Đạo hàm & Ứng dụng", lessons: [
-          { title: "Định lý Rolle & Lagrange", desc: "Số nghiệm của phương trình, đánh giá hiệu hai giá trị." },
-          { title: "Hàm lồi & Bất đẳng thức Jensen", desc: "Tiếp tuyến, hàm lồi và bất đẳng thức tổng quát." },
-          { title: "Khảo sát hàm số trong bất đẳng thức", desc: "Đạo hàm một biến sau khi dồn biến hoặc chuẩn hóa." }
-        ]}
+        { title: "Dãy số & Giới hạn", lessons: [] },
+        { title: "Hàm số liên tục", lessons: [] },
+        { title: "Đạo hàm & Ứng dụng", lessons: [] }
       ]},
       { name: "Số học", modules: [
-        { title: "Đồng dư nâng cao", lessons: [
-          { title: "Định lý Fermat nhỏ, Euler & Wilson", desc: R`Tính $a^{p-1} \equiv 1 \pmod p$ và ứng dụng.` },
-          { title: "Cấp của phần tử & Căn nguyên thủy", desc: R`Cấp của $a$ modulo $n$, ước của $p-1$.` },
-          { title: "Định lý thặng dư Trung Hoa", desc: "Giải hệ đồng dư và bài toán tồn tại." }
-        ]},
-        { title: "Số nguyên tố & Lũy thừa", lessons: [
-          { title: "Số nguyên tố trong bài toán Olympic", desc: "Xét số dư để loại trừ, tìm số nguyên tố thỏa mãn." },
-          { title: "Bổ đề nâng lũy thừa (LTE)", desc: R`Số mũ của $p$ trong $a^n - b^n$.` },
-          { title: "Thặng dư bình phương", desc: "Ký hiệu Legendre, luật thuận nghịch bình phương." }
-        ]},
-        { title: "Phương trình Diophant", lessons: [
-          { title: "Phương trình Pell", desc: R`Nghiệm của $x^2 - dy^2 = 1$ và dãy nghiệm.` },
-          { title: "Phương pháp lùi vô hạn", desc: "Chứng minh vô nghiệm bằng nghiệm nhỏ nhất." },
-          { title: "Bước nhảy Viète", desc: "Kỹ thuật sinh nghiệm mới từ nghiệm cũ." }
-        ]}
+        { title: "Đồng dư nâng cao", lessons: [] },
+        { title: "Số nguyên tố & Lũy thừa", lessons: [] },
+        { title: "Phương trình Diophant", lessons: [] }
       ]},
       { name: "Hình học", modules: [
-        { title: "Điểm & Đường đặc biệt", lessons: [
-          { title: "Trực tâm, tâm ngoại tiếp & Đường thẳng Euler", desc: R`Bổ đề $AH = 2\,OM$, đường tròn Euler.` },
-          { title: "Tâm nội tiếp & Bàng tiếp", desc: "Bổ đề cái lá (trillium), điểm chính giữa cung." }
-        ]},
-        { title: "Phương tích & Đẳng phương", lessons: [
-          { title: "Trục đẳng phương & Tâm đẳng phương", desc: "Chứng minh thẳng hàng, đồng quy qua phương tích." },
-          { title: "Đường tròn tiếp xúc", desc: "Bổ đề Sawayama – Thébault và các mô hình tiếp xúc." }
-        ]},
-        { title: "Phép biến hình", lessons: [
-          { title: "Vị tự & Vị tự quay", desc: "Tâm vị tự, điểm Miquel." },
-          { title: "Phép nghịch đảo", desc: "Biến đường tròn thành đường thẳng, giữ góc." }
-        ]},
-        { title: "Hàng điểm điều hòa & Cực đối cực", lessons: [
-          { title: "Tỉ số kép & Hàng điều hòa", desc: "Chùm điều hòa, tứ giác toàn phần." },
-          { title: "Cực & Đối cực", desc: "Định lý Brocard, đường đối cực." }
-        ]}
+        { title: "Điểm & Đường đặc biệt", lessons: [] },
+        { title: "Phương tích & Đẳng phương", lessons: [] },
+        { title: "Phép biến hình", lessons: [] },
+        { title: "Hàng điểm điều hòa & Cực đối cực", lessons: [] }
       ]},
       { name: "Tổ hợp", modules: [
-        { title: "Phép đếm nâng cao", lessons: [
-          { title: "Song ánh & Đếm hai cách", desc: "Thiết lập song ánh, đếm một đại lượng theo hai cách." },
-          { title: "Công thức truy hồi", desc: "Đặt dãy đếm và tìm quan hệ truy hồi." },
-          { title: "Hàm sinh", desc: "Biểu diễn dãy đếm bằng chuỗi lũy thừa." }
-        ]},
-        { title: "Bất biến, Tô màu & Trò chơi", lessons: [
-          { title: "Tô màu & Phủ hình", desc: "Bất biến tô màu cho bài toán phủ bàn cờ." },
-          { title: "Bất biến & Đơn biến", desc: "Đại lượng không đổi hoặc đơn điệu qua mỗi bước." },
-          { title: "Trò chơi tổ hợp", desc: "Vị trí thắng – thua, chiến thuật đối xứng." }
-        ]},
-        { title: "Đồ thị & Cực hạn", lessons: [
-          { title: "Lý thuyết đồ thị cơ bản", desc: "Bậc, đường đi, chu trình, cây, định lý Turán." },
-          { title: "Nguyên lý cực hạn & Dirichlet nâng cao", desc: "Chọn phần tử cực biên để tạo mâu thuẫn." }
-        ]}
+        { title: "Phép đếm nâng cao", lessons: [] },
+        { title: "Bất biến, Tô màu & Trò chơi", lessons: [] },
+        { title: "Đồ thị & Cực hạn", lessons: [] }
       ]},
       { name: "Luyện đề", modules: [
-        { title: "Đề thi VMO", lessons: [
-          { title: "Đề luyện VMO — Ngày 1 & Ngày 2", desc: "Đề hai ngày theo cấu trúc kỳ thi chọn HSG Quốc gia." }
-        ]}
+        { title: "Đề thi VMO", lessons: [] }
       ]}
     ]
   }
