@@ -1,0 +1,391 @@
+% BỔ ĐỀ NÂNG LŨY THỪA (LTE) — LÝ THUYẾT. Olympic, chuyên đề Số học (Ký Sự Toán Học)
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[utf8]{vietnam}
+\usepackage[left=1.8cm,right=1.8cm,top=1.6cm,bottom=1.6cm]{geometry}
+\newtheorem{theorem}{Định lý}
+\newtheorem{lemma}{Bổ đề}
+\renewcommand{\proofname}{Chứng minh}
+\begin{document}
+\begin{center}{\large\bfseries BỔ ĐỀ NÂNG LŨY THỪA (LTE) -- LÝ THUYẾT}\end{center}
+\section{Định nghĩa và Ký hiệu}
+
+Với hai số nguyên $a$ và $b$, ta nói $a$ chia hết cho $b$ và viết $b \mid a$ khi và chỉ khi tồn tại một số nguyên $q$ sao cho $a = qb$.
+
+Ta định nghĩa $v_p(x)$ là số mũ lớn nhất của số nguyên tố $p$ chia hết cho $x$; cụ thể, nếu $v_p(x) = \alpha$ thì $p^{\alpha} \mid x$ nhưng $p^{\alpha + 1} \nmid x$. Ta cũng viết $p^{\alpha} \parallel x$ khi và chỉ khi $v_p(x) = \alpha$. Khi đó ta có:
+\[
+v_p(xy) = v_p(x) + v_p(y) \quad \text{và} \quad v_p(x + y) \ge \min\{v_p(x), v_p(y)\}.
+\]
+
+\paragraph{Ví dụ.} Lũy thừa lớn nhất của $3$ chia hết cho $63$ là $3^2$ vì $3^2 = 9 \mid 63$ nhưng $3^3 = 27 \nmid 63$. Đặc biệt, ta có $3^2 \parallel 63$ hay $v_3(63) = 2$.
+
+\paragraph{Ví dụ.} Rõ ràng nếu $p$ và $q$ là hai số nguyên tố phân biệt thì $v_p(p^{\alpha} q^{\beta}) = \alpha$, hay $p^{\alpha} \parallel p^{\alpha} q^{\beta}$.
+
+\paragraph{Chú ý.} Ta quy ước $v_p(0) = \infty$ với mọi số nguyên tố $p$.
+
+\section{Hai Bổ đề Quan trọng và Hữu ích}
+
+\begin{lemma}
+Cho $x$ và $y$ là các số nguyên (không nhất thiết dương) và $n$ là một số nguyên dương. Cho một số nguyên tố $p$ bất kỳ (đặc biệt có thể lấy $p = 2$) sao cho $\gcd(n, p) = 1$, $p \mid x - y$, và cả $x$ lẫn $y$ đều không chia hết cho $p$ (tức là $p \nmid x$ và $p \nmid y$). Khi đó ta có
+\[
+v_p(x^n - y^n) = v_p(x - y).
+\]
+\end{lemma}
+
+\begin{proof}
+Ta sử dụng hằng đẳng thức
+\[
+x^n - y^n = (x - y)(x^{n-1} + x^{n-2}y + x^{n-3}y^2 + \dots + y^{n-1}).
+\]
+Nếu chứng minh được rằng $p \nmid (x^{n-1} + x^{n-2}y + x^{n-3}y^2 + \dots + y^{n-1})$ thì bài toán được hoàn tất. Để làm điều này, ta dùng giả thiết $p \mid x - y$, suy ra $x - y \equiv 0 \pmod{p}$, hay $x \equiv y \pmod{p}$. Do đó:
+\begin{align*}
+x^{n-1} + x^{n-2}y + x^{n-3}y^2 + \dots + y^{n-1} &\equiv x^{n-1} + x^{n-2} \cdot x + x^{n-3} \cdot x^2 + \dots + x \cdot x^{n-2} + x^{n-1} \\
+&\equiv n x^{n-1} \not\equiv 0 \pmod{p}.
+\end{align*}
+Chứng minh hoàn tất.
+\end{proof}
+
+\begin{lemma}
+Cho $x$ và $y$ là các số nguyên (không nhất thiết dương) và $n$ là một số nguyên dương lẻ. Cho một số nguyên tố $p$ bất kỳ (đặc biệt có thể lấy $p = 2$) sao cho $\gcd(n, p) = 1$, $p \mid x + y$, và cả $x$ lẫn $y$ đều không chia hết cho $p$. Khi đó ta có
+\[
+v_p(x^n + y^n) = v_p(x + y).
+\]
+\end{lemma}
+
+\begin{proof}
+Vì $x$ và $y$ có thể âm, áp dụng Bổ đề~1 ta được
+\[
+v_p\big(x^n - (-y)^n\big) = v_p\big(x - (-y)\big) \implies v_p(x^n + y^n) = v_p(x + y).
+\]
+Lưu ý rằng do $n$ là số nguyên dương lẻ nên ta có thể thay $(-y)^n$ bởi $-y^n$.
+\end{proof}
+
+\section{Bổ đề Nâng Lũy thừa (LTE)}
+
+\begin{theorem}[Dạng thứ nhất của LTE]
+Cho $x$ và $y$ là các số nguyên (không nhất thiết dương), $n$ là một số nguyên dương, và $p$ là một số nguyên tố lẻ sao cho $p \mid x - y$ và cả $x$ lẫn $y$ đều không chia hết cho $p$ (tức là $p \nmid x$ và $p \nmid y$). Khi đó ta có
+\[
+v_p(x^n - y^n) = v_p(x - y) + v_p(n).
+\]
+\end{theorem}
+
+\begin{proof}
+Ta quy nạp theo $v_p(n)$. Trước hết, hãy chứng minh khẳng định sau:
+\begin{equation}
+v_p(x^p - y^p) = v_p(x - y) + 1.
+\end{equation}
+Để chứng minh điều này, ta sẽ chỉ ra rằng:
+\begin{equation}
+p \mid (x^{p-1} + x^{p-2}y + \dots + xy^{p-2} + y^{p-1})
+\end{equation}
+và
+\begin{equation}
+p^2 \nmid (x^{p-1} + x^{p-2}y + \dots + xy^{p-2} + y^{p-1}).
+\end{equation}
+Với (2), ta nhận thấy:
+\[
+x^{p-1} + x^{p-2}y + \dots + xy^{p-2} + y^{p-1} \equiv p x^{p-1} \equiv 0 \pmod{p}.
+\]
+Bây giờ, đặt $y = x + kp$ với $k$ là một số nguyên. Với số nguyên $1 \le t < p$, ta có:
+\begin{align*}
+y^t x^{p-1-t} &\equiv (x + kp)^t x^{p-1-t} \\
+&\equiv x^{p-1-t}\left(x^t + t(kp)x^{t-1} + \frac{t(t-1)}{2}(kp)^2 x^{t-2} + \dots\right) \\
+&\equiv x^{p-1-t}\big(x^t + t(kp)x^{t-1}\big) \\
+&\equiv x^{p-1} + tkp x^{p-2} \pmod{p^2}.
+\end{align*}
+Điều này có nghĩa là
+\[
+y^t x^{p-1-t} \equiv x^{p-1} + tkp x^{p-2} \pmod{p^2}, \quad t = 1, 2, 3, 4, \dots, p - 1.
+\]
+Sử dụng kết quả này, ta được:
+\begin{align*}
+x^{p-1} + x^{p-2}y + \dots + xy^{p-2} + y^{p-1} &\equiv x^{p-1} + (x^{p-1} + kp x^{p-2}) + (x^{p-1} + 2kp x^{p-2}) + \dots + \big(x^{p-1} + (p-1)kp x^{p-2}\big) \\
+&\equiv p x^{p-1} + (1 + 2 + \dots + p - 1)kp x^{p-2} \\
+&\equiv p x^{p-1} + \frac{p(p-1)}{2} kp x^{p-2} \\
+&\equiv p x^{p-1} + \frac{p-1}{2} k p^2 x^{p-2} \\
+&\equiv p x^{p-1} \not\equiv 0 \pmod{p^2}.
+\end{align*}
+Vậy ta đã chứng minh được (3), và do đó (1) được chứng minh hoàn toàn.
+
+Bây giờ quay lại bài toán ban đầu: ta cần chứng minh
+\[
+v_p(x^n - y^n) = v_p(x - y) + v_p(n).
+\]
+Giả sử $n = p^{\alpha} b$ với $\gcd(p, b) = 1$. Khi đó:
+\begin{align*}
+v_p(x^n - y^n) &= v_p\big((x^{p^{\alpha}})^b - (y^{p^{\alpha}})^b\big) = v_p(x^{p^{\alpha}} - y^{p^{\alpha}}) \\
+&= v_p\big((x^{p^{\alpha-1}})^p - (y^{p^{\alpha-1}})^p\big) = v_p(x^{p^{\alpha-1}} - y^{p^{\alpha-1}}) + 1 \\
+&= v_p\big((x^{p^{\alpha-2}})^p - (y^{p^{\alpha-2}})^p\big) + 1 = v_p(x^{p^{\alpha-2}} - y^{p^{\alpha-2}}) + 2 \\
+&= \dots = v_p(x^p - y^p) + \alpha - 1 = v_p(x - y) + \alpha \\
+&= v_p(x - y) + v_p(n).
+\end{align*}
+Chú ý rằng ta đã dùng tính chất nếu $p \mid x - y$ thì $p \mid x^k - y^k$ vì $(x - y) \mid (x^k - y^k)$ với mọi số nguyên dương $k$. Chứng minh hoàn tất.
+\end{proof}
+
+\begin{theorem}[Dạng thứ hai của LTE]
+Cho $x, y$ là hai số nguyên, $n$ là một số nguyên dương lẻ, và $p$ là một số nguyên tố lẻ sao cho $p \mid x + y$ và cả $x$ lẫn $y$ đều không chia hết cho $p$. Khi đó ta có
+\[
+v_p(x^n + y^n) = v_p(x + y) + v_p(n).
+\]
+\end{theorem}
+
+\begin{proof}
+Điều này hiển nhiên nhờ Định lý~1. Xem kỹ thuật tương tự đã dùng trong chứng minh Bổ đề~2.
+\end{proof}
+
+\section{Trường hợp $p = 2$ thì sao?}
+
+\paragraph{Câu hỏi.} Tại sao ta giả sử $p$ là số nguyên tố lẻ, tức là $p \neq 2$? Tại sao không thể đặt $p = 2$ trực tiếp trong các chứng minh trên?
+
+\paragraph{Gợi ý.} Lưu ý rằng $\frac{p-1}{2}$ là một số nguyên chỉ khi $p > 2$.
+
+\begin{theorem}[LTE cho trường hợp $p = 2$]
+Cho $x$ và $y$ là hai số nguyên lẻ sao cho $4 \mid x - y$. Khi đó với mọi số nguyên dương $n$, ta có
+\[
+v_2(x^n - y^n) = v_2(x - y) + v_2(n).
+\]
+\end{theorem}
+
+\begin{proof}
+Ta đã chỉ ra rằng với mọi số nguyên tố $p$ sao cho $\gcd(p, n) = 1$, $p \mid x - y$, và cả $x$ lẫn $y$ đều không chia hết cho $p$, ta có $v_p(x^n - y^n) = v_p(x - y)$. Do đó, chỉ cần chứng minh
+\[
+v_2(x^{2^m} - y^{2^m}) = v_2(x - y) + m
+\]
+với mọi số nguyên không âm $m$. Phân tích thành nhân tử ta có:
+\[
+x^{2^m} - y^{2^m} = (x^{2^{m-1}} + y^{2^{m-1}})(x^{2^{m-2}} + y^{2^{m-2}})\cdots(x^2 + y^2)(x + y)(x - y).
+\]
+Vì $x, y$ lẻ và $4 \mid x - y$, ta có $x \equiv y \pmod{4}$, suy ra $x^{2^k} \equiv y^{2^k} \equiv 1 \pmod{4}$ với mọi số nguyên dương $k$, và do đó $x^{2^k} + y^{2^k} \equiv 2 \pmod{4}$ với $k = 1, 2, 3, \dots$. Hơn nữa, vì $x$ và $y$ lẻ và $4 \mid x - y$, ta cũng có $x + y \equiv 2 \pmod{4}$. Điều này có nghĩa là số mũ đúng của $2$ trong tất cả các nhân tử của tích trên (trừ $x - y$) đều bằng $1$. Ta có điều phải chứng minh.
+\end{proof}
+
+\begin{theorem}
+Cho $x$ và $y$ là hai số nguyên lẻ và $n$ là một số nguyên dương chẵn. Khi đó ta có
+\[
+v_2(x^n - y^n) = v_2(x - y) + v_2(x + y) + v_2(n) - 1.
+\]
+\end{theorem}
+
+\begin{proof}
+Ta biết bình phương của một số nguyên lẻ có dạng $4k + 1$, nên với hai số nguyên lẻ $x$ và $y$, ta có $4 \mid x^2 - y^2$. Bây giờ đặt $n = m \cdot 2^k$ với $m$ là số nguyên lẻ và $k$ là số nguyên dương. Khi đó:
+\begin{align*}
+v_2(x^n - y^n) &= v_2\big((x^2)^{m \cdot 2^{k-1}} - (y^2)^{m \cdot 2^{k-1}}\big) \\
+&= v_2(x^2 - y^2) + k - 1 \\
+&= v_2(x - y) + v_2(x + y) + v_2(n) - 1.
+\end{align*}
+Chứng minh hoàn tất.
+\end{proof}
+
+\section{Tóm tắt}
+
+Cho $p$ là một số nguyên tố và $x, y$ là hai số nguyên (không nhất thiết dương) không chia hết cho $p$. Khi đó:
+\begin{enumerate}
+    \item[(a)] Với số nguyên dương $n$:
+    \begin{itemize}
+        \item Nếu $p \neq 2$ và $p \mid x - y$, thì
+        \[
+        v_p(x^n - y^n) = v_p(x - y) + v_p(n).
+        \]
+        \item Nếu $p = 2$ và $4 \mid x - y$, thì
+        \[
+        v_2(x^n - y^n) = v_2(x - y) + v_2(n).
+        \]
+        \item Nếu $p = 2$ và $n$ chẵn, thì
+        \[
+        v_2(x^n - y^n) = v_2(x - y) + v_2(x + y) + v_2(n) - 1.
+        \]
+    \end{itemize}
+    \item[(b)] Với số nguyên dương lẻ $n$, nếu $p \mid x + y$, thì
+    \[
+    v_p(x^n + y^n) = v_p(x + y) + v_p(n).
+    \]
+    \item[(c)] Với số nguyên dương $n$ thỏa mãn $\gcd(p, n) = 1$, nếu $p \mid x - y$, ta có
+    \[
+    v_p(x^n - y^n) = v_p(x - y).
+    \]
+    Nếu $n$ lẻ, $\gcd(p, n) = 1$, và $p \mid x + y$, ta có
+    \[
+    v_p(x^n + y^n) = v_p(x + y).
+    \]
+\end{enumerate}
+
+\paragraph{Lưu ý.} Sai lầm phổ biến nhất khi dùng LTE là quên kiểm tra điều kiện $p \mid x \pm y$, vì vậy hãy luôn nhớ kiểm tra điều kiện này. Nếu không, lời giải của bạn sẽ hoàn toàn sai.
+\section{Các Bài toán có Lời giải}
+
+\paragraph{Bài toán 1 (Nga 1996).} Tìm tất cả các số nguyên dương $n$ sao cho tồn tại các số nguyên dương $x$, $y$ và $k$ thỏa mãn $\gcd(x, y) = 1$, $k > 1$ và $3^n = x^k + y^k$.
+
+\paragraph{Lời giải.} $k$ phải là số nguyên dương lẻ (vì nếu $k$ chẵn thì $x^k$ và $y^k$ là các số chính phương, mà ta đã biết với hai số nguyên $a, b$ thì $3 \mid a^2 + b^2$ khi và chỉ khi $3 \mid a$ và $3 \mid b$, mâu thuẫn với $\gcd(x, y) = 1$).
+
+Giả sử tồn tại một số nguyên tố $p$ sao cho $p \mid x + y$. Số nguyên tố này phải lẻ. Khi đó $v_p(3^n) = v_p(x^k + y^k)$, và áp dụng Định lý~2 ta có
+\[
+v_p(3^n) = v_p(x^k + y^k) = v_p(k) + v_p(x + y).
+\]
+Vì $p \mid x + y$ nên $v_p(x + y) \ge 1 > 0$, do đó $v_p(3^n) = v_p(k) + v_p(x + y) > 0$, suy ra $p \mid 3^n$. Vậy $p = 3$. Điều này có nghĩa là $x + y = 3^m$ với một số nguyên dương $m$ nào đó. Lưu ý rằng $n = v_3(k) + m$. Xét hai trường hợp:
+
+\begin{itemize}
+    \item \textbf{Trường hợp $m > 1$:} Ta có thể chứng minh bằng quy nạp rằng $3^a \ge a + 2$ với mọi số nguyên $a \ge 1$, do đó $v_3(k) \le k - 2$ (tại sao?). Đặt $M = \max(x, y)$. Vì $x + y = 3^m \ge 9$, ta có $M \ge 5$. Khi đó
+    \[
+    x^k + y^k > M^k = M \cdot M^{k-1} \ge \frac{3^m}{2} \cdot 5^{k-1} > 3^m \cdot 5^{k-2} \ge 3^{m + k - 2} \ge 3^{m + v_3(k)} = 3^n,
+    \]
+    mâu thuẫn.
+
+    \item \textbf{Trường hợp $m = 1$:} Khi đó $x + y = 3$, nên $(x, y) = (1, 2)$ hoặc $(2, 1)$. Do đó
+    \[
+    3^{1 + v_3(k)} = 1 + 2^k.
+    \]
+    Lưu ý rằng $3^{v_3(k)} \mid k$ nên $3^{v_3(k)} \le k$. Vậy
+    \[
+    1 + 2^k = 3^{v_3(k) + 1} = 3 \cdot 3^{v_3(k)} \le 3k \implies 2^k + 1 \le 3k.
+    \]
+    Kiểm tra trực tiếp ta thấy giá trị lẻ duy nhất của $k > 1$ thỏa mãn bất đẳng thức trên là $k = 3$. Do đó $(x, y, n, k) = (1, 2, 2, 3)$ hoặc $(2, 1, 2, 3)$ trong trường hợp này.
+\end{itemize}
+
+Vậy đáp số cuối cùng là $n = 2$.
+
+\paragraph{Bài toán 2 (Balkan 1993).} Cho $p$ là một số nguyên tố và $m > 1$ là một số nguyên dương. Chứng minh rằng nếu tồn tại các số nguyên dương $x > 1$, $y > 1$ sao cho
+\[
+\frac{x^p + y^p}{2} = \left(\frac{x + y}{2}\right)^m,
+\]
+thì $m = p$.
+
+\paragraph{Lời giải.} Ta có thể chứng minh bằng quy nạp theo $p$ rằng $\dfrac{x^p + y^p}{2} \ge \left(\dfrac{x + y}{2}\right)^p$ với mọi số nguyên dương $p$. Vì $\dfrac{x^p + y^p}{2} = \left(\dfrac{x + y}{2}\right)^m$, ta phải có $m \ge p$. Đặt $d = \gcd(x, y)$, khi đó tồn tại các số nguyên dương $x_1, y_1$ với $\gcd(x_1, y_1) = 1$ sao cho $x = dx_1$, $y = dy_1$, và
+\[
+2^{m-1}(x_1^p + y_1^p) = d^{m-p}(x_1 + y_1)^m.
+\]
+Xét hai trường hợp:
+
+Giả sử $p$ lẻ. Lấy một ước nguyên tố $q$ bất kỳ của $x_1 + y_1$ và đặt $v = v_q(x_1 + y_1)$. Nếu $q$ lẻ, ta thấy $v_q(x_1^p + y_1^p) = v + v_q(p)$ và $v_q\big(d^{m-p}(x_1 + y_1)^m\big) \ge mv$ (vì $q$ cũng có thể là ước của $d$). Do đó $m \le 2$ và $p \le 2$, dẫn đến mâu thuẫn ngay lập tức. Nếu $q = 2$, thì $m - 1 + v \ge mv$, nên $v \le 1$ và $x_1 + y_1 = 2$, tức là $x = y$, suy ra ngay $m = p$.
+
+Giả sử $p = 2$. Ta nhận thấy rằng với $x + y \ge 4$, ta có $\dfrac{x^2 + y^2}{2} < 2\left(\dfrac{x + y}{2}\right)^2 \le \left(\dfrac{x + y}{2}\right)^3$, nên $m = 2$. 
+
+\paragraph{Bài toán 3.} Tìm tất cả các số nguyên dương $a, b$ lớn hơn $1$ và thỏa mãn
+\[
+b^a \mid a^b - 1.
+\]
+
+\paragraph{Lời giải.} Gọi $p$ là ước nguyên tố nhỏ nhất của $b$. Gọi $m$ là số nguyên dương nhỏ nhất sao cho $p \mid a^m - 1$. Khi đó $m \mid b$ và $m \mid p - 1$, nên mọi ước nguyên tố của $m$ đều chia hết cho $b$ và nhỏ hơn $p$. Để không dẫn đến mâu thuẫn, ta phải có $m = 1$.
+
+Bây giờ, nếu $p$ lẻ, ta có $a v_p(b) \le v_p(a - 1) + v_p(b)$, suy ra $(a - 1) v_p(b) \le v_p(a - 1)$, điều này không thể xảy ra. Do đó $p = 2$, $b$ chẵn, và $a$ lẻ.
+
+Khi đó $a v_2(b) \le v_2(a - 1) + v_2(a + 1) + v_2(b) - 1$, dẫn đến
+\[
+a \le (a - 1) v_2(b) + 1 \le v_2(a - 1) + v_2(a + 1),
+\]
+điều này chỉ có thể xảy ra khi $a = 3$ và $v_2(b) = 1$. Đặt $b = 2B$ với $B$ lẻ và viết lại điều kiện thành
+\[
+2^3 B^3 \mid 3^{2B} - 1.
+\]
+Gọi $q$ là ước nguyên tố nhỏ nhất của $B$ (chắc chắn là số lẻ). Gọi $n$ là số nguyên dương nhỏ nhất sao cho $q \mid 3^n - 1$. Khi đó $n \mid 2B$ và $n \mid q - 1$, suy ra $n$ phải là $1$ hoặc $2$ (nếu không thì $B$ có ước nguyên tố nhỏ hơn $q$), do đó $q \mid (3 - 1) = 2$ hoặc $q \mid (3^2 - 1) = 8$, điều này vô lý. Vậy $B = 1$ và $b = 2$.
+
+\paragraph{Bài toán 4.} Tìm tất cả các nghiệm nguyên dương của phương trình
+\[
+x^{2009} + y^{2009} = 7^z.
+\]
+
+\paragraph{Lời giải.} Phân tích $2009$, ta có $2009 = 7^2 \cdot 41$. Vì $(x + y) \mid (x^{2009} + y^{2009})$ và $x + y > 1$, ta phải có $7 \mid x + y$. Tách lũy thừa cao nhất của $7$ khỏi $x$ và $y$, ta được
+\[
+v_7(x^{2009} + y^{2009}) = v_7(x + y) + v_7(2009) = v_7(x + y) + 2,
+\]
+nên $x^{2009} + y^{2009} = 49 \cdot k \cdot (x + y)$ với $7 \nmid k$. Tuy nhiên ta có $x^{2009} + y^{2009} = 7^z$, nghĩa là ước nguyên tố duy nhất của $x^{2009} + y^{2009}$ là $7$, nên $k = 1$. Do đó
+\[
+x^{2009} + y^{2009} = 49(x + y).
+\]
+Nhưng trong phương trình này, vế trái lớn hơn rất nhiều so với vế phải nếu $\max(x, y) > 1$, và rõ ràng $(x, y) = (1, 1)$ không là nghiệm. Vậy phương trình đã cho không có nghiệm nào trong tập các số nguyên dương.
+
+\section{Các Bài toán Thử thách}
+
+\begin{enumerate}
+    \item Cho $k$ là một số nguyên dương. Tìm tất cả các số nguyên dương $n$ sao cho $3^k \mid 2^n - 1$.
+    \item (UNESCO 1995). Cho $a, n$ là hai số nguyên dương và $p$ là một số nguyên tố lẻ sao cho $a^p \equiv 1 \pmod{p^n}$. Chứng minh rằng $a \equiv 1 \pmod{p^{n-1}}$.
+    \item (Iran Vòng 2 2008). Chứng minh rằng giá trị nguyên dương duy nhất của $a$ sao cho $4(a^n + 1)$ là một lập phương đúng với mọi số nguyên dương $n$ là $1$.
+    \item Cho $k > 1$ là một số nguyên. Chứng minh rằng tồn tại vô số số nguyên dương $n$ sao cho $n \mid (1^n + 2^n + 3^n + \dots + k^n)$.
+    \item (Ireland 1996). Cho $p$ là một số nguyên tố, còn $a$ và $n$ là các số nguyên dương. Chứng minh rằng nếu $2^p + 3^p = a^n$, thì $n = 1$.
+    \item (Nga 1996). Cho $x, y, p, n, k$ là các số nguyên dương sao cho $n$ lẻ và $p$ là số nguyên tố lẻ. Chứng minh rằng nếu $x^n + y^n = p^k$, thì $n$ là một lũy thừa của $p$.
+    \item Tìm tổng tất cả các ước $d$ của $N = 19^{88} - 1$ có dạng $d = 2^a 3^b$ với $a, b$ là các số nguyên dương.
+    \item Cho $p$ là một số nguyên tố. Giải phương trình $a^p - 1 = p^k$ trên tập các số nguyên dương.
+    \item Tìm tất cả các nghiệm nguyên dương của phương trình $(n - 1)! + 1 = n^m$.
+    \item (Bulgaria 1997). Với một số nguyên dương $n$ nào đó, số $3^n - 2^n$ là lũy thừa đúng của một số nguyên tố. Chứng minh rằng $n$ là số nguyên tố.
+    \item Cho $m, n, b$ là ba số nguyên dương với $m \neq n$ và $b > 1$. Chứng minh rằng nếu các ước nguyên tố của $b^n - 1$ và $b^m - 1$ là như nhau, thì $b + 1$ là lũy thừa đúng của $2$.
+    \item (IMO Shortlist 1991). Tìm số mũ cao nhất $k$ của $1991$ sao cho $1991^k$ chia hết cho số
+    \[
+    1990^{1991^{1992}} + 1992^{1991^{1990}}.
+    \]
+    \item Chứng minh rằng với mọi số nguyên $a > 2$, số $a^{a-1} - 1$ luôn chia hết cho bình phương của một số nguyên tố nào đó.
+    \item (Séc -- Slovakia 1996). Tìm tất cả các số nguyên dương $x, y$ sao cho $p^x - y^p = 1$, trong đó $p$ là một số nguyên tố.
+    \item Cho $x$ và $y$ là hai số hữu tỉ dương sao cho với vô số số nguyên dương $n$, số $x^n - y^n$ là một số nguyên dương. Chứng minh rằng $x$ và $y$ đều là các số nguyên dương.
+    \item (IMO 2000). Có tồn tại hay không một số nguyên dương $n$ sao cho $n$ có đúng $2000$ ước nguyên tố phân biệt và $n \mid (2^n + 1)$?
+    \item (Olympic Toán Tây Trung Quốc 2010). Giả sử $m$ và $k$ là các số nguyên không âm, và $p = 2^{2^m} + 1$ là một số nguyên tố. Chứng minh rằng:
+    \begin{itemize}
+        \item $2^{2^{m+1} p^k} \equiv 1 \pmod{p^{k+1}}$;
+        \item $2^{m+1} p^k$ là số nguyên dương nhỏ nhất thỏa mãn phương trình đồng dư $2^n \equiv 1 \pmod{p^{k+1}}$.
+    \end{itemize}
+    \item Cho $p \ge 5$ là một số nguyên tố. Tìm giá trị lớn nhất của số nguyên dương $k$ sao cho
+    \[
+    p^k \mid \big((p - 2)^{2(p-1)} - (p - 4)^{p-1}\big).
+    \]
+    \item Cho $a, b$ là hai số thực phân biệt sao cho các số $a - b, a^2 - b^2, a^3 - b^3, \dots$ đều là số nguyên. Chứng minh rằng $a, b$ đều là các số nguyên.
+    \item (MOSP 2001). Tìm tất cả các bộ bốn số nguyên dương $(x, r, p, n)$ sao cho $p$ là số nguyên tố, $n, r > 1$ và $x^r - 1 = p^n$.
+    \item (China TST 2009). Cho $a > b > 1$ là các số nguyên dương với $b$ lẻ, và $n$ là một số nguyên dương. Nếu $b^n \mid a^n - 1$, hãy chứng minh rằng $a^b > \dfrac{3^n}{n}$.
+    \item (Romanian Junior Balkan TST 2008). Cho $p$ là một số nguyên tố, $p \neq 3$, và các số nguyên $a, b$ sao cho $p \mid a + b$ và $p^2 \mid a^3 + b^3$. Chứng minh rằng $p^2 \mid a + b$ hoặc $p^3 \mid a^3 + b^3$.
+    \item Cho $m, n$ là các số nguyên dương và $b > 1$ là số nguyên lẻ. Chứng minh rằng nếu $a^n \equiv 1 \pmod{b^m}$ với mọi số nguyên $a$ nguyên tố cùng nhau với $b$ thì $b^{m-1} \mid n$.
+    \item (IMO 1990). Xác định tất cả các số nguyên $n > 1$ sao cho $\dfrac{2^n + 1}{n^2}$ là một số nguyên.
+    \item Tìm tất cả các số nguyên dương $n$ sao cho $\dfrac{2^{n-1} + 1}{n}$ là một số nguyên.
+    \item Tìm tất cả các số nguyên tố $p, q$ sao cho $\dfrac{(5^p - 2^p)(5^q - 2^q)}{pq}$ là một số nguyên.
+    \item Với một số tự nhiên $n$ nào đó, gọi $a$ là số tự nhiên lớn nhất sao cho $5^n - 3^n$ chia hết cho $2^a$. Cũng gọi $b$ là số tự nhiên lớn nhất sao cho $2^b \le n$. Chứng minh rằng $a \le b + 3$.
+    \item Xác định tất cả các bộ số nguyên không âm $x, y$ và $z$ thỏa mãn phương trình
+    \[
+    2^x + 3^y = z^2.
+    \]
+    \item (IMO Shortlist 2007). Tìm tất cả các toàn ánh $f : \mathbb{N} \to \mathbb{N}$ sao cho với mọi $m, n \in \mathbb{N}$ và mọi số nguyên tố $p$, số $f(m + n)$ chia hết cho $p$ khi và chỉ khi $f(m) + f(n)$ chia hết cho $p$.
+    \item (Romania TST 1994). Cho $n$ là một số nguyên dương lẻ. Chứng minh rằng $\big((n - 1)^n + 1\big)^2$ chia hết cho $n(n - 1)^{(n-1)^n + 1} + n$.
+    \item Tìm tất cả các số nguyên dương $n$ sao cho $3^n - 1$ chia hết cho $2^n$.
+    \item (Romania TST 2009). Cho $a, n \ge 2$ là hai số nguyên có tính chất sau: tồn tại một số nguyên $k \ge 2$ sao cho $(a - 1)^k$ chia hết cho $n$. Chứng minh rằng $a^{n-1} + a^{n-2} + \dots + a + 1$ chia hết cho $n$.
+    \item Tìm tất cả các số nguyên dương $a$ sao cho $\dfrac{5^a + 1}{3^a}$ là một số nguyên dương.
+\end{enumerate}
+
+\section{Gợi ý và Đáp số cho các Bài toán Chọn lọc}
+
+\begin{enumerate}
+    \item \textbf{Đáp số:} $n = 2 \cdot 3^{k-1} s$ với $s \in \mathbb{N}$ nào đó.
+    \item Chứng minh rằng $v_p(a - 1) = v_p(a^p - 1) - 1 \ge n - 1$.
+    \item Nếu $a > 1$ thì $a^2 + 1$ không là lũy thừa của $2$ (vì nó lớn hơn $2$ và đồng dư với $1$ hoặc $2$ theo modulo $4$). Chọn một ước nguyên tố lẻ $p \mid a^2 + 1$. Sau đó, xét $n = 2m$ với $m$ lẻ và nhận thấy $v_p\big(4(a^n + 1)\big) = v_p(a^2 + 1) + v_p(m)$, trong khi $v_p(m)$ có thể nhận giá trị tùy ý theo modulo $3$.
+    \item[\textbf{5.}] $2^p + 3^p$ không là số chính phương, và dùng tính chất $v_5(2^p + 3^p) = 1 + v_5(p) \le 2$.
+    \item[\textbf{8.}] Xét hai trường hợp: $p = 2$ và $p$ là số nguyên tố lẻ. Trường hợp sau không cho nghiệm nào.
+    \item[\textbf{9.}] \textbf{Đáp số:} $(n, m) = (2, 1), (3, 1), (5, 2)$. Với $n > 5$, chứng minh $n$ là số nguyên tố lẻ, $m$ chẵn rồi dùng LTE dẫn tới mâu thuẫn.
+    \item[\textbf{12.}] \textbf{Đáp số:} $\max(k) = 1991$.
+    \item[\textbf{13.}] Lấy một ước nguyên tố lẻ $p$ bất kỳ sao cho $p \mid a - 1$. Rõ ràng $p^2 \mid a^{a-1} - 1$.
+    \item[\textbf{14.}] \textbf{Đáp số:} $(p, x, y) = (2, 1, 1), (3, 2, 2)$.
+    \item[\textbf{18.}] Đặt $p - 1 = 2^s m$ và chứng minh $v_p(2^{s-1} m) = 0$. Giá trị lớn nhất của $k$ là $1$.
+    \item[\textbf{19.}] Hãy thử chứng minh Bài toán~15 trước.
+    \item[\textbf{20.}] Chứng minh rằng $p = 2$ và $r$ là một số nguyên dương chẵn.
+    \item[\textbf{22.}] Nếu $p \mid a$ và $p \mid b$ thì $p^3 \mid a^3 + b^3$. Ngược lại, LTE áp dụng được và $v_p(a + b) = v_p(a^3 + b^3) \ge 2$.
+    \item[\textbf{24.}] \textbf{Đáp số:} $n = 3$.
+    \item[\textbf{26.}] \textbf{Đáp số:} $(p, q) = (3, 3), (3, 13), (13, 3)$.
+    \item[\textbf{27.}] Nếu $n$ lẻ thì $a = 1$. Nếu $n$ chẵn thì
+    \[
+    a = v_2(5^n - 3^n) = v_2(5 - 3) + v_2(5 + 3) + v_2(n) - 1 = 3 + v_2(n).
+    \]
+    Nhưng rõ ràng $b \ge v_2(n)$.
+    \item[\textbf{30.}] Ta có $n \mid \big((n-1)^n + 1\big)$, nên với mọi $p \mid \big((n-1)^n + 1\big)$ ta có
+    \begin{align*}
+    v_p\Big((n-1)^{(n-1)^n + 1} + 1\Big) &= v_p\big((n-1)^n + 1\big) + v_p\!\left(\frac{(n-1)^{n} + 1}{n}\right) \\
+    &= 2 v_p\big((n-1)^n + 1\big) - v_p(n),
+    \end{align*}
+    hoàn tất chứng minh.
+    \item[\textbf{31.}] $n \le v_2(3^n - 1) \le 3 + v_2(n)$, nên $n \le 4$.
+    \item[\textbf{33.}] $a$ phải lẻ (nếu không tử số đồng dư với $2 \pmod 3$). Khi đó $a \le v_3(5^a + 1) = 1 + v_3(a)$, cho nghiệm duy nhất $a = 1$.
+\end{enumerate}
+
+\section*{Tài liệu tham khảo}
+
+\begin{enumerate}
+    \item Sepehr Ghazi Nezami, \emph{Leme Do Khat} (tiếng Anh: \emph{Lifting The Exponent Lemma}), xuất bản tháng 10/2009.
+    \item Kurt Hensel, \emph{Hensel's lemma}, Wikipedia.
+    \item Santiago Cuellar, Jose Alejandro Samper, \emph{A nice and tricky lemma (lifting the exponent)}, Mathematical Reflections 3-2007.
+    \item Amir Hossein Parvardi, Fedja et al., chủ đề AoPS \#393335, \emph{Lifting The Exponent Lemma} (kèm tệp PDF).
+    \item Orlando Doehring et al., chủ đề AoPS \#214717, \emph{Number mod $(f(m+n), p) = 0$ iff mod $(f(m)+f(n), p) = 0$}.
+    \item Fang-jh et al., chủ đề AoPS \#268964, China TST, Quiz 6, Problem 1.
+    \item Valentin Vornicu et al., chủ đề AoPS \#57607, \emph{exactly 2000 prime divisors} (IMO 2000 P5).
+    \item Orlando Doehring et al., chủ đề AoPS \#220915, \emph{Highest degree for 3-layer power tower}.
+    \item Sorush Oraki, Johan Gunardi, chủ đề AoPS \#368210, \emph{Prove that $a = 1$ if $4(a^n + 1)$ is a cube for all $n$}.
+\end{enumerate}
+\end{document}
