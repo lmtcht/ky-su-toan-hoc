@@ -518,13 +518,12 @@
             <label>Ngày<input type="date" name="date" value="${esc(d.date || localDay(new Date()))}"></label>
             <label>Chuyên mục<select name="cat">${CATEGORIES.map(c => `<option value="${c.id}" ${d.cat === c.id ? "selected" : ""}>${c.name}</option>`).join("")}</select></label>
             <label>Chủ đề<select name="topic"></select></label>
-            <label>Mức độ<select name="level">${["Lớp 9", "Chuyên", "VMO"].map(l => `<option ${d.level === l ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+            <label>Mục (lộ trình)<select name="rm"></select></label>
           </div>
           ${FIELDS.map(([k, label, tag, ph]) => `<label>${label}${tag === "input"
             ? `<input name="${k}" value="${esc(d[k])}" placeholder="${esc(ph)}">`
             : `<textarea name="${k}" rows="${k === "solution" ? 7 : 4}" placeholder="${esc(ph)}">${esc(d[k])}</textarea>`}</label>`).join("")}
           <label>File PDF (tùy chọn)<input name="pdf" value="${esc(d.pdf)}" placeholder="tai-lieu/ten-file.pdf"></label>
-          <label>Gắn vào lộ trình<select name="rm"></select></label>
           <label id="edNewModRow" style="display:none">Tên mục mới<input name="newmod" value="${esc(d.newmod)}" placeholder="Ví dụ: Tỷ số kép - hàng điểm điều hoà"></label>
           <div class="btn-row"><button type="button" class="btn ghost" id="edClear">Xóa nháp</button></div>
         </form>
@@ -562,25 +561,30 @@
       f.topic.innerHTML = catOf(f.cat.value).topics.map(t => `<option value="${t.id}" ${sel === t.id ? "selected" : ""}>${t.name}</option>`).join("");
     };
     fillTopics(store.get("draft", {}).topic);
-    const fillRoadmap = sel => {                                   // chuyên đề › mục của lộ trình chuyên mục đang chọn
-      const rm = ROADMAPS[f.cat.value];
-      const opts = [`<option value="">(không gắn vào lộ trình)</option>`];
-      if (rm) rm.chapters.forEach((ch, ci) => {
-        const chName = [ch.label, ch.name].filter(Boolean).join(" · ") || ch.part || `Phần ${ci + 1}`;
-        opts.push(`<optgroup label="${esc(chName)}">${ch.modules.map((m, mi) => `<option value="${ci}:${mi}">${esc(chName)} › ${esc(m.title)}</option>`).join("")}
-          <option value="${ci}:new">${esc(chName)} › + Thêm mục mới…</option></optgroup>`);
-      });
-      f.rm.innerHTML = opts.join("");
+    /* ô thứ tư: các mục của chủ đề đang chọn, lấy từ lộ trình (chuyên đề có tên trùng chủ đề) */
+    const chapterOf = () => {
+      const rm = ROADMAPS[f.cat.value], t = catOf(f.cat.value).topics.find(t => t.id === f.topic.value);
+      if (!rm || !t) return -1;
+      const tn = fold(t.name);
+      return rm.chapters.findIndex(ch => { const n = fold([ch.name, ch.part].filter(Boolean).join(" ")); return n && (n.includes(tn) || tn.includes(fold(ch.name || "-"))); });
+    };
+    const showNew = () => { $("#edNewModRow").style.display = /:new$/.test(f.rm.value) ? "" : "none"; };
+    const fillRoadmap = sel => {
+      const ci = chapterOf(), ch = ci >= 0 && ROADMAPS[f.cat.value].chapters[ci];
+      f.rm.innerHTML = `<option value="">(chưa xếp mục)</option>` + (ch ? ch.modules.map((m, mi) =>
+        `<option value="${ci}:${mi}">${String(mi + 1).padStart(2, "0")}. ${esc(m.title)}</option>`).join("") + `<option value="${ci}:new">+ Thêm mục mới…</option>` : "");
       if (sel && [...f.rm.options].some(o => o.value === sel)) f.rm.value = sel;
-      $("#edNewModRow").style.display = /:new$/.test(f.rm.value) ? "" : "none";
+      showNew();
     };
     fillRoadmap(store.get("draft", {}).rm);
     f.cat.addEventListener("input", () => { fillTopics(); fillRoadmap(); });
-    f.rm.addEventListener("input", () => { $("#edNewModRow").style.display = /:new$/.test(f.rm.value) ? "" : "none"; });
+    f.topic.addEventListener("input", () => fillRoadmap());
+    f.rm.addEventListener("input", showNew);
     let last = null;                                               // bài đã chuyển, dùng khi tạo data.js
     const update = () => {
       const d = Object.fromEntries(new FormData(f));
       store.set("draft", d);
+      d.level = d.cat === "vmo" ? "VMO" : "Chuyên";                // mức độ suy ra từ chuyên mục
       const conv = ["problem", "hint", "solution"].filter(k => isTexSource(d[k]));
       const found = Object.assign({}, ...conv.map(k => texMacros(d[k])));
       const base = typeof MACROS !== "undefined" ? MACROS : {};
