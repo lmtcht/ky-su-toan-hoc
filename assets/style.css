@@ -562,8 +562,12 @@ ol.ws-p>li::marker{font-weight:600;content:counter(list-item, lower-alpha) ") "}
 .cm-head small a{color:var(--teal)}
 .cm-text{margin-top:6px;line-height:1.6;overflow-wrap:anywhere}
 .cm-text .katex-display{overflow-x:auto;overflow-y:hidden}
-.cm-del{margin-left:auto;background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;padding:2px 4px}
+.cm-acts{margin-left:auto;display:flex;gap:2px}
+.cm-edited{font-style:italic}
+.cm-editform{margin-top:8px}
+.cm-del{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;padding:2px 4px}
 .cm-del:hover,.cm-del.sure{color:#c0392b}
+.cm-edit:hover{color:var(--teal)}
 .cm-form{margin-top:16px}
 .cm-form textarea{resize:vertical;min-height:80px}
 .cm-bar{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}

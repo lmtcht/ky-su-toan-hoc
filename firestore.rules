@@ -17,7 +17,7 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
-    // Bình luận: chỉ thành viên đang hoạt động được đọc và viết; xóa bài của mình, quản trị xóa mọi bài
+    // Bình luận: chỉ thành viên đang hoạt động được đọc và viết; sửa/xóa bài của mình, quản trị xóa mọi bài
     match /comments/{id} {
       allow read: if isMember();
       allow create: if isMember()
@@ -28,6 +28,12 @@ service cloud.firestore {
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 3000
         && request.resource.data.createdAt == request.time;
+      // Sửa: chỉ người viết, chỉ được đổi nội dung (text) và thời điểm sửa (editedAt)
+      allow update: if isMember() && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 3000
+        && request.resource.data.editedAt == request.time;
       allow delete: if isAdmin() || (isMember() && resource.data.uid == request.auth.uid);
     }
 
