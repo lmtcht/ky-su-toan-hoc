@@ -5,6 +5,15 @@
    ========================================================= */
 const R = String.raw;
 
+/* KÝ HIỆU RIÊNG dùng chung cho MỌI bài viết (giống phần khai báo \newcommand, \def trong file .tex).
+   Viết theo cú pháp KaTeX: "\\tên": "định nghĩa", #1 là đối số thứ nhất.
+   Trang Soạn bài tự đọc phần khai báo trong file .tex dán vào và gợi ý dòng cần thêm ở đây. */
+const MACROS = {
+  "\\cung": "\\overgroup{#1}",          // cung tròn: $\cung{AB}$ (\DeclareMathAccent{\cung}… trong file .tex)
+  "\\ge": "\\geqslant", "\\geq": "\\geqslant",
+  "\\le": "\\leqslant", "\\leq": "\\leqslant"
+};
+
 const SITE = {
   // Đặt false khi đã thay toàn bộ bài mẫu bằng tài liệu của bạn
   sample: false,

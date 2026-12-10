@@ -8,7 +8,7 @@ const TOOLS = {};
   const K = () => window.KS;
   const tex = (s, display) => {
     if (!window.katex) return `<code>${K().esc(s)}</code>`;
-    try { return katex.renderToString(s, { displayMode: !!display, throwOnError: false, strict: "ignore" }); }
+    try { return katex.renderToString(s, { displayMode: !!display, throwOnError: false, strict: "ignore", macros: Object.assign({}, typeof MACROS !== "undefined" ? MACROS : {}) }); }
     catch (e) { return `<span class="bad">${K().esc(e.message)}</span>`; }
   };
   const copyBtn = (target, label = "Sao chép") => `<button class="btn ghost sm" data-copy="${target}">${label}</button>`;
