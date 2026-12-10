@@ -1,4 +1,4 @@
-# Hướng dẫn thêm tài liệu — Ký Sự Toán Học
+# Hướng dẫn thêm tài liệu — GÓC TOÁN T1K36
 
 Toàn bộ nội dung nằm trong **`assets/data.js`**. Không cần cài đặt gì, chỉ cần sửa file này rồi mở lại `index.html`.
 

@@ -1,4 +1,4 @@
-/* Ký Sự Toán Học — đăng nhập và bình luận cho lớp (Firebase Authentication + Cloud Firestore)
+/* GÓC TOÁN T1K36 — đăng nhập và bình luận cho lớp (Firebase Authentication + Cloud Firestore)
    - Tài khoản do thầy cấp ở trang #quan-tri; học sinh không tự đăng ký.
    - Chỉ thành viên đang hoạt động (members/<uid>.active) mới xem và viết bình luận (xem firestore.rules).
    - Khi assets/firebase-config.js chưa điền apiKey, tệp này không làm gì cả.
