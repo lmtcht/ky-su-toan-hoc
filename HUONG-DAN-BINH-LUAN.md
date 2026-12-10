@@ -53,6 +53,7 @@ adminEmailSha256: "…",                      // mã SHA-256 của email quản 
 
 ## 6. Quản lý hằng ngày
 - **Khóa** tài khoản (ở `#quan-tri`): em đó không xem và không viết được bình luận nữa; bấm **Mở khóa** để cho dùng lại.
+- **Sửa bình luận**: mỗi em bấm **Sửa** cạnh bình luận của chính mình, sửa rồi bấm **Lưu**; bình luận hiện chữ "đã sửa". Không ai sửa được bình luận của người khác (kể cả quản trị, chỉ xóa được).
 - **Xóa bình luận**: ở mục "Bình luận mới nhất" của `#quan-tri` hoặc ngay dưới bài viết (bấm Xóa hai lần).
 - **Em quên mật khẩu**: tài khoản không có email thật nên không gửi được thư đặt lại. Thầy vào Firebase Console:
   Authentication → Users → tìm `hs05@lop10.kysutoanhoc.vn` → ⋮ → **Delete account**; Firestore Database → `members` → xóa tài liệu có `username` là `hs05`.
@@ -64,6 +65,6 @@ Mỗi ngày 50.000 lượt đọc và 20.000 lượt ghi bình luận, dư cho m
 
 ## Ghi chú kỹ thuật
 - Mã: `assets/community.js` (tải Firebase từ gstatic.com), cấu hình `assets/firebase-config.js`, quy tắc `firestore.rules`.
-- Dữ liệu: `members/<uid>` {username, name, role, active} và `comments/<id>` {post, uid, name, text, createdAt}.
+- Dữ liệu: `members/<uid>` {username, name, role, active} và `comments/<id>` {post, uid, name, text, createdAt, editedAt?}.
 - Tài khoản học sinh thực chất là email `<tên đăng nhập>@lop10.kysutoanhoc.vn` (đổi ở `userDomain` trong cấu hình, chỉ đổi trước khi cấp tài khoản).
 - Người lạ có thể tự tạo tài khoản qua API của Firebase, nhưng không có hồ sơ trong `members` nên quy tắc bảo mật chặn mọi thao tác đọc/viết bình luận.

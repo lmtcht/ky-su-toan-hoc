@@ -4,7 +4,7 @@
    - Khi assets/firebase-config.js chưa điền apiKey, tệp này không làm gì cả.
    Dữ liệu:
      members/<uid>   { username, name, role: "student" | "admin", active, createdAt }
-     comments/<id>   { post, uid, name, text, createdAt }
+     comments/<id>   { post, uid, name, text, createdAt, editedAt? }
 */
 import CFG from "./firebase-config.js";
 
@@ -17,7 +17,7 @@ const MAX_LEN = 3000;
 
 let fb = null;                 // các hàm Firebase sau khi tải
 let auth, db, app;
-const S = { user: null, admin: false, member: null, ready: false, failed: false, unsub: null, post: null };
+const S = { user: null, admin: false, member: null, ready: false, failed: false, unsub: null, post: null, items: [], edit: null };
 
 const isAdmin = () => !!(S.user && S.admin);
 const sha256 = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))]
@@ -153,7 +153,58 @@ const fmtTime = ts => {
 /* nội dung bình luận: chữ thường, xuống dòng giữ nguyên, công thức trong $…$ hiển thị bằng KaTeX */
 const textHtml = t => esc(t).replace(/\n/g, "<br>");
 
-function stopListening() { if (S.unsub) { S.unsub(); S.unsub = null; } }
+function stopListening() { if (S.unsub) { S.unsub(); S.unsub = null; } S.items = []; S.edit = null; }
+
+/* vẽ danh sách bình luận; bình luận đang sửa (S.edit) hiện ô soạn thảo thay cho nội dung */
+function drawComments() {
+  const list = $("#binh-luan .cm-list");
+  if (!list) return;
+  list.innerHTML = S.items.length ? S.items.map(c => {
+    const mine = c.uid === S.user.uid, editing = S.edit && S.edit.id === c.id;
+    const acts = editing ? "" : (mine ? `<button class="cm-del cm-edit" data-edit="${esc(c.id)}" title="Sửa bình luận">Sửa</button>` : "")
+      + (mine || isAdmin() ? `<button class="cm-del" data-del="${esc(c.id)}" title="Xóa bình luận">Xóa</button>` : "");
+    const edited = c.editedAt ? ` <span class="cm-edited" title="Sửa lúc ${fmtTime(c.editedAt)}">· đã sửa</span>` : "";
+    const body = editing ? `<form class="cm-form cm-editform" data-id="${esc(c.id)}">
+        <textarea class="inp nomath" name="t" rows="3" maxlength="${MAX_LEN}" required>${esc(S.edit.text)}</textarea>
+        <div class="cm-prev box" hidden></div>
+        <div class="cm-bar"><small class="cm-msg"></small><button class="btn ghost sm" type="button" data-cancel>Hủy</button><button class="btn ghost sm" type="button" data-prev>Xem trước</button><button class="btn sm" type="submit">Lưu</button></div>
+      </form>` : `<div class="cm-text">${textHtml(c.text)}</div>`;
+    return `<div class="cm" data-id="${esc(c.id)}">
+        <div class="cm-head"><b>${esc(c.name)}</b><small>${fmtTime(c.createdAt)}${edited}</small>${acts ? `<span class="cm-acts">${acts}</span>` : ""}</div>
+        ${body}</div>`;
+  }).join("") : `<p class="empty">Chưa có bình luận. Em hãy mở đầu cuộc thảo luận nhé!</p>`;
+  math(list);
+  const f = $(".cm-editform", list);
+  if (f) bindEditForm(f);
+}
+
+function bindEditForm(f) {
+  const id = f.dataset.id, ta = f.t, msg = $(".cm-msg", f), prev = $(".cm-prev", f);
+  ta.oninput = () => { if (S.edit) S.edit.text = ta.value; };
+  $("[data-cancel]", f).onclick = () => { S.edit = null; drawComments(); };
+  $("[data-prev]", f).onclick = () => { prev.hidden = !ta.value.trim(); prev.innerHTML = textHtml(ta.value); math(prev); };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const text = ta.value.trim();
+    if (!text) return;
+    const old = S.items.find(c => c.id === id);
+    if (old && old.text === text) { S.edit = null; drawComments(); return; }
+    const btn = $("button[type=submit]", f); btn.disabled = true; msg.className = "cm-msg"; msg.textContent = "Đang lưu…";
+    try {
+      await fb.updateDoc(fb.doc(db, "comments", id), { text, editedAt: fb.serverTimestamp() });
+      S.edit = null; drawComments();
+    } catch (err) { msg.className = "cm-msg bad"; msg.textContent = errText(err); btn.disabled = false; }
+  };
+}
+
+function startEdit(id) {
+  const c = S.items.find(x => x.id === id);
+  if (!c || c.uid !== S.user.uid) return;
+  S.edit = { id, text: c.text };
+  drawComments();
+  const ta = $("#binh-luan .cm-editform textarea");
+  if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+}
 
 function renderComments() {
   const sec = $("#binh-luan");
@@ -181,14 +232,12 @@ function renderComments() {
   const list = $(".cm-list", sec), f = $("#cmForm", sec), msg = $(".cm-msg", f), prev = $(".cm-prev", f);
   const q = fb.query(fb.collection(db, "comments"), fb.where("post", "==", post));
   S.unsub = fb.onSnapshot(q, snap => {
-    const items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+    S.items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
       .sort((a, b) => (a.createdAt ? a.createdAt.toMillis() : Infinity) - (b.createdAt ? b.createdAt.toMillis() : Infinity));
-    list.innerHTML = items.length ? items.map(c => `<div class="cm" data-id="${esc(c.id)}">
-        <div class="cm-head"><b>${esc(c.name)}</b><small>${fmtTime(c.createdAt)}</small>
-          ${c.uid === S.user.uid || isAdmin() ? `<button class="cm-del" data-del="${esc(c.id)}" title="Xóa bình luận">Xóa</button>` : ""}</div>
-        <div class="cm-text">${textHtml(c.text)}</div></div>`).join("")
-      : `<p class="empty">Chưa có bình luận. Em hãy mở đầu cuộc thảo luận nhé!</p>`;
-    math(list);
+    if (S.edit && !S.items.some(c => c.id === S.edit.id)) S.edit = null;
+    /* đang sửa thì giữ nguyên ô soạn thảo, chỉ vẽ lại khi không ai đang gõ trong đó */
+    const typing = S.edit && list.contains(document.activeElement) && document.activeElement.closest(".cm-editform");
+    if (!typing) drawComments();
   }, err => { list.innerHTML = `<p class="bad">Không tải được bình luận: ${esc(errText(err))}</p>`; });
 
   $("[data-prev]", f).onclick = () => {
@@ -383,7 +432,7 @@ function onPage() {
 }
 
 document.addEventListener("click", e => {
-  const a = e.target.closest("[data-auth],[data-del],[data-toggle]");
+  const a = e.target.closest("[data-auth],[data-del],[data-toggle],[data-edit]");
   if (!a || !fb) return;
   e.preventDefault();
   const act = a.dataset.auth;
@@ -392,6 +441,7 @@ document.addEventListener("click", e => {
   else if (act === "logout") fb.signOut(auth);
   else if (a.dataset.del) deleteComment(a, () => a.closest("#admComments") && loadRecent());
   else if (a.dataset.toggle) toggleMember(a);
+  else if (a.dataset.edit) startEdit(a.dataset.edit);
 });
 addEventListener("ks:page", onPage);
 
