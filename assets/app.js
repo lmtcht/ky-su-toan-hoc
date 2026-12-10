@@ -28,9 +28,11 @@
   };
   const localDay = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
   const fmtDate = s => String(s).split("-").reverse().join("/");
+  const MACRO = () => Object.assign({}, typeof MACROS !== "undefined" ? MACROS : {}, extraMacros);   // bản sao mới mỗi lần
+  let extraMacros = {};                                                                                // ký hiệu tạm từ trang Soạn bài
   const math = el => window.renderMathInElement && renderMathInElement(el, {
     delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
-    throwOnError: false, ignoredClasses: ["nomath"]
+    throwOnError: false, ignoredClasses: ["nomath"], macros: MACRO()
   });
 
   const sorted = [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
@@ -58,7 +60,7 @@
   let toolsLoading = null;
   const toolsReady = () => typeof TOOLS !== "undefined";
   const loadTools = () => toolsLoading || (toolsLoading = new Promise((ok, no) => {
-    const sc = document.createElement("script"); sc.src = "assets/tools.js?v=4";
+    const sc = document.createElement("script"); sc.src = "assets/tools.js?v=5";
     sc.onload = ok; sc.onerror = () => { toolsLoading = null; no(new Error("Không tải được assets/tools.js")); };
     document.head.appendChild(sc);
   }));
@@ -153,7 +155,7 @@
   const TOPIC_ICON = { "all": "\\sum", "trac-nghiem": "x = ?", "dai-so": "P(x)", "so-hoc": "\\mathbb{Z}", "hinh-hoc": "svg:geo", "bdt": "\\ge", "to-hop": "C_n^k",
     "de-thi": "svg:exam", "pth": "f(x)", "giai-tich": "\\int", "lo-trinh": "\\to", "phuong-phap": "\\checkmark", "chia-se": "\\heartsuit" };
   const iconHtml = ic => ic === "svg:geo" ? SVG_GEO : ic === "svg:exam" ? SVG_EXAM
-    : (window.katex ? katex.renderToString(ic, { throwOnError: false }) : esc(ic));
+    : (window.katex ? katex.renderToString(ic, { throwOnError: false, macros: MACRO() }) : esc(ic));
   function mainTabs(active) {
     return `<nav class="mnav">${[["tat-ca", "Tất Cả"], ...CATEGORIES.map(c => ["muc-" + c.id, c.name]), ["tool", "Tool"]]
       .map(([h, n]) => `<a href="#${h}" class="${active === h ? "on" : ""}">${n}</a>`).join("")}</nav>`;
@@ -368,12 +370,42 @@
     const text = s.replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, "");
     return /\\((sub)*section|paragraph|textbf|textit|emph|underline|item|par|noindent|vspace|hfill)\b|\\begin\{(?!(?:aligned|cases|array|[pbvBV]?matrix)\})/.test(text);
   };
+  /* Đọc phần khai báo \newcommand, \def, \DeclareMathOperator, \DeclareMathAccent trong file .tex */
+  const group = (s, i) => {                                       // nội dung {…} bắt đầu tại s[i] === "{"
+    let d = 0;
+    for (let j = i; j < s.length; j++) { if (s[j] === "\\") { j++; continue; } if (s[j] === "{") d++; else if (s[j] === "}" && !--d) return [s.slice(i + 1, j), j + 1]; }
+    return null;
+  };
+  const SKIP_MACRO = /^\\(dfrac|tfrac|headrulewidth|thepage|cmss|proofname)$/;   // \dfrac→\frac chỉ hợp khi in giấy có \everymath{\displaystyle}
+  function texMacros(src) {
+    const out = {}, s = src.replace(/(^|[^\\])%.*$/gm, "$1");
+    const re = /\\(?:(re)?newcommand\*?|providecommand\*?)\s*(?:\{(\\[a-zA-Z]+)\}|(\\[a-zA-Z]+))\s*(?:\[(\d)\])?\s*(?:\[[^\]]*\])?\s*(?=\{)|\\def\s*(\\[a-zA-Z]+)\s*((?:#\d)*)\s*(?=\{)|\\DeclareMathOperator(\*?)\s*\{(\\[a-zA-Z]+)\}\s*(?=\{)|\\DeclareMathAccent\s*\{(\\[a-zA-Z]+)\}/g;
+    let m;
+    while ((m = re.exec(s))) {
+      if (m[9]) { out[m[9]] = m[9] === "\\cung" ? "\\overgroup{#1}" : "\\overset{\\frown}{#1}"; continue; }
+      const g = group(s, re.lastIndex); if (!g) continue;
+      re.lastIndex = g[1];
+      const name = m[2] || m[3] || m[5] || m[8];
+      if (SKIP_MACRO.test(name)) continue;
+      out[name] = m[8] ? `\\operatorname${m[7] ? "*" : ""}{${g[0]}}` : g[0];
+    }
+    if (!window.katex) return out;
+    for (const [k, v] of Object.entries(out)) {                   // chỉ giữ ký hiệu KaTeX hiểu được
+      try { katex.renderToString(`${k}{A}{B}{C}`, { throwOnError: true, strict: "ignore", macros: { [k]: v } }); } catch { delete out[k]; }
+    }
+    return out;
+  }
+  const FONT_SW = "bf|bfseries|it|itshape|em|sl|slshape|sc|scshape|sf|sffamily|rm|rmfamily|tt|ttfamily|cmss|upshape|mdseries|normalfont|tiny|scriptsize|footnotesize|small|normalsize|large|Large|LARGE|huge|Huge|centering|raggedright|raggedleft|selectfont";
   function texToHtml(src) {
+    const textMacros = {};                                        // \newcommand{\dd}{\textquotedblleft} → dùng trong chữ
+    src.replace(/\\newcommand\*?\s*\{(\\[a-zA-Z]+)\}\s*\{([^{}#]*)\}/g, (_, k, v) => { textMacros[k] = v; });
     let body = src;
     const doc = body.match(/\\begin\{document\}([\s\S]*?)(\\end\{document\}|$)/);
     if (doc) body = doc[1];
-    else body = body.replace(/^\s*\\(documentclass|usepackage|usetikzlibrary|newtheorem|newcommand|renewcommand|DeclareMathOperator|pagestyle|pagenumbering|geometry|setlength|title|author|date)\b.*$/gm, "");
+    else body = body.replace(/^\s*\\(documentclass|usepackage|usetikzlibrary|newtheorem|theoremstyle|newcommand|renewcommand|def|Declare\w+|NewTasksEnvironment|newcounter|pagestyle|pagenumbering|geometry|setlength|parindent|everymath|[lrc](head|foot)|title|author|date)\b.*$/gm, "");
     body = body.replace(/(^|[^\\])%.*$/gm, "$1");                                      // bỏ chú thích
+    for (const [k, v] of Object.entries(textMacros))
+      if (!/\\(usefont|fontfamily|fontseries)/.test(v)) body = body.replace(new RegExp(k.replace(/\\/g, "\\\\") + "(?![a-zA-Z])\\s*", "g"), v);
     const store = [];                                                                    // giữ nguyên công thức
     const keep = t => `\u0000${store.push(t) - 1}\u0000`;
     body = body
@@ -387,19 +419,29 @@
       })
       .replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => keep(`$${esc(t)}$`))
       .replace(/\$([^$]+?)\$/g, (_, t) => keep(`$${esc(t)}$`));
-    body = esc(body);
-    const cmd = (name, fn) => { body = body.replace(new RegExp(String.raw`\\(?:${name})\*?\{([^{}]*)\}`, "g"), (_, a) => fn(a)); };
-    for (let i = 0; i < 3; i++) {                                                         // lặp để xử lý lệnh lồng nhau
-      cmd("textbf|bf", a => `<b>${a}</b>`); cmd("textit|it", a => `<i>${a}</i>`); cmd("emph", a => `<em>${a}</em>`);
-      cmd("underline|uline", a => `<u>${a}</u>`); cmd("text|textrm|textnormal|mbox", a => a);
+    body = esc(body)
+      .replace(/\\textquotedblleft\s*|``/g, "“").replace(/\\textquotedblright\s*|''/g, "”")
+      .replace(/\\rule(\[[^\]]*\])?\{[^{}]*\}\{[^{}]*\}/g, "")                            // đường kẻ trang trí
+      .replace(/\\(framebox|fbox|parbox|makebox|mbox|shadowbox|doublebox|ovalbox|raisebox)\*?(\s*\[[^\]]*\])*/g, "")
+      .replace(/\\(colorbox|textcolor|color)\s*(\[[^\]]*\])?\{[^{}]*\}/g, "")
+      .replace(/\{\s*-?[\d.]*\s*(cm|mm|pt|em|ex|in|bp|\\(text|line|column)width|\\hsize)\s*\}/g, "")
+      .replace(/\\fontsize\{[^{}]*\}\{[^{}]*\}/g, "");
+    for (let i = 0; i < 4; i++) {                                                         // {\bf …}, {\it …}, lệnh lồng nhau
+      body = body.replace(new RegExp(String.raw`\{((?:\s*\\(?:${FONT_SW})(?![a-zA-Z]))+)\s*([^{}]*)\}`, "g"), (_, sw, t) =>
+        /\\(bf|bfseries)\b/.test(sw) ? `<b>${t}</b>` : /\\(it|itshape|em|sl|slshape)\b/.test(sw) ? `<i>${t}</i>` : t);
+      const cmd = (name, fn) => { body = body.replace(new RegExp(String.raw`\\(?:${name})\*?\{([^{}]*)\}`, "g"), (_, a) => fn(a)); };
+      cmd("textbf", a => `<b>${a}</b>`); cmd("textit|textsl", a => `<i>${a}</i>`); cmd("emph", a => `<em>${a}</em>`);
+      cmd("underline|uline", a => `<u>${a}</u>`); cmd("text|textrm|textnormal|textsf|texttt|textsc|textup", a => a);
+      cmd("section|chapter", a => `\n\n<h3>${a}</h3>\n\n`); cmd("subsection|subsubsection|paragraph", a => `\n\n<h4>${a}</h4>\n\n`);
+      cmd("label|vspace|hspace|setcounter|addtocounter|ref|cite|pagebreak|thispagestyle|pagestyle", () => "");
     }
-    cmd("section", a => `\n\n<h3>${a}</h3>\n\n`); cmd("subsection|subsubsection|paragraph", a => `\n\n<h4>${a}</h4>\n\n`);
-    cmd("label|vspace|hspace|setcounter|addtocounter|ref|cite|pagebreak", () => "");
     const count = {};
+    const olType = opt => /alph|^\[?\s*\(?a\b/.test(opt || "") ? ' type="a"' : /roman|^\[?\s*\(?i\b/.test(opt || "") ? ' type="i"' : "";
     body = body
-      .replace(/\\begin\{(itemize|enumerate)\}(\[[^\]]*\])?/g, (_, e) => `\n\n${e === "itemize" ? "<ul>" : "<ol>"}`)
-      .replace(/\\end\{(itemize|enumerate)\}/g, (_, e) => `${e === "itemize" ? "</ul>" : "</ol>"}\n\n`)
-      .replace(/\\item\s*\[([^\]]*)\]\s*/g, (_, l) => `<li><b>${l}</b> `).replace(/\\item\s*/g, "<li>")
+      .replace(/\\begin\{(itemize|enumerate)\}(\[[^\]]*\])?/g, (_, e, o) => `\n\n${e === "itemize" ? "<ul>" : `<ol${olType(o && o.slice(1))}>`}`)
+      .replace(/\\begin\{(tasks|task)\}(\[[^\]]*\])?(\(\d\))?/g, (_, e) => `\n\n<ol${e === "tasks" ? ' type="a"' : ""}>`)
+      .replace(/\\end\{(itemize|enumerate|tasks|task)\}/g, (_, e) => `${e === "itemize" ? "</ul>" : "</ol>"}\n\n`)
+      .replace(/\\item\s*\[([^\]]*)\]\s*/g, (_, l) => `<li style="list-style:none"><b>${l}</b> `).replace(/\\(item|task)(?![a-zA-Z])\*?\s*/g, "<li>")
       .replace(/\\begin\{center\}/g, '\n\n<div style="text-align:center">').replace(/\\end\{center\}/g, "</div>\n\n")
       .replace(/\\begin\{(\w+)\*?\}(?:\[([^\]]*)\])?/g, (_, e, opt) => {
         const label = ENV_LABEL[e.toLowerCase()];
@@ -408,10 +450,13 @@
         return `\n\n<b>${label}${n}${opt ? ` (${opt})` : ""}.</b> `;
       })
       .replace(/\\end\{\w+\*?\}/g, "\n\n")
-      .replace(/\\(maketitle|noindent|newpage|clearpage|bigskip|medskip|smallskip|centering|par|hfill|qquad|quad|indent|newline|linebreak|tableofcontents|large|Large|LARGE|small|footnotesize|normalsize)\b\s*/g, (_, c) => c === "par" ? "\n\n" : c.endsWith("quad") ? "&nbsp;&nbsp;" : "")
+      .replace(/\\(par|qquad|quad|newline|linebreak)(?![a-zA-Z])\s*/g, (_, c) => c === "par" ? "\n\n" : c.endsWith("quad") ? "&nbsp;&nbsp;" : "<br>")
       .replace(/\\\\(\[[^\]]*\])?/g, "<br>").replace(/---/g, "—").replace(/--/g, "–").replace(/~/g, "&nbsp;")
-      .replace(/``|''/g, "\"").replace(/\\([%&#_{}$])/g, "$1");
-    body = body.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean)
+      .replace(/\\[a-zA-Z]+\*?\{([^{}]*)\}/g, "$1")                                    // lệnh lạ có đối số: giữ chữ
+      .replace(/\\[a-zA-Z]+\*?(?![a-zA-Z])\s*/g, "")                                    // lệnh lạ không đối số: bỏ
+      .replace(/(^|[^\\])[{}]/g, "$1").replace(/(^|[^\\])[{}]/g, "$1")                   // ngoặc nhóm còn sót
+      .replace(/\\([%&#_{}$ ])/g, "$1");
+    body = body.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, " ").replace(/^(<br>\s*)+|(\s*<br>)+$/g, "").trim()).filter(Boolean)
       .map(p => /^<(h\d|ul|ol|div|p)\b/.test(p) || /^\u0000\d+\u0000$/.test(p) ? p : `<p>${p}</p>`).join("\n");
     return body.replace(/\u0000(\d+)\u0000/g, (_, i) => store[i]);
   }
@@ -440,6 +485,11 @@
           <h2 class="sec-title">Mã để chép</h2>
           <pre id="edCode"></pre>
           <button class="btn" id="edCopy">Sao chép mã</button> <small id="edMsg" class="muted"></small>
+          <div id="edMacroBox" style="margin-top:28px" hidden>
+            <h2 class="sec-title">Ký hiệu riêng mới</h2>
+            <p class="muted">Phần khai báo của file .tex có ký hiệu trang chưa biết. Chép các dòng dưới vào <code>MACROS</code> ở đầu <code>assets/data.js</code> thì mọi bài viết đều dùng được.</p>
+            <pre id="edMacro"></pre>
+          </div>
         </div>
       </div>`;
   }
@@ -455,12 +505,18 @@
       const d = Object.fromEntries(new FormData(f));
       store.set("draft", d);
       const conv = ["problem", "hint", "solution"].filter(k => isTexSource(d[k]));
+      const found = Object.assign({}, ...conv.map(k => texMacros(d[k])));
+      const base = typeof MACROS !== "undefined" ? MACROS : {};
+      const fresh = Object.entries(found).filter(([k, v]) => base[k] !== v);
+      extraMacros = found;
       conv.forEach(k => { d[k] = texToHtml(d[k]); });
       $("#edPreview").innerHTML = `${conv.length ? `<p class="muted ed-note">Đã tự chuyển mã LaTeX (${conv.map(k => FIELDS.find(x => x[0] === k)[1]).join(", ")}) sang dạng hiển thị trên web; đoạn mã bên dưới dùng bản đã chuyển.</p>` : ""}<div class="meta">${fmtDate(d.date)} ${tags(d)}<span class="tag lvl">${esc(d.level)}</span></div>
         <h2 class="page-title">${d.title || "<span class='muted'>(chưa có tiêu đề)</span>"}</h2>
         <p>${d.excerpt}</p><div class="box">${d.problem || "…"}</div>
         ${d.hint ? `<div class="box hint">${d.hint}</div>` : ""}${d.solution ? `<div>${d.solution}</div>` : ""}`;
-      math($("#edPreview"));
+      math($("#edPreview")); extraMacros = {};
+      $("#edMacroBox").hidden = !fresh.length;
+      $("#edMacro").textContent = fresh.map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)},`).join("\n");
       $("#edCode").textContent = `  {
     id: "${slug(d.title)}", date: "${d.date}", cat: "${d.cat}", topic: "${d.topic}", level: "${d.level}",${d.pdf ? `\n    pdf: "${d.pdf.replace(/"/g, "")}",` : ""}
     title: ${raw(d.title)},
