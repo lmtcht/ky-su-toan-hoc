@@ -520,11 +520,11 @@
             <label>Chủ đề<select name="topic"></select></label>
             <label>Mục (lộ trình)<select name="rm"></select></label>
           </div>
+          <label id="edNewModRow" style="display:none">Tên mục mới (sẽ thêm vào cuối chuyên đề)<input name="newmod" value="${esc(d.newmod)}" placeholder="Ví dụ: Tỷ số kép - hàng điểm điều hoà"></label>
           ${FIELDS.map(([k, label, tag, ph]) => `<label>${label}${tag === "input"
             ? `<input name="${k}" value="${esc(d[k])}" placeholder="${esc(ph)}">`
             : `<textarea name="${k}" rows="${k === "solution" ? 7 : 4}" placeholder="${esc(ph)}">${esc(d[k])}</textarea>`}</label>`).join("")}
           <label>File PDF (tùy chọn)<input name="pdf" value="${esc(d.pdf)}" placeholder="tai-lieu/ten-file.pdf"></label>
-          <label id="edNewModRow" style="display:none">Tên mục mới<input name="newmod" value="${esc(d.newmod)}" placeholder="Ví dụ: Tỷ số kép - hàng điểm điều hoà"></label>
           <div class="btn-row"><button type="button" class="btn ghost" id="edClear">Xóa nháp</button></div>
         </form>
         <div class="ed-side">
@@ -579,7 +579,7 @@
     fillRoadmap(store.get("draft", {}).rm);
     f.cat.addEventListener("input", () => { fillTopics(); fillRoadmap(); });
     f.topic.addEventListener("input", () => fillRoadmap());
-    f.rm.addEventListener("input", showNew);
+    f.rm.addEventListener("input", showNew); f.rm.addEventListener("change", showNew);
     let last = null;                                               // bài đã chuyển, dùng khi tạo data.js
     const update = () => {
       const d = Object.fromEntries(new FormData(f));
