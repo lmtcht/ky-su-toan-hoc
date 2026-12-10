@@ -184,7 +184,9 @@ và nếu $n$ lẻ, $p \mid a + b$ thì $v_p(a^n + b^n) = v_p(a + b) + v_p(n)$. 
     tex: "tai-lieu/bo-de-lte-ly-thuyet.tex",
     title: R`Bổ đề nâng lũy thừa (LTE) — Lý thuyết`,
     excerpt: R`Định nghĩa $v_p$, hai bổ đề cơ sở, hai dạng của LTE và trường hợp $p = 2$ kèm chứng minh; 4 bài toán có lời giải và 33 bài thử thách.`,
-    problem: R`<p class="ws-sub">1. Định nghĩa và ký hiệu</p>
+    problem: R`<p style="font-size:14px;color:var(--muted)">Theo tài liệu <i>Lifting The Exponent Lemma (LTE)</i>, Version 6, Amir Hossein Parvardi (2011).</p>
+<p>Bổ đề nâng lũy thừa là một phương pháp mạnh để giải các phương trình Diophantine dạng mũ. Nó khá quen thuộc trong giới Olympic, dù nguồn gốc khó truy lại; về mặt toán học, nó là họ hàng gần của bổ đề Hensel cổ điển (cả về phát biểu lẫn ý tưởng chứng minh). Bổ đề cho biết lũy thừa lớn nhất của một số nguyên tố $p$ (thường $p \ge 3$) chia hết $a^n \pm b^n$. Các chứng minh dưới đây đều sơ cấp; hiểu cách dùng và ý nghĩa của định lý quan trọng hơn việc nhớ chi tiết chứng minh.</p>
+<p class="ws-sub">1. Định nghĩa và ký hiệu</p>
 <p>Với hai số nguyên $a, b$, ta nói $a$ chia hết cho $b$ và viết $b \mid a$ khi và chỉ khi tồn tại số nguyên $q$ sao cho $a = qb$.</p>
 <p>Ta định nghĩa $v_p(x)$ là số mũ lớn nhất của số nguyên tố $p$ chia hết $x$: nếu $v_p(x) = \alpha$ thì $p^{\alpha} \mid x$ nhưng $p^{\alpha+1} \nmid x$. Ta cũng viết $p^{\alpha} \parallel x$ khi và chỉ khi $v_p(x) = \alpha$. Khi đó
 $$v_p(xy) = v_p(x) + v_p(y), \qquad v_p(x + y) \ge \min\{v_p(x), v_p(y)\}.$$</p>
