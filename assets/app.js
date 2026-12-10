@@ -348,13 +348,73 @@
   const FIELDS = [
     ["title", "Tiêu đề", "input", R`Ví dụ: Tìm GTNN của $x^2 - 6x + 2026$`],
     ["excerpt", "Tóm tắt (hiện ở thẻ bài)", "input", "Một hai câu giới thiệu bài."],
-    ["problem", "Đề bài", "textarea", R`Viết LaTeX trong $...$ hoặc $$...$$. Xuống dòng dùng <br>.`],
+    ["problem", "Đề bài", "textarea", R`Viết LaTeX trong $...$ hoặc $$...$$ (xuống dòng dùng <br>), hoặc dán cả file .tex: phần mở đầu sẽ được bỏ đi.`],
     ["hint", "Gợi ý", "textarea", ""],
     ["solution", "Lời giải", "textarea", ""]
   ];
   const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d")
     .replace(/\$[^$]*\$/g, " ").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "bai-moi";
   const raw = s => "R`" + String(s).replace(/`/g, "'").replace(/\$\{/g, "$ {") + "`";
+
+  /* Ô nhập là mã LaTeX (dán cả file .tex hoặc có \section, \begin{...}, \item…) thay vì HTML + $...$ */
+  const ENV_LABEL = { bai: "Bài", baitap: "Bài", vd: "Ví dụ", vidu: "Ví dụ", ex: "Ví dụ", example: "Ví dụ", dl: "Định lý", dinhly: "Định lý",
+    theorem: "Định lý", bd: "Bổ đề", bode: "Bổ đề", lemma: "Bổ đề", hq: "Hệ quả", hequa: "Hệ quả", corollary: "Hệ quả", dn: "Định nghĩa",
+    dinhnghia: "Định nghĩa", definition: "Định nghĩa", nx: "Nhận xét", nhanxet: "Nhận xét", remark: "Nhận xét", chuy: "Chú ý", note: "Chú ý",
+    loigiai: "Lời giải", giai: "Lời giải", solution: "Lời giải", proof: "Chứng minh", cm: "Chứng minh", chungminh: "Chứng minh" };
+  const MATH_ENV = "align|equation|gather|multline|eqnarray|displaymath";
+  const isTexSource = s => {
+    if (!s || /\\documentclass|\\begin\{document\}/.test(s)) return !!s;
+    if (/<\/?(p|br|b|i|ol|ul|li|div|details|summary|table|h\d)\b/i.test(s)) return false;      // người dùng đang viết HTML
+    const text = s.replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, "");
+    return /\\((sub)*section|paragraph|textbf|textit|emph|underline|item|par|noindent|vspace|hfill)\b|\\begin\{(?!(?:aligned|cases|array|[pbvBV]?matrix)\})/.test(text);
+  };
+  function texToHtml(src) {
+    let body = src;
+    const doc = body.match(/\\begin\{document\}([\s\S]*?)(\\end\{document\}|$)/);
+    if (doc) body = doc[1];
+    else body = body.replace(/^\s*\\(documentclass|usepackage|usetikzlibrary|newtheorem|newcommand|renewcommand|DeclareMathOperator|pagestyle|pagenumbering|geometry|setlength|title|author|date)\b.*$/gm, "");
+    body = body.replace(/(^|[^\\])%.*$/gm, "$1");                                      // bỏ chú thích
+    const store = [];                                                                    // giữ nguyên công thức
+    const keep = t => `\u0000${store.push(t) - 1}\u0000`;
+    body = body
+      .replace(/\\begin\{(tikzpicture|pspicture|figure)\}[\s\S]*?\\end\{\1\}/g, () => `\n\n${keep(`<p class="muted">[Hình vẽ: hãy chèn ảnh hoặc file PDF riêng]</p>`)}\n\n`)
+      .replace(/\\includegraphics(\[[^\]]*\])?\{[^}]*\}/g, () => `\n\n${keep(`<p class="muted">[Hình ảnh: hãy chèn riêng]</p>`)}\n\n`)
+      .replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => keep(`$$${esc(t.trim())}$$`))
+      .replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => keep(`$$${esc(t.trim())}$$`))
+      .replace(new RegExp(String.raw`\\begin\{(${MATH_ENV})(\*?)\}([\s\S]+?)\\end\{\1\*?\}`, "g"), (_, env, star, t) => {
+        const e = env === "multline" || env === "displaymath" ? "gather*" : env === "eqnarray" ? "align*" : env + "*";
+        return keep(`$$\\begin{${e}}${esc(t.replace(/\\(label|tag)\{[^}]*\}/g, ""))}\\end{${e}}$$`);
+      })
+      .replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => keep(`$${esc(t)}$`))
+      .replace(/\$([^$]+?)\$/g, (_, t) => keep(`$${esc(t)}$`));
+    body = esc(body);
+    const cmd = (name, fn) => { body = body.replace(new RegExp(String.raw`\\(?:${name})\*?\{([^{}]*)\}`, "g"), (_, a) => fn(a)); };
+    for (let i = 0; i < 3; i++) {                                                         // lặp để xử lý lệnh lồng nhau
+      cmd("textbf|bf", a => `<b>${a}</b>`); cmd("textit|it", a => `<i>${a}</i>`); cmd("emph", a => `<em>${a}</em>`);
+      cmd("underline|uline", a => `<u>${a}</u>`); cmd("text|textrm|textnormal|mbox", a => a);
+    }
+    cmd("section", a => `\n\n<h3>${a}</h3>\n\n`); cmd("subsection|subsubsection|paragraph", a => `\n\n<h4>${a}</h4>\n\n`);
+    cmd("label|vspace|hspace|setcounter|addtocounter|ref|cite|pagebreak", () => "");
+    const count = {};
+    body = body
+      .replace(/\\begin\{(itemize|enumerate)\}(\[[^\]]*\])?/g, (_, e) => `\n\n${e === "itemize" ? "<ul>" : "<ol>"}`)
+      .replace(/\\end\{(itemize|enumerate)\}/g, (_, e) => `${e === "itemize" ? "</ul>" : "</ol>"}\n\n`)
+      .replace(/\\item\s*\[([^\]]*)\]\s*/g, (_, l) => `<li><b>${l}</b> `).replace(/\\item\s*/g, "<li>")
+      .replace(/\\begin\{center\}/g, '\n\n<div style="text-align:center">').replace(/\\end\{center\}/g, "</div>\n\n")
+      .replace(/\\begin\{(\w+)\*?\}(?:\[([^\]]*)\])?/g, (_, e, opt) => {
+        const label = ENV_LABEL[e.toLowerCase()];
+        if (!label) return "\n\n";
+        const n = /^(bai|baitap|vd|vidu|ex|example)$/i.test(e) ? ` ${count[label] = (count[label] || 0) + 1}` : "";
+        return `\n\n<b>${label}${n}${opt ? ` (${opt})` : ""}.</b> `;
+      })
+      .replace(/\\end\{\w+\*?\}/g, "\n\n")
+      .replace(/\\(maketitle|noindent|newpage|clearpage|bigskip|medskip|smallskip|centering|par|hfill|qquad|quad|indent|newline|linebreak|tableofcontents|large|Large|LARGE|small|footnotesize|normalsize)\b\s*/g, (_, c) => c === "par" ? "\n\n" : c.endsWith("quad") ? "&nbsp;&nbsp;" : "")
+      .replace(/\\\\(\[[^\]]*\])?/g, "<br>").replace(/---/g, "—").replace(/--/g, "–").replace(/~/g, "&nbsp;")
+      .replace(/``|''/g, "\"").replace(/\\([%&#_{}$])/g, "$1");
+    body = body.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean)
+      .map(p => /^<(h\d|ul|ol|div|p)\b/.test(p) || /^\u0000\d+\u0000$/.test(p) ? p : `<p>${p}</p>`).join("\n");
+    return body.replace(/\u0000(\d+)\u0000/g, (_, i) => store[i]);
+  }
 
   function editorPage() {
     const d = store.get("draft", {});
@@ -394,7 +454,9 @@
     const update = () => {
       const d = Object.fromEntries(new FormData(f));
       store.set("draft", d);
-      $("#edPreview").innerHTML = `<div class="meta">${fmtDate(d.date)} ${tags(d)}<span class="tag lvl">${esc(d.level)}</span></div>
+      const conv = ["problem", "hint", "solution"].filter(k => isTexSource(d[k]));
+      conv.forEach(k => { d[k] = texToHtml(d[k]); });
+      $("#edPreview").innerHTML = `${conv.length ? `<p class="muted ed-note">Đã tự chuyển mã LaTeX (${conv.map(k => FIELDS.find(x => x[0] === k)[1]).join(", ")}) sang dạng hiển thị trên web; đoạn mã bên dưới dùng bản đã chuyển.</p>` : ""}<div class="meta">${fmtDate(d.date)} ${tags(d)}<span class="tag lvl">${esc(d.level)}</span></div>
         <h2 class="page-title">${d.title || "<span class='muted'>(chưa có tiêu đề)</span>"}</h2>
         <p>${d.excerpt}</p><div class="box">${d.problem || "…"}</div>
         ${d.hint ? `<div class="box hint">${d.hint}</div>` : ""}${d.solution ? `<div>${d.solution}</div>` : ""}`;
