@@ -13,7 +13,7 @@ button{font:inherit;cursor:pointer}
 /* ---------- SIDEBAR ---------- */
 .sidebar{position:fixed;inset:0 auto 0 0;width:260px;padding:28px 28px 40px 44px;overflow-y:auto;
   font-family:var(--mono);font-size:14px;background:var(--bg);z-index:20}
-.brand-mini{display:inline-block;font-family:var(--serif);font-weight:700;font-size:20px;margin-bottom:28px}
+.brand-mini{display:inline-block;font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:.3px;margin-bottom:28px}
 .brand-mini span{color:var(--teal)}
 .cat-nav a{display:flex;justify-content:space-between;padding:6px 0;color:#4a4b45;transition:.15s}
 .cat-nav a:hover,.cat-nav a.active{color:var(--teal);transform:translateX(3px)}

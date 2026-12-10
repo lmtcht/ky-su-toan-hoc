@@ -1,11 +1,11 @@
-# Phân tích & tối ưu — Ký Sự Toán Học
+# Phân tích & tối ưu — GÓC TOÁN T1K36
 
-So sánh mã hai trang SMP (trang chủ, trang Chuyên mục) với trang Ký Sự Toán Học, rút ra những gì nên học,
+So sánh mã hai trang SMP (trang chủ, trang Chuyên mục) với trang GÓC TOÁN T1K36, rút ra những gì nên học,
 những gì không cần, và những gì đã được làm trong bản này.
 
 ## 1. Những điểm SMP làm tốt — đã áp dụng
 
-| SMP | Ký Sự Toán Học (bản này) |
+| SMP | GÓC TOÁN T1K36 (bản này) |
 |---|---|
 | Thẻ SEO đầy đủ: `description`, Open Graph, Twitter card | Đã thêm. Khi chia sẻ link lên Facebook/Zalo sẽ có tiêu đề, mô tả và ảnh xem trước (`assets/icons/og.png`). |
 | `manifest.json`, `theme-color`, `apple-touch-icon`, favicon sáng/tối | Đã thêm manifest + biểu tượng 192/512/180 px + favicon SVG. Học sinh có thể "Thêm vào màn hình chính" trên điện thoại. |
@@ -18,7 +18,7 @@ những gì không cần, và những gì đã được làm trong bản này.
 
 ## 2. Những điểm trang của bạn đã tốt hơn — giữ nguyên
 
-| Vấn đề ở SMP | Ký Sự Toán Học |
+| Vấn đề ở SMP | GÓC TOÁN T1K36 |
 |---|---|
 | Dùng **MathJax 3** (~1 MB, hiển thị chậm, phải gọi `typesetPromise` lại sau mỗi lần lọc) | Dùng **KaTeX** (~280 KB), nhanh hơn nhiều lần, hiển thị gần như tức thì. |
 | Toàn bộ ~200 thẻ bài viết viết tay trong HTML, lọc bằng cách ẩn/hiện | Bài viết là dữ liệu trong `data.js`, trang tự dựng → thêm bài chỉ sửa một chỗ, không lệch số đếm. |

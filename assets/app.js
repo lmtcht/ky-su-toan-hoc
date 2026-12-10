@@ -1,4 +1,4 @@
-/* Ký Sự Toán Học — logic giao diện
+/* GÓC TOÁN T1K36 — logic giao diện
    Các trang (điều hướng bằng #):
      (trống)            trang chủ
      #muc-<id>          chuyên mục           #chuoi-<id>   chuỗi bài
@@ -280,7 +280,7 @@
           <div class="lessons">${m.lessons.map(lessonCard).join("") || `<div class="lesson soon"><h5>Sắp cập nhật</h5></div>`}</div>
         </section>`).join("") || SOON}`).join("");
     let side = 0;
-    const mind = `<div class="mm"><div class="mm-root">Ký Sự Toán Học · ${rm.title.replace("Lộ Trình ", "")}</div>
+    const mind = `<div class="mm"><div class="mm-root">GÓC TOÁN T1K36 · ${rm.title.replace("Lộ Trình ", "")}</div>
       ${rm.chapters.map((ch, ci) => `
         ${ch.part ? `<div class="mm-ch mm-part">${ch.part}</div>` : ""}
         ${ch.name ? `<div class="mm-ch"><small>${ch.label || "Chuyên đề " + ROMAN[ci]}</small>${ch.name}</div>` : ""}
@@ -422,7 +422,7 @@
   let lastHash = decodeURIComponent(location.hash.slice(1));
   const metaDesc = document.querySelector('meta[name="description"]'), baseDesc = metaDesc ? metaDesc.content : "";
   function setMeta(title, desc) {
-    document.title = title ? `${plain(title)} — Ký Sự Toán Học` : "Ký Sự Toán Học — Ôn thi Chuyên Toán lớp 9 & Olympic";
+    document.title = title ? `${plain(title)} — GÓC TOÁN T1K36` : "GÓC TOÁN T1K36 — Ôn thi Chuyên Toán lớp 9 & Olympic";
     if (metaDesc) metaDesc.content = desc ? plain(desc).slice(0, 160) : baseDesc;
   }
   function route() {

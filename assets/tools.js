@@ -1,5 +1,5 @@
 /* =========================================================
-   Ký Sự Toán Học — CÔNG CỤ (mục Tool)
+   GÓC TOÁN T1K36 — CÔNG CỤ (mục Tool)
    Mỗi công cụ: { name, icon, tag, desc, html(), bind() }
    Dùng chung tiện ích từ app.js qua window.KS (có sau khi app.js chạy).
    ========================================================= */
