@@ -461,11 +461,57 @@
     return body.replace(/\u0000(\d+)\u0000/g, (_, i) => store[i]);
   }
 
+  const postId = t => { const b = slug(t); let id = b, i = 2; while (POSTS.some(p => p.id === id)) id = `${b}-${i++}`; return id; };
+  /* thêm phần tử vào CUỐI mảng có dấu "[" ngay trước vị trí at (bỏ qua chuỗi "…" và `…`) */
+  const appendTo = (src, at, entry, indent) => {
+    let depth = 1, i = at;
+    for (; i < src.length && depth; i++) {
+      const c = src[i];
+      if (c === '"' || c === "`") { for (i++; i < src.length && src[i] !== c; i++) if (src[i] === "\\") i++; }
+      else if ("[{(".includes(c)) depth++;
+      else if ("]})".includes(c)) depth--;
+    }
+    const close = i - 1;                                           // vị trí "]"
+    if (!src.slice(at, close).trim()) return src.slice(0, at) + `\n${indent}${entry}\n${indent.slice(2)}` + src.slice(close);
+    let end = close; while (/\s/.test(src[end - 1])) end--;
+    return src.slice(0, end) + `,\n${indent}${entry}` + src.slice(end);
+  };
+  const nthIndex = (src, needle, from, n) => { let i = from - 1; for (let k = 0; k <= n; k++) { i = src.indexOf(needle, i + 1); if (i < 0) return -1; } return i; };
+  function buildDataJs(src, d, postCode, fresh, rmSel, newMod) {
+    const id = (postCode.match(/id: "([^"]+)"/) || [])[1];
+    // 1) ký hiệu riêng mới
+    if (fresh.length) {
+      const i = src.indexOf("const MACROS = {");
+      if (i >= 0) src = src.slice(0, i + 16) + fresh.map(([k, v]) => `\n  ${JSON.stringify(k)}: ${JSON.stringify(v)},`).join("") + src.slice(i + 16);
+    }
+    // 2) lộ trình
+    if (rmSel) {
+      const [ci, mi] = rmSel.split(":");
+      const rmAt = src.indexOf(`"${d.cat}": {`, src.indexOf("const ROADMAPS"));
+      const chAt = rmAt < 0 ? -1 : nthIndex(src, "modules: [", rmAt, +ci);
+      if (chAt < 0) throw new Error("không tìm thấy chuyên đề trong ROADMAPS");
+      const lesson = `{ title: ${raw(d.title)}, desc: ${raw(d.excerpt)}, post: "${id}" }`;
+      if (mi === "new") {
+        if (!newMod) throw new Error("hãy điền tên mục mới");
+        src = appendTo(src, chAt + 10, `{ title: ${JSON.stringify(newMod)}, lessons: [\n          ${lesson}\n        ] }`, "        ");
+      } else {
+        const mAt = nthIndex(src, "lessons: [", chAt, +mi);
+        if (mAt < 0) throw new Error("không tìm thấy mục trong ROADMAPS");
+        src = appendTo(src, mAt + 10, lesson, "          ");
+      }
+    }
+    // 3) bài viết: đầu mảng POSTS
+    const pAt = src.indexOf("const POSTS = [");
+    if (pAt < 0) throw new Error("không tìm thấy POSTS trong data.js");
+    src = src.slice(0, pAt + 15) + "\n" + postCode.replace(/,\s*$/, ",") + src.slice(pAt + 15);
+    return src;
+  }
+
   function editorPage() {
     const d = store.get("draft", {});
     return `<nav class="crumb"><a href="#">Trang chủ</a> / <a href="#tool">Tool</a> / Soạn bài</nav>
       <h2 class="page-title">Soạn bài mới</h2>
-      <p class="page-sub">Điền nội dung, xem trước công thức, rồi chép đoạn mã vào mảng <code>POSTS</code> trong <code>assets/data.js</code>. Bản nháp tự lưu trên trình duyệt này.</p>
+      <p class="page-sub">Điền nội dung, chọn mục lộ trình, xem trước, rồi bấm <b>Tạo file data.js</b> ở cuối trang để đăng. Bản nháp tự lưu trên trình duyệt này.</p>
       <div class="editor">
         <form id="edForm" class="ed-form">
           <div class="row4">
@@ -478,6 +524,8 @@
             ? `<input name="${k}" value="${esc(d[k])}" placeholder="${esc(ph)}">`
             : `<textarea name="${k}" rows="${k === "solution" ? 7 : 4}" placeholder="${esc(ph)}">${esc(d[k])}</textarea>`}</label>`).join("")}
           <label>File PDF (tùy chọn)<input name="pdf" value="${esc(d.pdf)}" placeholder="tai-lieu/ten-file.pdf"></label>
+          <label>Gắn vào lộ trình<select name="rm"></select></label>
+          <label id="edNewModRow" style="display:none">Tên mục mới<input name="newmod" value="${esc(d.newmod)}" placeholder="Ví dụ: Tỷ số kép - hàng điểm điều hoà"></label>
           <div class="btn-row"><button type="button" class="btn ghost" id="edClear">Xóa nháp</button></div>
         </form>
         <div class="ed-side">
@@ -485,6 +533,20 @@
           <h2 class="sec-title">Mã để chép</h2>
           <pre id="edCode"></pre>
           <button class="btn" id="edCopy">Sao chép mã</button> <small id="edMsg" class="muted"></small>
+          <div style="margin-top:28px">
+            <h2 class="sec-title">Đăng bài</h2>
+            <ol class="ed-steps">
+              <li>Bấm <b>Tạo file data.js</b>: trang lấy <code>data.js</code> hiện tại, thêm bài này vào <code>POSTS</code>, gắn vào mục lộ trình đã chọn${typeof MACROS !== "undefined" ? " và thêm ký hiệu riêng mới vào <code>MACROS</code>" : ""}.</li>
+              <li>Bấm <b>Chép cả file</b>, rồi <b>Mở data.js trên GitHub</b>: xóa hết nội dung cũ (Ctrl+A), dán (Ctrl+V), bấm <b>Commit changes</b>.</li>
+              <li>Khoảng 1–2 phút sau bài hiện trên web (tải lại bằng Ctrl+F5).</li>
+            </ol>
+            <button class="btn" id="edBuild" type="button">Tạo file data.js</button> <small id="edBuildMsg" class="muted"></small>
+            <div id="edBuilt" hidden style="margin-top:10px">
+              <button class="btn" id="edCopyAll" type="button">Chép cả file</button>
+              <a class="btn ghost" href="https://github.com/lmtcht/ky-su-toan-hoc/edit/main/assets/data.js" target="_blank" rel="noopener">Mở data.js trên GitHub ↗</a>
+              <button class="btn ghost" id="edDownload" type="button">Tải data.js</button>
+            </div>
+          </div>
           <div id="edMacroBox" style="margin-top:28px" hidden>
             <h2 class="sec-title">Ký hiệu riêng mới</h2>
             <p class="muted">Phần khai báo của file .tex có ký hiệu trang chưa biết. Chép các dòng dưới vào <code>MACROS</code> ở đầu <code>assets/data.js</code> thì mọi bài viết đều dùng được.</p>
@@ -500,7 +562,22 @@
       f.topic.innerHTML = catOf(f.cat.value).topics.map(t => `<option value="${t.id}" ${sel === t.id ? "selected" : ""}>${t.name}</option>`).join("");
     };
     fillTopics(store.get("draft", {}).topic);
-    f.cat.addEventListener("input", () => fillTopics());
+    const fillRoadmap = sel => {                                   // chuyên đề › mục của lộ trình chuyên mục đang chọn
+      const rm = ROADMAPS[f.cat.value];
+      const opts = [`<option value="">(không gắn vào lộ trình)</option>`];
+      if (rm) rm.chapters.forEach((ch, ci) => {
+        const chName = [ch.label, ch.name].filter(Boolean).join(" · ") || ch.part || `Phần ${ci + 1}`;
+        opts.push(`<optgroup label="${esc(chName)}">${ch.modules.map((m, mi) => `<option value="${ci}:${mi}">${esc(chName)} › ${esc(m.title)}</option>`).join("")}
+          <option value="${ci}:new">${esc(chName)} › + Thêm mục mới…</option></optgroup>`);
+      });
+      f.rm.innerHTML = opts.join("");
+      if (sel && [...f.rm.options].some(o => o.value === sel)) f.rm.value = sel;
+      $("#edNewModRow").style.display = /:new$/.test(f.rm.value) ? "" : "none";
+    };
+    fillRoadmap(store.get("draft", {}).rm);
+    f.cat.addEventListener("input", () => { fillTopics(); fillRoadmap(); });
+    f.rm.addEventListener("input", () => { $("#edNewModRow").style.display = /:new$/.test(f.rm.value) ? "" : "none"; });
+    let last = null;                                               // bài đã chuyển, dùng khi tạo data.js
     const update = () => {
       const d = Object.fromEntries(new FormData(f));
       store.set("draft", d);
@@ -517,8 +594,9 @@
       math($("#edPreview")); extraMacros = {};
       $("#edMacroBox").hidden = !fresh.length;
       $("#edMacro").textContent = fresh.map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)},`).join("\n");
+      last = { d, fresh };
       $("#edCode").textContent = `  {
-    id: "${slug(d.title)}", date: "${d.date}", cat: "${d.cat}", topic: "${d.topic}", level: "${d.level}",${d.pdf ? `\n    pdf: "${d.pdf.replace(/"/g, "")}",` : ""}
+    id: "${postId(d.title)}", date: "${d.date}", cat: "${d.cat}", topic: "${d.topic}", level: "${d.level}",${d.pdf ? `\n    pdf: "${d.pdf.replace(/"/g, "")}",` : ""}
     title: ${raw(d.title)},
     excerpt: ${raw(d.excerpt)},
     problem: ${raw(d.problem)},
@@ -532,6 +610,24 @@
       catch { getSelection().selectAllChildren($("#edCode")); $("#edMsg").textContent = "Hãy bấm Ctrl+C để chép."; }
     };
     $("#edClear").onclick = () => { store.set("draft", {}); route(); };
+    let built = "";
+    $("#edBuild").onclick = async () => {
+      const msg = $("#edBuildMsg"); msg.textContent = "Đang tạo…"; $("#edBuilt").hidden = true;
+      try {
+        const res = await fetch("assets/data.js?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("không tải được data.js");
+        built = buildDataJs(await res.text(), last.d, $("#edCode").textContent, last.fresh, f.rm.value, (f.newmod.value || "").trim());
+        msg.textContent = "Xong. Làm tiếp bước 2."; $("#edBuilt").hidden = false;
+      } catch (e) { msg.textContent = "Lỗi: " + e.message; }
+    };
+    $("#edCopyAll").onclick = async () => {
+      try { await navigator.clipboard.writeText(built); $("#edBuildMsg").textContent = "Đã chép cả file. Mở GitHub, Ctrl+A rồi Ctrl+V."; }
+      catch { $("#edBuildMsg").textContent = "Trình duyệt chặn chép, hãy bấm Tải data.js."; }
+    };
+    $("#edDownload").onclick = () => {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([built], { type: "text/javascript" }));
+      a.download = "data.js"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
   }
 
   /* ---------- ĐIỀU HƯỚNG ---------- */
