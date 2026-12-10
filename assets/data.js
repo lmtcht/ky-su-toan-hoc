@@ -144,10 +144,10 @@ const POSTS = [
 <li>Cho $a, b$ là hai số thực phân biệt sao cho các số $a - b,\ a^2 - b^2,\ a^3 - b^3,\ \dots$ đều là số nguyên. Chứng minh rằng $a, b$ đều là số nguyên.</li>
 <li>Cho các số nguyên dương $a > b > 1$ với $b$ lẻ, và số nguyên dương $n$. Chứng minh rằng nếu $b^n \mid a^n - 1$ thì $a^b > \dfrac{3^n}{n}$.</li>
 <li>Cho số nguyên tố $p \ne 3$ và các số nguyên $a, b$ sao cho $p \mid a + b$ và $p^2 \mid a^3 + b^3$. Chứng minh rằng $p^2 \mid a + b$ hoặc $p^3 \mid a^3 + b^3$.</li>
-<li>Cho $m$ và $n$ là các số nguyên dương. Chứng minh rằng nếu với mỗi số nguyên dương $l$ có vô số số nguyên tố $p$ sao cho $p^m \equiv 1 \pmod{b^m}$ thì $b^{m-1} \mid n$.</li>
-<li>Tìm tất cả các số nguyên $b \ge 9$ sao cho với mọi $n$, số
+<li>Cho $m, n$ là các số nguyên dương và $b > 1$ là số nguyên lẻ. Chứng minh rằng nếu $a^n \equiv 1 \pmod{b^m}$ với mọi số nguyên $a$ nguyên tố cùng nhau với $b$ thì $b^{m-1} \mid n$.</li>
+<li>Tìm tất cả các số nguyên $b \ge 9$ sao cho với mọi số nguyên dương $n$, số
 $$\underbrace{11\dots1}_{n-1 \text{ chữ số } 1}\,0\,\underbrace{77\dots7}_{n-1 \text{ chữ số } 7}\,8\,\underbrace{11\dots1}_{n-1 \text{ chữ số } 1}$$
-khi biểu diễn trong hệ cơ số $b$ là một số lập phương khi chuyển sang hệ cơ số $10$.</li>
+(viết trong hệ cơ số $b$) là lập phương của một số nguyên.</li>
 <li>Cho số nguyên dương $n$ không chia hết cho bình phương của số nguyên tố nào. Chứng minh rằng không tồn tại cặp số nguyên dương $(x, y)$ nguyên tố cùng nhau sao cho $(x + y)^3 \mid x^n + y^n$.</li>
 <li>Tìm các số nguyên dương $a, m, n$ với $a > 1$, $m > n$ sao cho mọi ước nguyên tố của $a^m - 1$ đều là ước của $a^n - 1$.</li>
 </ol>`,
@@ -171,8 +171,8 @@ và nếu $n$ lẻ, $p \mid a + b$ thì $v_p(a^n + b^n) = v_p(a + b) + v_p(n)$. 
 <li>Xét $a^n - b^n$ với $n = 1, 2$ để có $a + b$, $ab$ hữu tỉ rồi dùng LTE cho mẫu số.</li>
 <li>Gọi $p$ là ước nguyên tố của $b$, dùng LTE ước lượng $v_p(a^n - 1)$.</li>
 <li>$a^2 - ab + b^2 \equiv 3a^2 \pmod p$.</li>
-<li>Bài 16: chưa có gợi ý.</li>
-<li>Bài 17: chưa có gợi ý.</li>
+<li>Chọn $a = b + 1$. Với mỗi ước nguyên tố $q$ của $b$, LTE cho $v_q(a^n - 1) = v_q(b) + v_q(n) \ge m\,v_q(b)$, nên $v_q(n) \ge (m-1)\,v_q(b)$.</li>
+<li>Không có $b$ nào. Đặt $t = b^n$, $N_n$ là số đã cho thì $b(b-1)N_n = t^3 - (b-7)t^2 + (b-7)t - b$. Giả sử $N_n = y_n^3$ với mọi $n$, khi đó $y_n = c\big(t - \tfrac{b-7}{3}\big) + O(\tfrac1t)$ với $c = \frac{1}{\sqrt[3]{b(b-1)}}$, nên dãy số nguyên $y_{n+1} - b\,y_n$ dần tới $\frac{c(b-1)(b-7)}{3} \ne 0$, tức là bằng hằng số này khi $n$ đủ lớn. Suy ra $\sqrt[3]{b(b-1)}$ hữu tỉ, nên $b$ và $b - 1$ (nguyên tố cùng nhau) đều là lập phương: vô lý.</li>
 <li>Xét riêng $n$ chẵn, $n$ lẻ; với ước nguyên tố lẻ $p$ của $x + y$ dùng LTE.</li>
 <li>$a = 2^s - 1$ ($s \ge 2$), $m = 2$, $n = 1$.</li>
 </ol>`,
