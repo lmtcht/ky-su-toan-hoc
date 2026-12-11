@@ -588,3 +588,5 @@ ol.ws-p>li::marker{font-weight:600;content:counter(list-item, lower-alpha) ") "}
 .ok-tag{background:#e6f4ea;color:#1e8449}
 .bad-tag{background:#fdecea;color:#c0392b}
 @media (max-width:600px){.adm-box{padding:14px}.adm-table{font-size:13px}}
+/* hình vẽ trong bài viết */
+img.fig{display:block;max-width:100%;height:auto;margin:12px auto}
