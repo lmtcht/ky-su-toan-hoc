@@ -19,6 +19,17 @@ service cloud.firestore {
 
     // Bình luận (và trả lời bình luận): chỉ thành viên đang hoạt động được đọc và viết; sửa/xóa bài của mình, quản trị xóa mọi bài
     match /comments/{id} {
+      // Thả cảm xúc: chỉ đổi trường reactions, và chỉ phần của chính mình
+      function validReaction() {
+        let before = resource.data.get('reactions', {});
+        let after = request.resource.data.get('reactions', {});
+        let mine = after.get(request.auth.uid, null);
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions'])
+          && after.diff(before).affectedKeys().hasOnly([request.auth.uid])
+          && (mine == null || (mine is map && mine.keys().hasOnly(['e', 'n'])
+              && mine.e in ['👍', '❤️', '😂', '😮', '🤔', '💡']
+              && mine.n == get(memberPath()).data.name));
+      }
       allow read: if isMember();
       allow create: if isMember()
         && request.resource.data.keys().hasOnly(['post', 'uid', 'name', 'text', 'createdAt', 'parent'])
@@ -32,11 +43,13 @@ service cloud.firestore {
         && (!('parent' in request.resource.data) || (request.resource.data.parent is string
             && request.resource.data.parent.size() > 0 && request.resource.data.parent.size() <= 100));
       // Sửa: chỉ người viết, chỉ được đổi nội dung (text) và thời điểm sửa (editedAt)
-      allow update: if isMember() && resource.data.uid == request.auth.uid
+      allow update: if isMember() && ((resource.data.uid == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt'])
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 3000
-        && request.resource.data.editedAt == request.time;
+        && request.resource.data.editedAt == request.time)
+        // hoặc thả/đổi/gỡ cảm xúc (mọi thành viên)
+        || validReaction());
       allow delete: if isAdmin() || (isMember() && resource.data.uid == request.auth.uid);
     }
 

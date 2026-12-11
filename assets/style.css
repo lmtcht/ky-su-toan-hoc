@@ -571,6 +571,22 @@ ol.ws-p>li::marker{font-weight:600;content:counter(list-item, lower-alpha) ") "}
 .cm-acts{margin-left:auto;display:flex;gap:2px}
 .cm-edited{font-style:italic}
 .cm-editform{margin-top:8px}
+.cm-reacts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.cm-chip{display:inline-flex;align-items:center;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;
+  padding:1px 9px;font-size:14px;line-height:1.6;color:var(--ink)}
+.cm-chip span{font-size:12px;color:var(--muted)}
+.cm-chip:hover{border-color:var(--teal)}
+.cm-chip.on{background:#e7f4f5;border-color:var(--teal)}
+.cm-chip.on span{color:var(--teal-d)}
+.cm-add{color:var(--muted);font-size:13px;opacity:.75}
+.cm-add:hover,.cm-add.on{opacity:1}
+.cm-pick{display:inline-flex;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:2px 6px;
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.cm-pick button{background:none;border:0;font-size:19px;line-height:1;padding:3px 4px;border-radius:6px;transition:transform .1s}
+.cm-pick button:hover{transform:scale(1.25)}
+.cm-pick button.on{background:#e7f4f5}
+.cm-rmsg{font-size:12px}
+.cm-rmsg:empty{display:none}
 .cm-del{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;padding:2px 4px}
 .cm-del:hover,.cm-del.sure{color:#c0392b}
 .cm-edit:hover{color:var(--teal)}
