@@ -556,7 +556,13 @@ ol.ws-p>li::marker{font-weight:600;content:counter(list-item, lower-alpha) ") "}
 .comments{margin-top:34px}
 .cm-locked{border:1px dashed var(--line);border-radius:8px;padding:16px 18px;background:var(--paper)}
 .cm-locked p{margin:0 0 10px}
-.cm{border-bottom:1px solid var(--line);padding:12px 0}
+.cm-thread{border-bottom:1px solid var(--line)}
+.cm{padding:12px 0}
+.cm-replies{margin:0 0 12px 22px;padding-left:14px;border-left:2px solid var(--line)}
+.cm-reply{padding:8px 0}
+.cm-reply+.cm-reply{border-top:1px dashed var(--line)}
+.cm-replyform{margin:8px 0 4px}
+#admComments .cm{border-bottom:1px solid var(--line)}
 .cm-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .cm-head small{color:var(--muted);font-size:12px}
 .cm-head small a{color:var(--teal)}
