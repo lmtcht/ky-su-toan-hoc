@@ -175,9 +175,9 @@ $$\frac{Q_AB}{Q_AA} = \frac{AB}{AC}, \qquad \frac{Q_AA}{Q_AC} = \frac{AB}{AC} \;
 <p><b>Tính chất 4.</b> Gọi $Q$ là giao điểm thứ hai của $AQ_A$ với $(O)$. Khi đó $Q_A$ là trung điểm của $AQ$.</p>
 <details><summary>Chứng minh</summary>
 <img class="fig" src="tai-lieu/hinh/humpty-dumpty/h17.png" width="254" alt="Hình: Tính chất 4 điểm Dumpty" loading="lazy">
-<p>Gọi $Q'$ là điểm đối xứng với $A$ qua $Q_A$. Từ $\triangle Q_ABA \sim \triangle Q_AAC$ ta có $Q_AA^2 = Q_AB \cdot Q_AC$, tức $Q_AQ'^2 = Q_AB \cdot Q_AC$. Theo nhận xét ở Tính chất 3, $\angle BQ_AQ' = \angle Q'Q_AC = \angle BAC$. Do đó $\triangle Q_ABQ' \sim \triangle Q_AQ'C$, suy ra $\angle Q_AQ'C = \angle Q_ABQ'$. Khi đó
-$$\angle BQ'C = \angle BQ'Q_A + \angle Q_ABQ' = 180^\circ - \angle BQ_AQ' = 180^\circ - \angle BAC,$$
-nên $Q' \in (O)$, tức $Q' \equiv Q$.</p></details>
+<p>Gọi $Q$ là điểm đối xứng với $A$ qua $Q_A$ (khi đó $Q$ nằm trên đường thẳng $AQ_A$); ta chứng minh $Q \in (O)$. Từ $\triangle Q_ABA \sim \triangle Q_AAC$ ta có $Q_AA^2 = Q_AB \cdot Q_AC$, tức $Q_AQ^2 = Q_AB \cdot Q_AC$. Theo nhận xét ở Tính chất 3, $\angle BQ_AQ = \angle QQ_AC = \angle BAC$. Do đó $\triangle Q_ABQ \sim \triangle Q_AQC$, suy ra $\angle Q_AQC = \angle Q_ABQ$. Khi đó
+$$\angle BQC = \angle BQQ_A + \angle Q_ABQ = 180^\circ - \angle BQ_AQ = 180^\circ - \angle BAC,$$
+nên $Q \in (O)$, tức $Q$ chính là giao điểm thứ hai của $AQ_A$ với $(O)$.</p></details>
 
 <p><b>Tính chất 5.</b> $Q_A$ là giao điểm thứ hai của đường tròn $(BOC)$ và đường tròn đường kính $AO$ (tam giác $ABC$ nhọn).</p>
 <details><summary>Chứng minh</summary>
@@ -189,10 +189,10 @@ nên $Q' \in (O)$, tức $Q' \equiv Q$.</p></details>
 <p><b>Tính chất 6.</b> Gọi $AD$ là đường cao của tam giác $ABC$ ($D \in BC$); $M$, $N$ lần lượt là trung điểm của $AB$, $AC$. Khi đó $DQ_A$ đi qua trung điểm của $MN$.</p>
 <details><summary>Chứng minh</summary>
 <img class="fig" src="tai-lieu/hinh/humpty-dumpty/h19.png" width="292" alt="Hình: Tính chất 6 điểm Dumpty" loading="lazy">
-<p>Gọi $I$ là trung điểm của $BC$; $A'$ đối xứng với $A$ qua $D$; $A_1 \in (O)$ sao cho $AA_1 \parallel BC$; $E$ là giao điểm thứ hai của $AQ_A$ với $(O)$. Trung điểm $X$ của $MN$ cũng là trung điểm của $AI$.</p>
-<p>$I$ nằm trên trung trực của $AA'$ (là $BC$) và trên trung trực của $AA_1$ (đi qua $O$, vuông góc với $BC$), nên $IA = IA' = IA_1$. Mà $\angle A'AA_1 = 90^\circ$ nên $A'$, $I$, $A_1$ thẳng hàng.</p>
-<p>Tứ giác $ABEC$ điều hòa nên $A_1(A, E; B, C) = -1$; vì $A_1A \parallel BC$ nên $A_1E$ đi qua trung điểm $I$ của $BC$. Vậy $A'$, $E$, $I$, $A_1$ thẳng hàng.</p>
-<p>Phép vị tự tâm $A$ tỉ số $\tfrac12$ biến $A'$, $E$, $I$ thành $D$, $Q_A$ (Tính chất 4), $X$. Vậy $D$, $Q_A$, $X$ thẳng hàng.</p></details>`
+<p>Ký hiệu theo hình: $P$ là trung điểm của $BC$; $X$ là trung điểm của $MN$ (cũng là trung điểm của $AP$); $A'$ đối xứng với $A$ qua $D$; $A_1 \in (O)$ sao cho $AA_1 \parallel BC$ và $Y$ là trung điểm của $AA_1$; $K$ là giao điểm hai tiếp tuyến tại $B$, $C$ của $(O)$; đường đối trung $AK$ cắt $(O)$ lần thứ hai tại $E$, và $F$ là trung điểm của $AE$, tức $F \equiv Q_A$ (Tính chất 4).</p>
+<p>$P$ nằm trên trung trực của $AA'$ (là $BC$) và trên trung trực của $AA_1$ (đi qua $O$, vuông góc với $BC$), nên $PA = PA' = PA_1$. Mà $\angle A'AA_1 = 90^\circ$ nên $A'$, $P$, $A_1$ thẳng hàng.</p>
+<p>Tứ giác $ABEC$ điều hòa nên $A_1(A, E; B, C) = -1$; vì $A_1A \parallel BC$ nên $A_1E$ đi qua trung điểm $P$ của $BC$. Vậy $A'$, $E$, $P$, $A_1$ thẳng hàng.</p>
+<p>Phép vị tự tâm $A$ tỉ số $\tfrac12$ biến $A'$, $E$, $P$, $A_1$ lần lượt thành $D$, $F$, $X$, $Y$. Vậy $D$, $F$, $X$ thẳng hàng, tức $DQ_A$ đi qua trung điểm $X$ của $MN$.</p></details>`
   },
   {
     id: "diem-humpty-dumpty-2", date: "2026-12-11", cat: "vmo", topic: "hinh-hoc", level: "VMO",
