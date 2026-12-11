@@ -178,7 +178,7 @@ Thật vậy:
 
 \subsubsection{Các bài toán ứng dụng}
 
-\paragraph{Bài toán 1 (Rumani MO 2016):} Cho hai đường tròn $(C)$ và $(C')$ cắt nhau tại $A$, $B$. Một tiếp tuyến chung của $(C)$ và $(C')$ (nằm về phía gần $B$) tiếp xúc với $(C)$, $(C')$ lần lượt tại $P$, $Q$. Gọi $C$ là điểm đối xứng của $B$ qua $PQ$. Chứng minh rằng: $\angle CAP = \angle BAQ$.
+\paragraph{Bài toán 1 (Rumani MO 2016):} Cho hai đường tròn $(\omega_{1})$ và $(\omega_{2})$ cắt nhau tại $A$, $B$. Một tiếp tuyến chung của $(\omega_{1})$ và $(\omega_{2})$ (nằm về phía gần $B$) tiếp xúc với $(\omega_{1})$, $(\omega_{2})$ lần lượt tại $P$, $Q$. Gọi $C$ là điểm đối xứng của $B$ qua $PQ$. Chứng minh rằng: $\angle CAP = \angle BAQ$.
 
 % Hình: Bài toán 1 (Rumani MO 2016) (trang 8 của PDF gốc)
 \hinh{hinh/humpty-dumpty/h09.png}
@@ -307,17 +307,13 @@ Cho tam giác $ABC$. Điểm $Q_{A}$ thỏa mãn $\angle Q_{A}AB = \angle Q_{A}C
 
 \textbf{Chứng minh:}
 \begin{itemize}
-    \item Gọi $(C)$, $(C')$ như tính chất 1). Qua $A$ kẻ đường thẳng song song với $BC$ cắt $(C')$, $(C)$ tại $E$, $F$; $P$ là giao điểm của $BE$ và $CF$. Ta cần chứng minh: $A$, $Q_{A}$, $P$ thẳng hàng và $PB$, $PC$ là hai tiếp tuyến của $(O)$.
-    \item Theo định lý Miquel cho tam giác $EFP$ thì $BPCQ_{A}$ nội tiếp.
-    \item Ta có: $\angle PBC = \angle PEA = A = \angle AFP = \angle PCB$ nên tam giác $PBC$ cân tại $P$. Do đó, $BCFE$ là hình thang cân nên nội tiếp (1). Ta có: $\angle BQ_{A}P = \angle BCP = \angle BEF = 180^{\circ} - \angle BQ_{A}A$. Vậy $A$, $Q_{A}$, $P$ thẳng hàng (1).
+    \item Qua $A$ kẻ đường thẳng song song với $BC$, cắt $(C')$, $(C)$ lần lượt tại $E$, $F$; gọi $P$ là giao điểm của $BE$ và $CF$. Ta chứng minh $PB$, $PC$ là tiếp tuyến của $(O)$ và $A$, $Q_{A}$, $P$ thẳng hàng.
+    \item Vì $EA \parallel BC$ và $AC$ tiếp xúc với $(C')$ nên $\angle PBC = \angle BEA = \angle BAC$, do đó $PB$ là tiếp tuyến của $(O)$. Tương tự $\angle PCB = \angle CFA = \angle BAC$ nên $PC$ là tiếp tuyến của $(O)$; tam giác $PBC$ cân tại $P$ và $BCFE$ là hình thang cân.
+    \item Áp dụng định lý Miquel cho tam giác $PEF$ với $B \in PE$, $C \in PF$, $A \in EF$: hai đường tròn $(EBA) = (C')$ và $(FCA) = (C)$ cắt nhau tại $Q_{A}$ nên $B$, $P$, $C$, $Q_{A}$ cùng thuộc một đường tròn. Khi đó $\angle BQ_{A}P = \angle BCP = \angle BEF = 180^{\circ} - \angle BQ_{A}A$, nên $A$, $Q_{A}$, $P$ thẳng hàng.
+    \item Vậy $AQ_{A}$ đi qua giao điểm hai tiếp tuyến tại $B$, $C$, tức là đường đối trung của tam giác $ABC$.
 \end{itemize}
 
-\textbf{Nhận xét:} Có thể chứng minh thẳng hàng bằng định lý Reim (Chứng minh: Vì tam giác $PBC$ cân nên $TP \parallel BC$ hay $TP \parallel AE$ nên theo định lý Reim $A$, $Q_{A}$, $P$ thẳng hàng).
-
-\begin{itemize}
-    \item Ta lại có: $\angle PBC = \angle BEA = \angle BAC$ nên $PB$ là tiếp tuyến của $(O)$. Tương tự, $PC$ là tiếp tuyến của $(O)$ (2).
-    \item Từ (1), (2) suy ra: $AQ_{A}$ là đường đối trung của tam giác $ABC$.
-\end{itemize}
+\textbf{Nhận xét:} Có thể chứng minh $A$, $Q_{A}$, $P$ thẳng hàng bằng định lý Reim cho hai đường tròn $(C')$ và $(BPCQ_{A})$ (dùng $AE \parallel BC$).
 
 % Hình: Tính chất 2 (điểm Dumpty) --- các điểm $E$, $F$, $P$, $Q_{A}$ (trang 14 của PDF gốc)
 \hinh{hinh/humpty-dumpty/h15.png}
@@ -329,19 +325,18 @@ Cho tam giác $ABC$. Điểm $Q_{A}$ thỏa mãn $\angle Q_{A}AB = \angle Q_{A}C
 \frac{Q_{A}B}{Q_{A}A} = \frac{AB}{AC}, \quad \frac{Q_{A}A}{Q_{A}C} = \frac{AB}{AC} \Rightarrow \frac{Q_{A}B}{Q_{A}C} = \frac{AB^{2}}{AC^{2}}.
 \]
 
-\textbf{Nhận xét:} $AQ_{A}$ là đường phân giác trong của góc $BQ_{A}C$.
+\textbf{Nhận xét:} Từ hai tam giác đồng dạng, $\angle AQ_{A}B = \angle AQ_{A}C$, nên đường thẳng $AQ_{A}$ chứa phân giác trong của góc $BQ_{A}C$ và $\angle BQ_{A}C = 2\angle BAC$.
 
 % Hình: Tính chất 3 (điểm Dumpty) (trang 14 của PDF gốc)
 \hinh{hinh/humpty-dumpty/h16.png}
 
 \paragraph{Tính chất 4:} Gọi $Q$ là giao điểm của $AQ_{A}$ với $(O)$ thì $Q_{A}$ là trung điểm của $AQ$.
 
-\textbf{Chứng minh:}
-\begin{itemize}
-    \item Gọi $X$ là giao điểm của $(C')$ với $BC$; $Y$ là giao điểm của $XQ_{A}$ với $AB$. Ta có: $\angle CBQ = \angle CAQ = \angle CAQ_{A} = \angle YXB$ nên $BQ \parallel XY$ (1).
-    \item Ta có: $\angle ABQ_{A} = \angle CAQ_{A} = \angle BXQ_{A}$ nên $AB$ là tiếp tuyến chung của $(C')$ và $(BXQ_{A})$ do đó $Y$ là trung điểm của $AB$ (2).
-    \item Từ (1), (2) theo định lý Talet ta có: $Q_{A}$ là trung điểm của $AQ$.
-\end{itemize}
+\textbf{Chứng minh:} Gọi $Q$ là điểm đối xứng với $A$ qua $Q_{A}$ (khi đó $Q$ nằm trên đường thẳng $AQ_{A}$); ta chứng minh $Q \in (O)$. Từ $\triangle Q_{A}BA \sim \triangle Q_{A}AC$ ta có $Q_{A}A^{2} = Q_{A}B \cdot Q_{A}C$, tức $Q_{A}Q^{2} = Q_{A}B \cdot Q_{A}C$. Theo nhận xét ở tính chất 3, $\angle BQ_{A}Q = \angle QQ_{A}C = \angle BAC$. Do đó $\triangle Q_{A}BQ \sim \triangle Q_{A}QC$, suy ra $\angle Q_{A}QC = \angle Q_{A}BQ$. Khi đó
+\[
+\angle BQC = \angle BQQ_{A} + \angle Q_{A}BQ = 180^{\circ} - \angle BQ_{A}Q = 180^{\circ} - \angle BAC,
+\]
+nên $Q \in (O)$, tức $Q$ chính là giao điểm thứ hai của $AQ_{A}$ với $(O)$.
 
 % Hình: Tính chất 4 (điểm Dumpty) --- các điểm $X$, $Y$, $Q$, $Q_{A}$ (trang 15 của PDF gốc)
 \hinh{hinh/humpty-dumpty/h17.png}
@@ -368,10 +363,11 @@ Cho tam giác $ABC$. Điểm $Q_{A}$ thỏa mãn $\angle Q_{A}AB = \angle Q_{A}C
 
 \paragraph{Tính chất 6:} Gọi $AD$ là đường cao của tam giác $ABC$ ($D \in BC$); $M$, $N$ lần lượt là trung điểm của $AB$, $AC$. Lúc đó, $DQ_{A}$ đi qua trung điểm của $MN$.
 
-\textbf{Chứng minh:}
+\textbf{Chứng minh:} Ký hiệu theo hình: $P$ là trung điểm của $BC$; $X$ là trung điểm của $MN$ (cũng là trung điểm của $AP$); $A'$ đối xứng với $A$ qua $D$; $A_{1} \in (O)$ sao cho $AA_{1} \parallel BC$ và $Y$ là trung điểm của $AA_{1}$; $K$ là giao điểm hai tiếp tuyến tại $B$, $C$ của $(O)$; đường đối trung $AK$ cắt $(O)$ lần thứ hai tại $E$, và $F$ là trung điểm của $AE$, tức $F \equiv Q_{A}$ (tính chất 4).
 \begin{itemize}
-    \item \emph{Cách 1:} Kẻ $AY \parallel BC$ ($Y$ thuộc $(O)$). Lúc đó, $A'$, $I$, $Y$ thẳng hàng. $ABDC$ điều hòa nên $Y(ABCD) = -1$ mà $AY \parallel BC$ nên $Y$, $D$, $I$ thẳng hàng. Do đó, $A'$, $D$, $I$ thẳng hàng suy ra: $H$, $Q_{A}$, $X$ thẳng hàng.
-    \item \emph{Cách 2:} Gọi $P$ là giao điểm của $AQ_{A}$ với $(BOC)$. Lúc đó, $OP$ là đường kính của $(BOC)$. Gọi $A_{1}$ đối xứng với $A$ qua $OP$ thì $A_{1}$ thuộc $(O)$. $I$ là trung điểm $BC$, $A'$ là điểm đối xứng với $A$ qua $D$, $X$ là trung điểm của $AI$. Ta có: $\angle A'AA_{1} = 90^{\circ}$, $IA = IA' = IA_{1}$ nên $A'$, $I$, $A_{1}$ thẳng hàng. Mặt khác: $ABEC$ điều hòa nên $A_{1}(ABEC) = -1$ mà $A_{1}A \parallel BC$ nên $A_{1}E$ đi qua trung điểm $I$ của $BC$ hay $A'$, $E$, $P$, $I$, $A_{1}$ thẳng hàng. Mà $D$, $Q_{A}$, $X$, $Y$ là trung điểm của $AA'$, $AE$, $AI$, $AA_{1}$ nên $DQ_{A}$ đi qua $X$.
+    \item $P$ nằm trên trung trực của $AA'$ (là $BC$) và trên trung trực của $AA_{1}$ (đi qua $O$, vuông góc với $BC$), nên $PA = PA' = PA_{1}$. Mà $\angle A'AA_{1} = 90^{\circ}$ nên $A'$, $P$, $A_{1}$ thẳng hàng.
+    \item Tứ giác $ABEC$ điều hòa nên $A_{1}(A, E; B, C) = -1$; vì $A_{1}A \parallel BC$ nên $A_{1}E$ đi qua trung điểm $P$ của $BC$. Vậy $A'$, $E$, $P$, $A_{1}$ thẳng hàng.
+    \item Phép vị tự tâm $A$ tỉ số $\frac{1}{2}$ biến $A'$, $E$, $P$, $A_{1}$ lần lượt thành $D$, $F$, $X$, $Y$. Vậy $D$, $F$, $X$ thẳng hàng, tức $DQ_{A}$ đi qua trung điểm $X$ của $MN$.
 \end{itemize}
 
 % Hình: Tính chất 6 (điểm Dumpty) (trang 17 của PDF gốc)
