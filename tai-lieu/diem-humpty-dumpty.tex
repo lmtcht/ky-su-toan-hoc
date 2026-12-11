@@ -1,0 +1,482 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+% Biên dịch bằng XeLaTeX hoặc LuaLaTeX
+\setmainfont{TeX Gyre Termes} % font giống Times New Roman, đủ dấu tiếng Việt
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{graphicx}
+
+% Hình vẽ (cắt từ file PDF gốc) nằm trong thư mục hinh/humpty-dumpty/.
+\newcommand{\hinh}[1]{%
+  \begin{center}
+  \includegraphics[scale=0.36]{#1}
+  \end{center}}
+
+\definecolor{navy}{RGB}{25, 55, 109}
+\definecolor{slate}{RGB}{71, 85, 105}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navy,
+    urlcolor=navy
+}
+
+\title{\textbf{\color{navy} Điểm Humpty -- Dumpty và ứng dụng}}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{MỤC LỤC}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Mục} & \textbf{Trang} \\
+\midrule
+1. Mở đầu & 2 \\
+1.1. Lý do chọn đề tài & 2 \\
+1.2. Điểm mới của đề tài & 3 \\
+2. Nội dung & 4 \\
+2.1. Điểm Humpty & 4 \\
+2.1.1. Định nghĩa & 4 \\
+2.1.2. Các tính chất & 4 \\
+2.1.3. Các bài toán ứng dụng & 8 \\
+2.1.4. Các bài tập & 12 \\
+2.2. Điểm Dumpty & 13 \\
+2.2.1. Định nghĩa & 13 \\
+2.2.2. Các tính chất & 13 \\
+2.2.3. Các bài toán ứng dụng & 17 \\
+2.2.4. Các bài tập & 21 \\
+3. Kết luận & 22 \\
+3.1. Ý nghĩa của đề tài & 22 \\
+3.2. Kiến nghị, đề xuất & 22 \\
+TÀI LIỆU THAM KHẢO & 23 \\
+\bottomrule
+\end{tabular}
+
+\section{Mở đầu}
+
+\subsection{Lý do chọn đề tài}
+Trong các cuộc thi học sinh giỏi môn Toán từ cấp trường, cấp tỉnh, cấp Quốc gia, cấp khu vực hay là Quốc tế hình học phẳng luôn đóng góp một phần rất quan trọng (chiếm gần 30\% số điểm trong các cuộc thi). Hình học phẳng là một phân môn rất khó đối với đa số học sinh, nhất là các bài toán hình học phẳng trong các kỳ thi học sinh giỏi. Để giải được các bài toán hình học phẳng đòi hỏi người học phải nắm được các kiến thức cơ bản, phải có tư duy hình học và phải nắm được các bổ đề định lý về hình học phẳng...
+
+Ngày nay, trong các cuộc thi học sinh giỏi người ra đề rất hay khai thác các điểm đặc biệt trong hình học phẳng như: trọng tâm tam giác; trực tâm tam giác; tâm đường tròn ngoại tiếp, nội tiếp, bàng tiếp tam giác; điểm Miquel; điểm Nagel; điểm Torricelli; điểm Lemoine; điểm Gergonne... Mỗi điểm có định nghĩa, các tính chất và một lớp bài toán ứng dụng đòi hỏi người học phải ghi nhớ và vận dụng tốt.
+
+Trong số các điểm mà các bài toán trong thi học sinh giỏi có đề cập tới trong các bài toán hình học phẳng những năm gần đây là hai điểm Humpty và Dumpty. Như bài 7 trong đề thi VMO 2021 ``Cho tam giác nhọn không cân $ABC$ nội tiếp đường tròn $(O)$. Gọi $D$ là giao điểm của hai tiếp tuyến của $(O)$ tại $B$ và $C$. Đường tròn đi qua $A$ và tiếp xúc với $BC$ tại $B$ cắt trung tuyến đi qua $A$ của tam giác $ABC$ tại $G$. Cho $BG$, $CG$ lần lượt cắt $CD$, $BD$ tại $E$, $F$. Đường thẳng đi qua trung điểm của $BE$ và $CF$ lần lượt cắt $BF$, $CE$ tại $M$, $N$. Chứng minh rằng các điểm $A$, $D$, $M$, $N$ cùng thuộc một đường tròn.''.
+
+% Hình: Bài 7 VMO 2021 --- các điểm $A, B, C, D, E, F, G, I, M, N, P, Q$ (trang 2 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h01.png}
+
+Ở bài toán này ta thấy $G$ là điểm $A$-Humpty của tam giác $ABC$. Lúc đó, nếu sử dụng các tính chất của điểm Dumpty thì chúng ta có thể giải quyết bài toán một cách gọn gàng.
+
+Các bài toán khai thác hai điểm này cũng đã xuất hiện trong các kì thi như: Việt Nam TST 2016; Iran TST 2018; Turkey TST 2019... Để giúp cho các em học sinh, cũng như giáo viên có những kiến thức sâu rộng về hai điểm này chúng tôi đã đi nghiên cứu đề tài ``Điểm Humpty - Dumpty và ứng dụng''.
+
+\subsection{Điểm mới của đề tài}
+Hiện nay các tài liệu viết về điểm Humpty -- Dumpty và các bài toán ứng dụng rất là ít và chưa sâu rộng. Trong đề tài này chúng tôi định nghĩa lại một cách chặt chẽ hai loại điểm này, nêu các tính chất rất quan trọng và nêu ra một lớp bài toán ứng dụng được cập nhật mới nhất.
+
+\section{Nội dung}
+
+\subsection{Điểm Humpty}
+
+\subsubsection{Định nghĩa}
+Cho tam giác $ABC$. Điểm $P_{A}$ nằm trong tam giác thỏa mãn $\angle P_{A}AB = \angle P_{A}BC$, $\angle P_{A}AC = \angle P_{A}CB$ được gọi là điểm $A$-Humpty của tam giác $ABC$. Định nghĩa tương tự cho các điểm $B$-Humpty, $C$-Humpty.
+
+% Hình: Định nghĩa điểm Humpty (trang 4 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h03.png}
+
+\subsubsection{Các tính chất}
+
+\paragraph{Tính chất 1:} $P_{A}$ là giao điểm của hai đường tròn $(C)$ và $(C')$ (với $(C)$ đi qua $A$ tiếp xúc với $BC$ tại $B$; $(C')$ đi qua $A$ và tiếp xúc với $BC$ tại $C$).
+
+\textbf{Chứng minh:}
+$\angle P_{A}AB = \angle P_{A}BC$ (cùng chắn cung $BP_{A}$) và $\angle P_{A}AC = \angle P_{A}CB$ (cùng chắn cung $CP_{A}$) nên $P_{A}$ là điểm $A$-Humpty.
+
+% Hình: Tính chất 1 --- hai đường tròn $(C)$, $(C')$ và điểm $P_{A}$ (trang 4 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h03.png}
+
+\paragraph{Tính chất 2:} $P_{A}$ là giao điểm thứ hai của hai đường tròn $(BHC)$ và đường tròn đường kính $AH$ ($H$ là trực tâm của tam giác $ABC$).
+
+% Hình: Tính chất 2 --- đường tròn $(BHC)$ và đường tròn đường kính $AH$ (trang 5 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h04.png}
+
+\textbf{Chứng minh:} Gọi $E$ là giao điểm của $CH$ với $AB$. Ta có:
+$\angle P_{A}BC = \angle P_{A}HC = 180^{\circ} - \angle P_{A}HE = \angle P_{A}AE = \angle P_{A}AB$. Tương tự, $\angle P_{A}CB = \angle P_{A}AC$ nên $P_{A}$ là điểm $A$-Humpty.
+
+\paragraph{Tính chất 3:} $P_{A}$ thuộc đường trung tuyến $AM$.
+
+\textbf{Nhận xét:}
+\begin{itemize}
+    \item $AM$ giao với $(BHC)$ thì $ABA'C$ là hình bình hành.
+    \item $HA'$ là đường kính của $(BHC)$.
+\end{itemize}
+
+\textbf{Chứng minh:}
+\begin{itemize}
+    \item Gọi $A'$ là điểm sao cho $ABA'C$ là hình bình hành. Ta có: $\angle BA'C = \angle BAC = 180^{\circ} - \angle BHC$ nên $A'$ thuộc $(BHC)$.
+    \item $\angle HBA' = \angle HBC + \angle CBA' = 90^{\circ} - C + C = 90^{\circ}$ (vì $BH \perp AC$ và $ABA'C$ là hình bình hành) nên $HA'$ là đường kính của $(BHC)$ nên $\angle HP_{A}A' = 90^{\circ} \Rightarrow \angle AP_{A}H + \angle HP_{A}A' = 180^{\circ}$ nên $P_{A}$ thuộc $AA'$ hay $P_{A}$ thuộc $AM$.
+\end{itemize}
+
+% Hình: Tính chất 3 --- điểm $A'$, trung tuyến $AM$ và điểm $P_{A}$ (trang 5 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h05.png}
+
+\paragraph{Tính chất 4:} $P_{A}$, $P_{B}$, $P_{C}$ cùng nằm trên đường tròn đường kính $GH$ ($G$, $H$ là trọng tâm và trực tâm của tam giác $ABC$).
+
+\textbf{Chứng minh:} Dễ dàng suy ra từ tính chất 3.
+
+\paragraph{Tính chất 5:} Gọi $AD$ ($D$ thuộc $(O)$ ngoại tiếp tam giác $ABC$) là đường đối trung của góc $BAC$ và $P$ là trung điểm của $AD$ thì:
+\begin{enumerate}[label=\alph*)]
+    \item $BP$, $BP_{A}$ là cặp đường thẳng đẳng giác của góc $ABC$.
+    \item $D$ và $P_{A}$ đối xứng với nhau qua $BC$.
+\end{enumerate}
+
+\textbf{Chứng minh:}
+\begin{enumerate}[label=\alph*)]
+    \item Vì $AD$ là đường đối trung của $ABC$ nên $ABCD$ là tứ giác điều hòa. Do đó, $BC$ là đường đối trung của tam giác $ABD$ (còn $BP$ là trung tuyến). Ta có: $\angle ABP = \angle CBD$ (1). Mặt khác, $\angle CBD = \angle CAD = \angle BAM = \angle BAP_{A} = \angle CBP_{A}$ (2). Suy ra: $\angle ABP = \angle CBP_{A}$ (đpcm).
+    \item Theo câu a) ta có: $\angle CBD = \angle CBP_{A}$ tương tự: $\angle BCD = \angle BCP_{A}$ nên $\triangle BCD = \triangle BCP_{A}$. Do đó, $BC$ là đường trung trực của $DP_{A}$.
+\end{enumerate}
+
+% Hình: Tính chất 5 --- đường đối trung $AD$, trung điểm $P$ của $AD$, điểm $P_{A}$ (trang 6 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h06.png}
+
+\paragraph{Tính chất 6:} Hai đường phân giác trong của hai góc $BAC$, $BP_{A}C$ cắt nhau tại một điểm nằm trên $BC$.
+
+\textbf{Chứng minh:}
+\begin{itemize}
+    \item Gọi $K$, $X$, $Y$ là tâm của $(BCP_{A})$, $(C)$, $(C')$.
+    \item Xét 2 tam giác $P_{A}XK$ và $P_{A}BC$ ta có:
+    $\angle XKP_{A} = \frac{1}{2}\angle BKP_{A} = \angle BCP_{A}$, $\angle KXP_{A} = \frac{1}{2}\angle BXP_{A} = \angle BAP_{A} = \angle CBP_{A}$ nên $\triangle P_{A}XK \sim \triangle P_{A}BC$ (1). Tương tự, ta cũng có: $\triangle P_{A}KY \sim \triangle P_{A}BC$ (2). Từ (1), (2) suy ra: $\frac{KX}{KY} = \frac{P_{A}B}{P_{A}C}$ (*).
+    \item Mặt khác, $\angle KXY = \frac{1}{2}\angle AXB = \angle ABC$, tương tự $\angle KYX = \frac{1}{2}\angle AYC = \angle ACB$ nên $\triangle ABC \sim \triangle KXY \Rightarrow \frac{AB}{AC} = \frac{KX}{KY}$ (**).
+    \item Từ (*) và (**) suy ra: $\frac{AB}{AC} = \frac{P_{A}B}{P_{A}C}$ (đpcm).
+\end{itemize}
+
+\textbf{Nhận xét:}
+\begin{itemize}
+    \item Gọi $R$, $R_{1}$, $R_{2}$ là bán kính của $(ABC)$, $(C)$, $(C')$ thì ta có: $R^{2} = R_{1} \cdot R_{2}$.
+    \item $P_{A}$ nằm trên đường tròn $A$-Apollonius của tam giác $ABC$.
+\end{itemize}
+
+% Hình: Tính chất 6 --- tâm $K$, $X$, $Y$ của $(BCP_{A})$, $(C)$, $(C')$ (trang 7 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h07.png}
+
+\paragraph{Tính chất 7:} Cho tam giác $ABC$ có $AD$ là đường đối trung ($D \in BC$). Đường thẳng qua $D$ vuông góc với $BC$ cắt trung tuyến $AM$ tại $S$; đường thẳng qua $S$ song song với $BC$ cắt $AB$, $AC$ tại $F$, $E$. Khi đó, $\{P_{A}\} = BE \cap CF$.
+
+\textbf{Chứng minh:} Gọi $P_{A}$ là điểm $A$-Humpty; $E$, $F$ là giao điểm của $BP_{A}$ với $AC$ và $CP_{A}$ với $AB$; $S$ là giao điểm của $EF$ với $AM$; $D$ là hình chiếu vuông góc của $S$ lên $BC$. Ta cần chứng minh: $AD$ là đường đối trung.
+
+Thật vậy:
+\begin{itemize}
+    \item Gọi $K$ là điểm đối xứng với $P_{A}$ qua $BC$ thì $AK$ là đường đối trung của tam giác $ABC$ (tính chất 5).
+    \item Gọi $K'$ là điểm nằm trên $AD$ sao cho $K'P_{A} \parallel SD$. Theo định lý Blanchet mở rộng thì $DS$ là phân giác của góc $ADP_{A}$ hay $(AP_{A}SM) = -1 \Rightarrow D(K'P_{A}SM) = -1$ mà $K'P_{A} \parallel SD$ nên $DM$ đi qua trung điểm của $P_{A}K'$. Do đó, $P_{A}$ và $K'$ đối xứng với nhau qua $BC$ hay $K' \equiv K$. Vậy $AD$ là đường đối trung.
+\end{itemize}
+
+% Hình: Tính chất 7 --- các điểm $S$, $D$, $E$, $F$, $K \equiv K'$ (trang 8 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h08.png}
+
+\subsubsection{Các bài toán ứng dụng}
+
+\paragraph{Bài toán 1 (Rumani MO 2016):} Cho hai đường tròn $(C)$ và $(C')$ cắt nhau tại $A$, $B$. Một tiếp tuyến chung của $(C)$ và $(C')$ (nằm về phía gần $B$) tiếp xúc với $(C)$, $(C')$ lần lượt tại $P$, $Q$. Gọi $C$ là điểm đối xứng của $B$ qua $PQ$. Chứng minh rằng: $\angle CAP = \angle BAQ$.
+
+% Hình: Bài toán 1 (Rumani MO 2016) (trang 8 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h09.png}
+
+\textbf{Giải:} $B$ là điểm $A$-Humpty của tam giác $APQ$. Nên theo tính chất 5) $AC$ và $AB$ là cặp đường thẳng đẳng giác trong góc $A$ của tam giác $APQ$ nên $\angle CAP = \angle BAQ$ (đpcm).
+
+\textbf{Nhận xét:} Lời giải đầy đủ như sau:
+\begin{itemize}
+    \item Chứng minh $B$ là điểm $A$-Humpty của tam giác $APQ$ (tức là: $\angle BAP = \angle BPQ$, $\angle BAQ = \angle BQP$).
+    \item $B$ thuộc trung tuyến $AM$ của tam giác (chứng minh như tính chất).
+    \item $B$ thuộc $(BHC)$ (Chứng minh như tính chất).
+    \item $AC$ là đường đối trung của tam giác $APQ$. Thật vậy, vì $B$, $C$ đối xứng với nhau qua $PQ$ nên $\angle PCQ = \angle PBQ = \angle PHQ = 180^{\circ} - \angle PAQ \Rightarrow C \in (O)$ (1). Mặt khác, $\angle BAP = \angle BPQ = \angle CPQ = \angle CAQ$ hay $AC$ là đường đối trung của tam giác $APQ$ (đpcm).
+\end{itemize}
+
+\paragraph{Bài toán 2 (Turkey Junior National Olympiad 2015):} Cho tam giác $ABC$. $D$ là trung điểm của $BC$. Gọi $(C)$ là đường tròn đi qua $D$ và tiếp xúc với $AB$ tại $B$; $(C')$ là đường tròn đi qua $D$ và tiếp xúc với $AC$ tại $C$. $(C)$ cắt $(C')$ tại $M$ (khác $D$). $M'$ là điểm đối xứng của $M$ qua $BC$. Chứng minh rằng: $M'$ thuộc $AD$.
+
+\textbf{Nhìn nhận:}
+\begin{itemize}
+    \item $M'$ là điểm $A$-Humpty của tam giác $ABC$. Ta cần chứng minh $AM$ là đường đối trung của $\angle BAC$.
+    \item Ta thấy $M$ thuộc $(O)$.
+\end{itemize}
+
+% Hình: Bài toán 2 (Turkey Junior National Olympiad 2015) (trang 9 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h10.png}
+
+\textbf{Giải:}
+\begin{itemize}
+    \item Gọi $AK$ ($K$ thuộc $(O)$) là đường đối trung của tam giác $ABC$. Ta có: $AK$ cũng là đường đối trung của góc $BKC$ do đó ta có: $\angle BMD = \angle AMC = \angle ABC$ nên $AB$ là tiếp tuyến của $(BDK)$.
+    \item Tương tự, $AC$ là tiếp tuyến của $(CDK)$ do đó: $K \equiv M$. Vậy $AM$ là đường đối trung của tam giác $ABC$.
+    \item Theo tính chất của điểm Humpty ta có $M'$ là điểm $A$-Humpty của tam giác $ABC$ nên $M'$ thuộc $AD$.
+\end{itemize}
+
+\textbf{Cách giải khác:}
+\begin{itemize}
+    \item $M$ là điểm Miquel của tam giác $ABC$ nên $M$ thuộc $(O)$.
+    \item Ta có: $\angle AMB = \angle ABC = \angle CMD$ (vì $AC$ là tiếp tuyến). Do đó, $MA$ là đường đối trung của tam giác $MBC$. Do đó, $ABMC$ là tứ giác điều hòa hay $AM$ là đối trung của $ABC$.
+\end{itemize}
+
+\paragraph{Bài toán 3 (Brazil MO 2017):} Cho tam giác nhọn $ABC$ có trực tâm $H$. Gọi $D$, $E$ lần lượt là giao điểm của $BH$ với $AC$, $CH$ với $AB$; $F$ là giao điểm thứ hai của $(ABC)$ với $(ADE)$. Chứng minh rằng: hai đường phân giác trong của góc $BFC$, $BHC$ và $BC$ đồng quy.
+
+\textbf{Nhìn nhận:} Ta chỉ cần chứng minh: $\frac{FB}{FC} = \frac{HB}{HC}$.
+
+% Hình: Bài toán 3 (Brazil MO 2017) (trang 10 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h11.png}
+
+\textbf{Giải:}
+\begin{itemize}
+    \item Gọi $K$ là giao điểm của $BC$ với $AF$; $P_{A}$ là $A$-Humpty của tam giác $ABC$. Dễ thấy $K$, $H$, $P_{A}$ thẳng hàng.
+    \item Ta có: $\triangle KBF \sim \triangle KAC \Rightarrow \frac{FB}{AC} = \frac{KB}{KA}$ (1); $\triangle KCF \sim \triangle KAB \Rightarrow \frac{FC}{AB} = \frac{KC}{KA}$ (2). Suy ra: $\frac{FB}{FC} = \frac{AC \cdot KB}{AB \cdot KC}$. Mà theo tính chất của điểm Humpty ta có: $\frac{AC}{AB} = \frac{P_{A}C}{P_{A}B} \Rightarrow \frac{FB}{FC} = \frac{KB}{KC} \cdot \frac{P_{A}C}{P_{A}B}$ (*).
+    \item Mặt khác ta lại xét các cặp tam giác đồng dạng $KBH$ và $KP_{A}C$, $KCH$ và $KP_{A}B$ ta có: $\frac{HB}{HC} = \frac{KB}{KC} \cdot \frac{P_{A}C}{P_{A}B}$ (**).
+    \item Từ (*) và (**) ta có: $\frac{FB}{FC} = \frac{HB}{HC}$.
+\end{itemize}
+
+\paragraph{Bài toán 4 (ELMO Shortlist 2013):} Cho tam giác $ABC$. $D$ là một điểm di động trên đường thẳng $BC$. Đường tròn $(ABD)$ cắt $AC$ tại $F$ (khác $A$); đường tròn $(ADC)$ cắt $AB$ tại $E$ (khác $A$). Chứng minh rằng: $(AEF)$ luôn đi qua một điểm cố định khi $D$ di động.
+
+\textbf{Nhìn nhận:} Điểm cố định là điểm $A$-Humpty của tam giác $ABC$.
+
+% Hình: Bài toán 4 (ELMO Shortlist 2013) (trang 11 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h12.png}
+
+\textbf{Giải:}
+\begin{itemize}
+    \item Gọi $K$ là điểm Miquel của tam giác $ABC$ với các điểm $D$, $E$, $F$ (Nhận xét: $K$ là giao điểm của $BF$ với $CE$).
+    \item Gọi $P_{A}$ là điểm $A$-Humpty của tam giác $ABC$ (Nhận xét: có thể gọi $P_{A}$ là hình chiếu vuông góc của $H$ trên $AM$...). Ta có: $\angle BKC = 180^{\circ} - A = \angle BHC$ hay $K \in (BP_{A}C)$ (1).
+    \item Ta lại có: $\angle DKP_{A} = \angle BKP_{A} - \angle BKD = 180^{\circ} - \angle BCP_{A} - \angle BED = 180^{\circ} - \angle CAP_{A} - C = \angle AMC$ nên $D$, $M$, $K$, $P_{A}$ cùng thuộc một đường tròn (2).
+    \item Từ đó ta có: $\angle AP_{A}K = \angle KDM = \angle BEK = \angle AFK$ hay $P_{A}$ thuộc $(AEF)$ (đpcm).
+\end{itemize}
+
+\paragraph{Bài toán 5 (Iran TST 2018):} Cho tam giác $ABC$ nhọn ($AB < AC$) với $BE$, $CF$ là hai đường cao. Gọi $M$, $N$ lần lượt là giao điểm của đường phân giác trong của góc $A$ với $EF$, $BC$; $P$ là điểm thỏa mãn $PM \perp EF$, $PN \perp BC$. Chứng minh rằng: $AP$ đi qua trung điểm của $BC$.
+
+\textbf{Nhìn nhận:} Điều cần chứng minh tương đương với $A$, $P$, $P_{A}$ thẳng hàng.
+
+% Hình: Bài toán 5 (Iran TST 2018) (trang 11 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h13.png}
+
+\textbf{Giải:}
+\begin{itemize}
+    \item Gọi $K$ là giao điểm của $BC$ với $EF$; $P_{A}$ là điểm $A$-Humpty của tam giác $ABC$.
+    \item Gọi $(C)$ là đường tròn đường kính $PK$. Lúc đó, $M$, $N \in (C)$.
+\end{itemize}
+
+\textbf{Bổ đề:} $K$, $H$, $P_{A}$ thẳng hàng.
+
+\textbf{Chứng minh bổ đề:}
+\begin{itemize}
+    \item \emph{Cách 1:} $K$ là tâm đẳng phương của ba đường tròn $(AH)$, $(I, BC)$ và $(BHC)$.
+    \item \emph{Cách 2:} Gọi $I$ là trung điểm của $BC$. Ta thấy $KA$ là đối cực của $H$ đối với $(I, IB)$ nên $IH \perp KA$ và $AH \perp IB$ nên $H$ là trực tâm của $\triangle AKI$. Do đó, $KH \perp AI$ (1). Mặt khác, theo tính chất 2, 3) ta có: $HP_{A} \perp AI$ (2). Từ (1), (2) ta có: $K$, $H$, $P_{A}$ thẳng hàng.
+\end{itemize}
+
+\textbf{Trở lại bài toán:}
+\begin{itemize}
+    \item Theo bổ đề và tính chất ta có: $\angle AP_{A}K = 90^{\circ}$ (*).
+    \item Theo tính chất 5) ta có $P_{A}M$ là đường phân giác của $\angle EP_{A}F$. Ta có:
+    $\angle KP_{A}M = \angle HP_{A}F + \angle FP_{A}M = \angle HAF + \frac{1}{2}\angle EP_{A}F = 90^{\circ} - B + 90^{\circ} - \frac{1}{2}A = 180^{\circ} - (\angle BAN + B) = \angle MNK$ nên $P_{A} \in (C)$ hay $\angle KP_{A}P = 90^{\circ}$ (**). Từ (*), (**) ta có $A$, $P$, $P_{A}$ thẳng hàng hay $AP$ đi qua trung điểm của $BC$.
+\end{itemize}
+
+\subsubsection{Các bài tập}
+
+\paragraph{Bài toán 1 (Turkey EGMO TST 2019):} Cho tam giác $ABC$ có $D$ là trung điểm của $BC$. $P$ là một điểm thuộc đoạn thẳng $AD$. Gọi $Q$ là giao điểm của hai đường phân giác trong của hai góc $ABP$ và $ACP$. Chứng minh rằng: Nếu $BQ \perp CQ$ thì $Q$ nằm trên $AD$.
+
+\paragraph{Bài toán 2 (IMO Shortlist 2008):} Cho tam giác $ABC$ có $BE$, $CF$ là hai đường cao. Hai đường tròn cùng đi qua hai điểm $A$, $F$ và tiếp xúc với $BC$ tại hai điểm $P$, $Q$ sao cho $B$ nằm giữa $C$ và $Q$. Chứng minh rằng hai đường thẳng $PE$ và $QF$ cắt nhau tại một điểm nằm trên đường tròn $(AEF)$.
+
+\paragraph{Bài toán 3 (ELMO 2014):} Cho tam giác $ABC$ nội tiếp đường tròn $(O)$ và $H$ là trực tâm của tam giác. Gọi $M$ là giao điểm thứ hai của đường tròn $(BOC)$ với đường tròn đường kính $AO$; $X$ là giao điểm của $AM$ với $(BOC)$. $N$ là giao điểm thứ hai của $(BHC)$ với đường tròn đường kính $AH$; $Y$ là giao điểm của $AN$ với $(BHC)$. Chứng minh rằng $MN \parallel XY$.
+
+\paragraph{Bài toán 4 (USA TST 2005):} Cho tam giác $ABC$ nội tiếp đường tròn $(O)$. Điểm $P$ nằm trong tam giác $ABC$ thỏa mãn $\angle PCB = \angle PAC$, $\angle PBC = \angle PAB$. Gọi $Q$ là giao điểm của $BC$ với trung trực của đoạn $AP$. Chứng minh rằng: $\angle AQP = 2\angle OQB$.
+
+\paragraph{Bài toán 5 (Brazil MO 2015):} Cho tam giác $ABC$ không đều có $H$, $G$ lần lượt là trực tâm và trọng tâm. Gọi $X$, $Y$, $Z$ lần lượt là các điểm nằm trên các cạnh $BC$, $CA$, $AB$ thỏa mãn $\angle AXB = \angle BYC = \angle CZA$. Gọi $P$ là giao điểm thứ hai của hai đường tròn $(BXZ)$ và $(CXY)$. Chứng minh rằng: $P$ nằm trên đường tròn đường kính $HG$.
+
+\paragraph{Bài toán 6 (Sharygin 2015):} Cho tam giác $ABC$ nhọn ($AB < AC$) nội tiếp $(O)$. Gọi $A_{1}$, $B_{1}$, $C_{1}$ lần lượt là trung điểm của $BC$, $CA$, $AB$. Gọi $B_{2}$, $C_{2}$ lần lượt là trung điểm của $BA_{1}$, $CA_{1}$. Gọi $B_{3}$, $C_{3}$ lần lượt là điểm đối xứng của $C_{1}$ qua $B$ và $B_{1}$ qua $C$. Chứng minh rằng: giao điểm của $(BB_{2}B_{3})$ và $(CC_{2}C_{3})$ nằm trên $(O)$.
+
+\subsection{Điểm Dumpty}
+
+\subsubsection{Định nghĩa}
+Cho tam giác $ABC$. Điểm $Q_{A}$ thỏa mãn $\angle Q_{A}AB = \angle Q_{A}CA$, $\angle Q_{A}BA = \angle Q_{A}AC$ được gọi là điểm $A$-Dumpty của tam giác $ABC$. Các điểm $B$-Dumpty, $C$-Dumpty cũng được định nghĩa tương tự.
+
+\subsubsection{Các tính chất}
+
+\paragraph{Tính chất 1:} $Q_{A}$ là giao điểm thứ hai của hai đường tròn $(C)$ đi qua $A$, $C$ và tiếp xúc với $AB$ tại $A$ và đường tròn $(C')$ đi qua $A$, $B$ và tiếp xúc với $AC$ tại $A$.
+
+\textbf{Chứng minh:} Gọi $Q_{A}$ là giao điểm thứ hai của $(C)$ và $(C')$. Ta có: $\angle Q_{A}AB = \angle Q_{A}CA$ (cùng chắn cung $AQ_{A}$). Tương tự, $\angle Q_{A}BA = \angle Q_{A}AC$ nên $Q_{A}$ là điểm $A$-Dumpty.
+
+% Hình: Tính chất 1 (điểm Dumpty) --- hai đường tròn $(C)$, $(C')$ và điểm $Q_{A}$ (trang 13 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h14.png}
+
+\paragraph{Tính chất 2:} $AQ_{A}$ là đường đối trung của tam giác $ABC$.
+
+\textbf{Chứng minh:}
+\begin{itemize}
+    \item Gọi $(C)$, $(C')$ như tính chất 1). Qua $A$ kẻ đường thẳng song song với $BC$ cắt $(C')$, $(C)$ tại $E$, $F$; $P$ là giao điểm của $BE$ và $CF$. Ta cần chứng minh: $A$, $Q_{A}$, $P$ thẳng hàng và $PB$, $PC$ là hai tiếp tuyến của $(O)$.
+    \item Theo định lý Miquel cho tam giác $EFP$ thì $BPCQ_{A}$ nội tiếp.
+    \item Ta có: $\angle PBC = \angle PEA = A = \angle AFP = \angle PCB$ nên tam giác $PBC$ cân tại $P$. Do đó, $BCFE$ là hình thang cân nên nội tiếp (1). Ta có: $\angle BQ_{A}P = \angle BCP = \angle BEF = 180^{\circ} - \angle BQ_{A}A$. Vậy $A$, $Q_{A}$, $P$ thẳng hàng (1).
+\end{itemize}
+
+\textbf{Nhận xét:} Có thể chứng minh thẳng hàng bằng định lý Reim (Chứng minh: Vì tam giác $PBC$ cân nên $TP \parallel BC$ hay $TP \parallel AE$ nên theo định lý Reim $A$, $Q_{A}$, $P$ thẳng hàng).
+
+\begin{itemize}
+    \item Ta lại có: $\angle PBC = \angle BEA = \angle BAC$ nên $PB$ là tiếp tuyến của $(O)$. Tương tự, $PC$ là tiếp tuyến của $(O)$ (2).
+    \item Từ (1), (2) suy ra: $AQ_{A}$ là đường đối trung của tam giác $ABC$.
+\end{itemize}
+
+% Hình: Tính chất 2 (điểm Dumpty) --- các điểm $E$, $F$, $P$, $Q_{A}$ (trang 14 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h15.png}
+
+\paragraph{Tính chất 3:} $\frac{Q_{A}B}{Q_{A}C} = \frac{AB^{2}}{AC^{2}}$.
+
+\textbf{Chứng minh:} Theo định nghĩa điểm Dumpty ta có: $\triangle Q_{A}AB \sim \triangle Q_{A}CA$ nên
+\[
+\frac{Q_{A}B}{Q_{A}A} = \frac{AB}{AC}, \quad \frac{Q_{A}A}{Q_{A}C} = \frac{AB}{AC} \Rightarrow \frac{Q_{A}B}{Q_{A}C} = \frac{AB^{2}}{AC^{2}}.
+\]
+
+\textbf{Nhận xét:} $AQ_{A}$ là đường phân giác trong của góc $BQ_{A}C$.
+
+% Hình: Tính chất 3 (điểm Dumpty) (trang 14 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h16.png}
+
+\paragraph{Tính chất 4:} Gọi $Q$ là giao điểm của $AQ_{A}$ với $(O)$ thì $Q_{A}$ là trung điểm của $AQ$.
+
+\textbf{Chứng minh:}
+\begin{itemize}
+    \item Gọi $X$ là giao điểm của $(C')$ với $BC$; $Y$ là giao điểm của $XQ_{A}$ với $AB$. Ta có: $\angle CBQ = \angle CAQ = \angle CAQ_{A} = \angle YXB$ nên $BQ \parallel XY$ (1).
+    \item Ta có: $\angle ABQ_{A} = \angle CAQ_{A} = \angle BXQ_{A}$ nên $AB$ là tiếp tuyến chung của $(C')$ và $(BXQ_{A})$ do đó $Y$ là trung điểm của $AB$ (2).
+    \item Từ (1), (2) theo định lý Talet ta có: $Q_{A}$ là trung điểm của $AQ$.
+\end{itemize}
+
+% Hình: Tính chất 4 (điểm Dumpty) --- các điểm $X$, $Y$, $Q$, $Q_{A}$ (trang 15 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h17.png}
+
+\paragraph{Tính chất 5:} $Q_{A}$ là giao điểm thứ hai của $(BOC)$ và đường tròn đường kính $AO$ (với $O$ là tâm đường tròn ngoại tiếp $ABC$).
+
+\textbf{Chứng minh:}
+\begin{itemize}
+    \item Theo tính chất 4) $Q_{A}$ là trung điểm của $AQ$ nên $OQ_{A} \perp AQ_{A} \Leftrightarrow Q_{A} \in (AO)$.
+    \item Gọi $D$ là giao điểm của $AQ_{A}$ với $BC$. Theo tính chất 3) $Q_{A}D$ là đường phân giác của góc $BQ_{A}C$. Ta có: $\angle BQ_{A}C = \angle BQ_{A}D + \angle CQ_{A}D = (\angle Q_{A}AB + \angle Q_{A}BA) + (\angle Q_{A}AC + \angle Q_{A}CA) = 2A = \angle BOC$. Do đó, $Q_{A} \in (BOC)$.
+    \item Vậy $Q_{A} \in (AO) \cap (BOC)$.
+\end{itemize}
+
+\textbf{Cách khác:} Ta có $\angle BQ_{A}C = \angle BQ_{A}D + \angle DQ_{A}C = \angle Q_{A}BA + \angle Q_{A}AB + \angle Q_{A}AC + \angle Q_{A}CB = 2A = \angle BOC \Rightarrow Q_{A} \in (BOC)$.
+
+\textbf{Nhận xét:}
+\begin{itemize}
+    \item Gọi $Y$, $Z$ lần lượt là trung điểm của $AB$, $AC$ thì $A$, $Q_{A}$, $O$, $Y$, $Z$ cùng nằm trên một đường tròn.
+    \item Gọi $L$ là điểm Lemoine của tam giác $ABC$ thì $Q_{A}$, $Q_{B}$, $Q_{C}$ nằm trên đường tròn đường kính $OL$.
+\end{itemize}
+
+% Hình: Tính chất 5 (điểm Dumpty) --- đường tròn $(BOC)$, đường tròn đường kính $AO$, các điểm $D$, $Y$, $Z$ (trang 16 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h18.png}
+
+\paragraph{Tính chất 6:} Gọi $AD$ là đường cao của tam giác $ABC$ ($D \in BC$); $M$, $N$ lần lượt là trung điểm của $AB$, $AC$. Lúc đó, $DQ_{A}$ đi qua trung điểm của $MN$.
+
+\textbf{Chứng minh:}
+\begin{itemize}
+    \item \emph{Cách 1:} Kẻ $AY \parallel BC$ ($Y$ thuộc $(O)$). Lúc đó, $A'$, $I$, $Y$ thẳng hàng. $ABDC$ điều hòa nên $Y(ABCD) = -1$ mà $AY \parallel BC$ nên $Y$, $D$, $I$ thẳng hàng. Do đó, $A'$, $D$, $I$ thẳng hàng suy ra: $H$, $Q_{A}$, $X$ thẳng hàng.
+    \item \emph{Cách 2:} Gọi $P$ là giao điểm của $AQ_{A}$ với $(BOC)$. Lúc đó, $OP$ là đường kính của $(BOC)$. Gọi $A_{1}$ đối xứng với $A$ qua $OP$ thì $A_{1}$ thuộc $(O)$. $I$ là trung điểm $BC$, $A'$ là điểm đối xứng với $A$ qua $D$, $X$ là trung điểm của $AI$. Ta có: $\angle A'AA_{1} = 90^{\circ}$, $IA = IA' = IA_{1}$ nên $A'$, $I$, $A_{1}$ thẳng hàng. Mặt khác: $ABEC$ điều hòa nên $A_{1}(ABEC) = -1$ mà $A_{1}A \parallel BC$ nên $A_{1}E$ đi qua trung điểm $I$ của $BC$ hay $A'$, $E$, $P$, $I$, $A_{1}$ thẳng hàng. Mà $D$, $Q_{A}$, $X$, $Y$ là trung điểm của $AA'$, $AE$, $AI$, $AA_{1}$ nên $DQ_{A}$ đi qua $X$.
+\end{itemize}
+
+% Hình: Tính chất 6 (điểm Dumpty) (trang 17 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h19.png}
+
+\subsubsection{Các bài toán ứng dụng}
+
+\paragraph{Bài toán 1 (Macedonia National Olympiad 2017):} Cho tam giác nhọn $ABC$ ($AB < AC$) nội tiếp $(O)$. Gọi $D$ là hình chiếu vuông góc của $A$ lên $BC$, $M$ là trung điểm của $BC$. $BO$ và $CO$ lần lượt cắt $AD$ tại $E$, $F$. $P$ là giao điểm thứ hai của $(ABE)$ và $(ACF)$. Chứng minh rằng: đường phân giác trong của góc $PAM$ đi qua tâm đường tròn nội tiếp của tam giác $ABC$.
+
+\textbf{Nhận xét:}
+\begin{itemize}
+    \item Chỉ cần chứng minh $AP$ là đối trung của tam giác $ABC$.
+    \item $P$ là điểm $A$-Dumpty của $ABC$.
+\end{itemize}
+
+% Hình: Bài toán 1 (Macedonia National Olympiad 2017) (trang 18 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h20.png}
+
+\textbf{Giải:} Ta có: $\angle B = \frac{1}{2}\angle AOC = 90^{\circ} - \angle ACF$ mà $\angle B = 90^{\circ} - \angle BAF \Rightarrow \angle ACF = \angle BAF$ nên $AB$ là tiếp tuyến của $(ACF)$; tương tự, $AC$ là tiếp tuyến của $(ABE)$. Do đó, $P$ là điểm $A$-Dumpty của tam giác $ABC$.
+
+Theo tính chất của điểm Dumpty ta có: $AP$ là đường đối trung của tam giác $ABC \Rightarrow$ đpcm.
+
+\paragraph{Bài toán 2 (IMO 2014):} Cho tam giác nhọn $ABC$ nội tiếp $(O)$. Lấy $P$ và $Q$ thuộc cạnh $BC$ sao cho $\angle PAB = \angle BCA$; $\angle CAQ = \angle ABC$. Lấy $M$ thuộc $AP$, $N$ thuộc $AQ$ sao cho $P$ là trung điểm của $AM$ và $Q$ là trung điểm của $AN$. Chứng minh rằng: $BM$ và $CN$ cắt nhau tại một điểm nằm trên $(O)$.
+
+\textbf{Nhìn nhận:} Qua hình vẽ ta thấy giao điểm $Y$ của $BM$ và $CN$ nghi ngờ là đường đối trung. $X$ là điểm $A$-Dumpty của tam giác $ABC$ thì $X$ là trung điểm của $AY$. Thấy các yếu tố trung điểm nên ta cần chứng minh $P$, $X$, $K$ và $Q$, $X$, $K$ thẳng hàng rồi dùng vị tự để giải bài toán.
+
+% Hình: Bài toán 2 (IMO 2014) (trang 18 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h21.png}
+
+\textbf{Giải:}
+\begin{itemize}
+    \item Gọi $K$, $L$ là trung điểm của $AB$, $AC$; $X$ là điểm $A$-Dumpty của tam giác $ABC$.
+    \item Lúc đó, $K$, $L$, $X$ thuộc đường tròn đường kính $AO$ $(C)$.
+    \item Vì $\angle ACP = \angle ACB = \angle PAB$ nên $AB$ là tiếp tuyến của $(ACP)$ nên $(ACP) \equiv (ACX) \Rightarrow P \in (ACX)$. Tương tự, $Q \in (ABX)$. Do đó, ta có: $(XA, XP) = (CA, CP) = (LA, LK) = (XA, XK) \pmod{\pi}$ nên $P$, $X$, $K$ thẳng hàng. Tương tự, $Q$, $X$, $L$ thẳng hàng. Từ đó suy ra: $PK$ cắt $QL$ tại $X$ thuộc $(C)$.
+    \item Xét phép vị tự $V_{A}^{2}$ (tâm $A$, tỉ số $2$): $(C) \to (O)$, $K \to B$, $L \to C$, $P \to M$, $Q \to N$ suy ra đpcm.
+\end{itemize}
+
+\paragraph{Bài toán 3 (USA TST 2008):} Cho tam giác $ABC$ có trọng tâm $G$. $P$ là điểm di động trên cạnh $BC$. $Q$, $R$ lần lượt thuộc $AC$ và $AB$ sao cho $PQ \parallel AB$, $PR \parallel AC$. Chứng minh rằng: $(AQR)$ luôn đi qua một điểm cố định khi $P$ di động.
+
+% Hình: Bài toán 3 (USA TST 2008) (trang 19 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h22.png}
+
+\textbf{Giải:}
+\begin{itemize}
+    \item Gọi $X$ là điểm $A$-Dumpty của tam giác $ABC$ thì $X$ là điểm cố định.
+    \item Ta có: $\triangle AXB \sim \triangle CXA \Rightarrow \frac{AB}{AC} = \frac{XB}{XA}$ (1).
+    \item Mặt khác, $\triangle ABC \sim \triangle RBP \Rightarrow \frac{AB}{AC} = \frac{RB}{RP} = \frac{RB}{QA}$ (2).
+    \item Từ (1) và (2) ta có: $\frac{XB}{XA} = \frac{RB}{QA}$ và $\angle XBR = \angle XAQ$ nên $\triangle XBR \sim \triangle XAQ$. Do đó, $\angle XRB = \angle XQA$ hay $X$ thuộc $(AQR)$ (đpcm).
+\end{itemize}
+
+\paragraph{Bài toán 4 (Dutch 2019 IMO):} Cho tam giác nhọn $ABC$ nội tiếp $(O)$. $Q$ là điểm thuộc $(BOC)$ sao cho $OQ$ là đường kính. $M$ nằm trên $CQ$, $N$ nằm trên $BC$ sao cho $ANCM$ là hình bình hành. Chứng minh rằng: giao điểm của $AQ$ và $MN$ nằm trên $(BOC)$.
+
+% Hình: Bài toán 4 (Dutch 2019 IMO) (trang 20 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h23.png}
+
+\textbf{Giải:}
+\begin{itemize}
+    \item Gọi $X$ là điểm $A$-Dumpty của tam giác $ABC$. Theo cách chứng minh tính chất 2 thì $X \in AQ$ (1).
+    \item Ta lại có: $\angle AXC = 180^{\circ} - \angle CXQ = 180^{\circ} - \angle CBQ = 180^{\circ} - \angle BAC =180^{\circ} - \angle AMC$ nên $X \in (ACM)$. Tương tự, $X \in (ABN)$. Do đó, ta có: $\angle CMX = \angle CAX = \angle ABX = \angle ANX$ mà $AMCN$ là hình bình hành nên $\angle CMN = \angle ANM$ nên $X \in MN$ (2).
+    \item Từ (1) và (2) suy ra đpcm.
+\end{itemize}
+
+\paragraph{Bài toán 5 (IMO Shortlist 2011):} Cho tam giác $ABC$ cân tại $A$ và $D$ là trung điểm của $AC$. Đường phân giác trong của góc $BAC$ cắt $(BCD)$ tại $E$ ($E$ nằm trong tam giác $ABC$). Đường thẳng $BD$ cắt $(ABE)$ tại điểm thứ hai là $F$. $AF$ cắt $BE$ tại $I$; $CI$ cắt $BD$ tại $K$. Chứng minh rằng: $I$ là tâm đường tròn nội tiếp tam giác $KAB$.
+
+% Hình: Bài toán 5 (IMO Shortlist 2011) (trang 20 của PDF gốc)
+\hinh{hinh/humpty-dumpty/h24.png}
+
+\textbf{Giải:}
+\begin{itemize}
+    \item Gọi $A'$ là điểm đối xứng của $A$ qua $E$, $D'$ là trung điểm của $AB$. Ta có: $\angle AEC = \angle AEI$ và $\angle FAE = \angle EBF = \angle EBA = \angle ECA$. Suy ra, $E$ là điểm $A$-Dumpty của tam giác $AIC \Rightarrow AIA'C$ là tứ giác nội tiếp. Do đó: $\angle AIC = 90^{\circ} + \angle BCA'$.
+    \item Gọi $EX$ là đường kính của $(BCD)$ thì ta có: $AE \cdot AX = AD \cdot AC \Rightarrow 2AE \cdot AX = 2AD \cdot AC \Rightarrow AA' \cdot AX = AC^{2} \Rightarrow \angle ACA' = \angle AXC = \angle BCD'$. Do đó: $\angle A'CB = \angle ACE = \frac{1}{2}\angle ABF \Rightarrow \angle AIK = 90^{\circ} + \frac{1}{2}\angle ABF$ hay $I$ thuộc đường phân giác trong của góc $ABK$.
+    \item Tương tự, $I$ nằm trên đường phân giác của góc $BAK$. Vậy $I$ là tâm đường tròn nội tiếp tam giác $ABK$.
+\end{itemize}
+
+\subsubsection{Các bài tập}
+
+\paragraph{Bài toán 1 (Greece National Olympiad 2018):} Cho tam giác $ABC$ nhọn ($AB < AC < BC$) nội tiếp $(O)$. Lấy $D$, $E$ lần lượt nằm trên cung nhỏ $AC$, $AB$. $K$ là giao điểm của $BD$ với $CE$; $N$ là giao điểm thứ hai của $(BKE)$ với $(CKD)$. Chứng minh rằng $A$, $K$, $N$ thẳng hàng khi và chỉ khi $K$ thuộc đường đối trung trong góc $A$ của tam giác $ABC$.
+
+\paragraph{Bài toán 2:} Cho tam giác $ABC$. $T$ là điểm nằm trong tam giác $ABC$ thỏa mãn $AT$, $BT$, $CT$ là các đường đối trung của các tam giác $BTC$, $CTA$, $ATB$. Gọi $D$, $E$, $F$ nằm trên các tia $AT$, $BT$, $CT$ thỏa mãn $TD = 2AT$, $TE = 2BT$, $TF = 2CT$. Chứng minh rằng $T$ là tâm đẳng phương của ba đường tròn $(BCD)$, $(ACE)$, $(ABF)$.
+
+\paragraph{Bài toán 3 (Iran TST 2019):} Cho tam giác $ABC$ có $\angle A = 60^{\circ}$. Về phía ngoài tam giác $ABC$ dựng hai tam giác đều $ABK$ và $ACL$. $CK$ cắt $AB$ tại $S$, $BL$ cắt $AC$ tại $R$, $BL$ cắt $CK$ tại $T$. Chứng minh rằng tâm đẳng phương của ba đường tròn $(BSK)$, $(CLR)$, $(BTC)$ nằm trên đường trung tuyến xuất phát từ $A$ của tam giác $ABC$.
+
+\paragraph{Bài toán 4 (Serbian National Olympiad 2013):} Cho tam giác nhọn $ABC$ nội tiếp $(O)$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $BC$, $CA$, $AB$. Giả sử $(BOC)$ cắt $(MNP)$ tại hai điểm $X$ và $Y$ nằm trong tam giác $ABC$. Chứng minh rằng: $\angle BAX = \angle CAY$.
+
+\paragraph{Bài toán 5 (Canada MO 2019):} Cho tam giác nhọn $ABC$ nội tiếp $(O)$ có $H$ là trực tâm. Gọi đường tròn $(I)$ có tâm nằm trên đường thẳng $AH$ đi qua $A$ và cắt $AB$, $AC$ tại hai điểm $P$, $Q$ sao cho: $AP \cdot AQ = BP \cdot CQ$. Chứng minh rằng: $(I)$ tiếp xúc với $(BOC)$.
+
+\section{Kết luận}
+
+\subsection{Ý nghĩa của đề tài}
+Đề tài ``Điểm Humpty -- Dumpty và ứng dụng'' là một tài liệu bổ ích cho các em học sinh dùng cho việc ôn thi học sinh giỏi các cấp về hình học phẳng. Đồng thời đây cũng là một tài liệu cho thầy cô giáo giảng dạy môn Toán làm tài liệu tham khảo khi dạy về chủ đề hình học phẳng.
+
+\subsection{Kiến nghị, đề xuất}
+Trong đề tài này chúng tôi mới chỉ nêu một lớp ít bài toán ứng dụng của điểm Humpty - Dumpty. Do đó, sau khi đọc đề tài này quý thầy cô giáo cũng như các em học sinh có thể tìm ra nhiều hơn nữa các tính chất cũng như các bài toán ứng dụng về hai điểm đặc biệt này.
+
+Trên đây là một số kinh nghiệm của bản thân được đúc kết trong quá trình giảng dạy, sẽ có nhiều thiếu sót mong quý thầy cô đóng góp ý kiến để cho đề tài được hoàn thiện và đi vào áp dụng.
+
+Xin chân thành cảm ơn!
+
+\section*{TÀI LIỆU THAM KHẢO}
+\begin{enumerate}
+    \item Tạp chí Epsilon 14.
+    \item Đề thi HSG các nước.
+    \item Trang web ``mathscope.org''.
+    \item Trang web ``diendantoanhoc.net''.
+    \item Trang web ``https://artofproblemsolving.com/''.
+\end{enumerate}
+
+\end{document}
