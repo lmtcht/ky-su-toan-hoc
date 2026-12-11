@@ -53,6 +53,7 @@ adminEmailSha256: "…",                      // mã SHA-256 của email quản 
 
 ## 6. Quản lý hằng ngày
 - **Khóa** tài khoản (ở `#quan-tri`): em đó không xem và không viết được bình luận nữa; bấm **Mở khóa** để cho dùng lại.
+- **Trả lời bình luận**: dưới mỗi bình luận có nút **Trả lời**; các trả lời hiện lùi vào, ngay dưới bình luận gốc, để các em nhận xét bài làm, góp ý chỗ thiếu hoặc hỏi chỗ chưa hiểu. Trả lời một trả lời thì trang tự ghi sẵn `@Tên bạn`. Nếu bình luận gốc bị xóa, các trả lời vẫn còn và hiện như bình luận thường. **Lưu ý:** tính năng này cần quy tắc mới, nên thầy dán lại toàn bộ `firestore.rules` vào Firebase Console → Rules (nhớ thay email) rồi bấm Publish.
 - **Sửa bình luận**: mỗi em bấm **Sửa** cạnh bình luận của chính mình, sửa rồi bấm **Lưu**; bình luận hiện chữ "đã sửa". Không ai sửa được bình luận của người khác (kể cả quản trị, chỉ xóa được).
 - **Xóa bình luận**: ở mục "Bình luận mới nhất" của `#quan-tri` hoặc ngay dưới bài viết (bấm Xóa hai lần).
 - **Em quên mật khẩu**: tài khoản không có email thật nên không gửi được thư đặt lại. Thầy vào Firebase Console:

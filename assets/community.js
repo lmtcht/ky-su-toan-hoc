@@ -4,7 +4,8 @@
    - Khi assets/firebase-config.js chưa điền apiKey, tệp này không làm gì cả.
    Dữ liệu:
      members/<uid>   { username, name, role: "student" | "admin", active, createdAt }
-     comments/<id>   { post, uid, name, text, createdAt, editedAt? }
+     comments/<id>   { post, uid, name, text, createdAt, editedAt?, parent? }
+     parent = id của bình luận gốc khi đây là một trả lời (chỉ lồng một cấp)
 */
 import CFG from "./firebase-config.js";
 
@@ -17,7 +18,7 @@ const MAX_LEN = 3000;
 
 let fb = null;                 // các hàm Firebase sau khi tải
 let auth, db, app;
-const S = { user: null, admin: false, member: null, ready: false, failed: false, unsub: null, post: null, items: [], edit: null };
+const S = { user: null, admin: false, member: null, ready: false, failed: false, unsub: null, post: null, items: [], edit: null, reply: null };
 
 const isAdmin = () => !!(S.user && S.admin);
 const sha256 = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))]
@@ -153,29 +154,80 @@ const fmtTime = ts => {
 /* nội dung bình luận: chữ thường, xuống dòng giữ nguyên, công thức trong $…$ hiển thị bằng KaTeX */
 const textHtml = t => esc(t).replace(/\n/g, "<br>");
 
-function stopListening() { if (S.unsub) { S.unsub(); S.unsub = null; } S.items = []; S.edit = null; }
+function stopListening() { if (S.unsub) { S.unsub(); S.unsub = null; } S.items = []; S.edit = null; S.reply = null; }
 
-/* vẽ danh sách bình luận; bình luận đang sửa (S.edit) hiện ô soạn thảo thay cho nội dung */
+/* một bình luận (hoặc một trả lời); bình luận đang sửa (S.edit) hiện ô soạn thảo thay cho nội dung */
+function commentHtml(c, rootId) {
+  const mine = c.uid === S.user.uid, editing = S.edit && S.edit.id === c.id;
+  const acts = editing ? "" : `<button class="cm-del cm-edit" data-reply="${esc(rootId)}" data-to="${esc(c.id)}" title="Trả lời bình luận này">Trả lời</button>`
+    + (mine ? `<button class="cm-del cm-edit" data-edit="${esc(c.id)}" title="Sửa bình luận">Sửa</button>` : "")
+    + (mine || isAdmin() ? `<button class="cm-del" data-del="${esc(c.id)}" title="Xóa bình luận">Xóa</button>` : "");
+  const edited = c.editedAt ? ` <span class="cm-edited" title="Sửa lúc ${fmtTime(c.editedAt)}">· đã sửa</span>` : "";
+  const body = editing ? `<form class="cm-form cm-editform" data-id="${esc(c.id)}">
+      <textarea class="inp nomath" name="t" rows="3" maxlength="${MAX_LEN}" required>${esc(S.edit.text)}</textarea>
+      <div class="cm-prev box" hidden></div>
+      <div class="cm-bar"><small class="cm-msg"></small><button class="btn ghost sm" type="button" data-cancel>Hủy</button><button class="btn ghost sm" type="button" data-prev>Xem trước</button><button class="btn sm" type="submit">Lưu</button></div>
+    </form>` : `<div class="cm-text">${textHtml(c.text)}</div>`;
+  return `<div class="cm${c.id !== rootId ? " cm-reply" : ""}" data-id="${esc(c.id)}">
+      <div class="cm-head"><b>${esc(c.name)}</b><small>${fmtTime(c.createdAt)}${edited}</small>${acts ? `<span class="cm-acts">${acts}</span>` : ""}</div>
+      ${body}</div>`;
+}
+
+/* vẽ danh sách: mỗi bình luận gốc, bên dưới là các trả lời của nó (cũ trước, mới sau) và ô trả lời nếu đang mở */
 function drawComments() {
   const list = $("#binh-luan .cm-list");
   if (!list) return;
-  list.innerHTML = S.items.length ? S.items.map(c => {
-    const mine = c.uid === S.user.uid, editing = S.edit && S.edit.id === c.id;
-    const acts = editing ? "" : (mine ? `<button class="cm-del cm-edit" data-edit="${esc(c.id)}" title="Sửa bình luận">Sửa</button>` : "")
-      + (mine || isAdmin() ? `<button class="cm-del" data-del="${esc(c.id)}" title="Xóa bình luận">Xóa</button>` : "");
-    const edited = c.editedAt ? ` <span class="cm-edited" title="Sửa lúc ${fmtTime(c.editedAt)}">· đã sửa</span>` : "";
-    const body = editing ? `<form class="cm-form cm-editform" data-id="${esc(c.id)}">
-        <textarea class="inp nomath" name="t" rows="3" maxlength="${MAX_LEN}" required>${esc(S.edit.text)}</textarea>
+  const ids = new Set(S.items.map(c => c.id));
+  /* trả lời mà bình luận gốc đã bị xóa thì hiện như bình luận thường */
+  const roots = S.items.filter(c => !c.parent || !ids.has(c.parent));
+  if (S.reply && !ids.has(S.reply.id)) S.reply = null;
+  list.innerHTML = roots.length ? roots.map(r => {
+    const reps = S.items.filter(c => c.parent === r.id);
+    const open = S.reply && S.reply.id === r.id;
+    const form = open ? `<form class="cm-form cm-replyform" data-id="${esc(r.id)}">
+        <textarea class="inp nomath" name="t" rows="2" maxlength="${MAX_LEN}" placeholder="Trả lời ${esc(r.name)}: nhận xét, góp ý hoặc hỏi chỗ chưa hiểu…" required>${esc(S.reply.text)}</textarea>
         <div class="cm-prev box" hidden></div>
-        <div class="cm-bar"><small class="cm-msg"></small><button class="btn ghost sm" type="button" data-cancel>Hủy</button><button class="btn ghost sm" type="button" data-prev>Xem trước</button><button class="btn sm" type="submit">Lưu</button></div>
-      </form>` : `<div class="cm-text">${textHtml(c.text)}</div>`;
-    return `<div class="cm" data-id="${esc(c.id)}">
-        <div class="cm-head"><b>${esc(c.name)}</b><small>${fmtTime(c.createdAt)}${edited}</small>${acts ? `<span class="cm-acts">${acts}</span>` : ""}</div>
-        ${body}</div>`;
+        <div class="cm-bar"><small class="cm-msg"></small><button class="btn ghost sm" type="button" data-cancel>Hủy</button><button class="btn ghost sm" type="button" data-prev>Xem trước</button><button class="btn sm" type="submit">Gửi trả lời</button></div>
+      </form>` : "";
+    const thread = reps.length || open ? `<div class="cm-replies">${reps.map(c => commentHtml(c, r.id)).join("")}${form}</div>` : "";
+    return `<div class="cm-thread">${commentHtml(r, r.id)}${thread}</div>`;
   }).join("") : `<p class="empty">Chưa có bình luận. Em hãy mở đầu cuộc thảo luận nhé!</p>`;
   math(list);
   const f = $(".cm-editform", list);
   if (f) bindEditForm(f);
+  const rf = $(".cm-replyform", list);
+  if (rf) bindReplyForm(rf);
+}
+
+function bindReplyForm(f) {
+  const parent = f.dataset.id, ta = f.t, msg = $(".cm-msg", f), prev = $(".cm-prev", f);
+  ta.oninput = () => { if (S.reply) S.reply.text = ta.value; };
+  $("[data-cancel]", f).onclick = () => { S.reply = null; drawComments(); };
+  $("[data-prev]", f).onclick = () => { prev.hidden = !ta.value.trim(); prev.innerHTML = textHtml(ta.value); math(prev); };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const text = ta.value.trim();
+    if (!text) return;
+    const btn = $("button[type=submit]", f); btn.disabled = true; msg.className = "cm-msg"; msg.textContent = "Đang gửi…";
+    try {
+      S.reply = null;
+      await fb.addDoc(fb.collection(db, "comments"), {
+        post: S.post, uid: S.user.uid, name: S.member.name, text, parent, createdAt: fb.serverTimestamp()
+      });
+      drawComments();
+    } catch (err) { S.reply = { id: parent, text }; msg.className = "cm-msg bad"; msg.textContent = errText(err); btn.disabled = false; }
+  };
+}
+
+/* mở ô trả lời dưới bình luận gốc; trả lời một trả lời thì ghi sẵn tên người được trả lời */
+function startReply(rootId, toId) {
+  const to = S.items.find(x => x.id === toId);
+  const keep = S.reply && S.reply.id === rootId ? S.reply.text : "";
+  const tag = to && to.id !== rootId && to.uid !== S.user.uid ? `@${to.name} ` : "";
+  S.reply = { id: rootId, text: keep || tag };
+  drawComments();
+  const ta = $("#binh-luan .cm-replyform textarea");
+  if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
 }
 
 function bindEditForm(f) {
@@ -235,8 +287,8 @@ function renderComments() {
     S.items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
       .sort((a, b) => (a.createdAt ? a.createdAt.toMillis() : Infinity) - (b.createdAt ? b.createdAt.toMillis() : Infinity));
     if (S.edit && !S.items.some(c => c.id === S.edit.id)) S.edit = null;
-    /* đang sửa thì giữ nguyên ô soạn thảo, chỉ vẽ lại khi không ai đang gõ trong đó */
-    const typing = S.edit && list.contains(document.activeElement) && document.activeElement.closest(".cm-editform");
+    /* đang sửa hoặc đang trả lời thì giữ nguyên ô soạn thảo, chỉ vẽ lại khi không ai đang gõ trong đó */
+    const typing = (S.edit || S.reply) && list.contains(document.activeElement) && document.activeElement.closest(".cm-editform,.cm-replyform");
     if (!typing) drawComments();
   }, err => { list.innerHTML = `<p class="bad">Không tải được bình luận: ${esc(errText(err))}</p>`; });
 
@@ -354,7 +406,7 @@ async function loadRecent() {
     const title = id => ((typeof POSTS !== "undefined" ? POSTS : []).find(p => p.id === id) || {}).title || id;
     el.innerHTML = snap.empty ? `<p class="empty">Chưa có bình luận nào.</p>` : snap.docs.map(d => {
       const c = d.data();
-      return `<div class="cm"><div class="cm-head"><b>${esc(c.name)}</b><small>${fmtTime(c.createdAt)} · <a href="#bai-${esc(c.post)}">${title(c.post)}</a></small>
+      return `<div class="cm"><div class="cm-head"><b>${esc(c.name)}</b><small>${fmtTime(c.createdAt)}${c.parent ? " · trả lời" : ""} · <a href="#bai-${esc(c.post)}">${title(c.post)}</a></small>
         <button class="cm-del" data-del="${esc(d.id)}">Xóa</button></div><div class="cm-text">${textHtml(c.text)}</div></div>`;
     }).join("");
     math(el);
@@ -432,7 +484,7 @@ function onPage() {
 }
 
 document.addEventListener("click", e => {
-  const a = e.target.closest("[data-auth],[data-del],[data-toggle],[data-edit]");
+  const a = e.target.closest("[data-auth],[data-del],[data-toggle],[data-edit],[data-reply]");
   if (!a || !fb) return;
   e.preventDefault();
   const act = a.dataset.auth;
@@ -442,6 +494,7 @@ document.addEventListener("click", e => {
   else if (a.dataset.del) deleteComment(a, () => a.closest("#admComments") && loadRecent());
   else if (a.dataset.toggle) toggleMember(a);
   else if (a.dataset.edit) startEdit(a.dataset.edit);
+  else if (a.dataset.reply) startReply(a.dataset.reply, a.dataset.to);
 });
 addEventListener("ks:page", onPage);
 

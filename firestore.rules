@@ -17,17 +17,20 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
-    // Bình luận: chỉ thành viên đang hoạt động được đọc và viết; sửa/xóa bài của mình, quản trị xóa mọi bài
+    // Bình luận (và trả lời bình luận): chỉ thành viên đang hoạt động được đọc và viết; sửa/xóa bài của mình, quản trị xóa mọi bài
     match /comments/{id} {
       allow read: if isMember();
       allow create: if isMember()
-        && request.resource.data.keys().hasOnly(['post', 'uid', 'name', 'text', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['post', 'uid', 'name', 'text', 'createdAt', 'parent'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.name == get(memberPath()).data.name
         && request.resource.data.post is string && request.resource.data.post.size() <= 200
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 3000
-        && request.resource.data.createdAt == request.time;
+        && request.resource.data.createdAt == request.time
+        // Trả lời: parent là id của bình luận gốc cùng bài
+        && (!('parent' in request.resource.data) || (request.resource.data.parent is string
+            && request.resource.data.parent.size() > 0 && request.resource.data.parent.size() <= 100));
       // Sửa: chỉ người viết, chỉ được đổi nội dung (text) và thời điểm sửa (editedAt)
       allow update: if isMember() && resource.data.uid == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt'])
