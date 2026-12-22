@@ -85,6 +85,572 @@ const COLLECTIONS = [
    alsoIn (tùy chọn): hiện bài ở thêm chuyên mục khác, ví dụ alsoIn: ["toan-chuyen"] */
 const POSTS = [
   {
+    id: "dinh-li-fermat-euler-wilson-1", date: "2026-12-22", cat: "vmo", topic: "so-hoc", level: "VMO",
+    title: R`Các định lí Fermat, Euler, Wilson (Phần 1): Kiến thức chuẩn bị`,
+    excerpt: R`Quy tắc giản ước và nghịch đảo, hệ thặng dư, cấp của một số theo modulo $m$, ước chung của $a^m-1$ và $a^n-1$ (kèm chứng minh); 2 bài tập.`,
+    problem: R`<p><b>Quy ước.</b> $\mathbb{N}^*$ là tập số nguyên dương; $(a,b)$ là ước chung lớn nhất, $[a,b]$ là bội chung nhỏ nhất; $\lfloor x\rfloor$ là phần nguyên của $x$; $v_p(n)$ là số mũ của số nguyên tố $p$ trong phân tích của $n$. Chữ $p,q,r$ khi không nói gì thêm là số nguyên tố.</p>
+<p class="ws-sub">I. Lý thuyết</p>
+<p><b>Định lí 1.1 (Quy tắc giản ước và nghịch đảo).</b></p>
+<ol class="ws-p">
+<li>$ac\equiv bc\pmod m\iff a\equiv b\pmod{\frac{m}{(c,m)}}$. Riêng khi $(c,m)=1$ thì giản ước được $c$.</li>
+<li>$a\equiv b$ theo các modulo $m_1,\dots,m_k$ $\iff$ $a\equiv b\pmod{[m_1,\dots,m_k]}$.</li>
+<li>Tồn tại $a'$ với $aa'\equiv1\pmod m$ khi và chỉ khi $(a,m)=1$. Số $a'$ duy nhất theo modulo $m$, kí hiệu $a^{-1}$ hoặc $\frac1a$.</li>
+</ol>
+<details><summary>Chứng minh</summary>
+<p>(a) Đặt $d=(c,m)$. Ta có $m\mid c(a-b)\iff\frac md\mid\frac cd(a-b)\iff\frac md\mid a-b$, vì $\left(\frac md,\frac cd\right)=1$.<br>
+(b) Theo định nghĩa bội chung nhỏ nhất.<br>
+(c) Thuận: Giả sử $(a,m)=d > 1$ khi đó $a=dx, m=dy$. Mà $aa'-1=dxa'-1$ chia hết cho $dy$ (vô lý) nên $d=1$. Đảo: Xét $\left \{ k_1, \ldots, k_m \right \}$ là hệ đầy đủ modulo $m$ thì $\left \{ ak_1, \ldots, ak_m \right \}$ là hệ đầy đủ modulo $m$ nên tồn tại $k_i$ sao cho $ak_i \equiv 1 \pmod m$. Nếu $aa'\equiv aa''\equiv1$ thì giản ước $a$ được $a'\equiv a''$.</p></details>
+<p><b>Định nghĩa 1.1 (Hệ thặng dư).</b> $m$ số nguyên đôi một không đồng dư modulo $m$ gọi là một <i>hệ thặng dư đầy đủ</i> (HTDĐĐ) modulo $m$. Lấy trong đó các số nguyên tố cùng nhau với $m$, ta được một <i>hệ thặng dư thu gọn</i> (HTDTG). Số phần tử của HTDTG là $\varphi(m)$ (phi hàm Euler).</p>
+<p><b>Định lí 1.2.</b> Cho $(a,m)=1$, $b\in\mathbb{Z}$.</p>
+<ol class="ws-p">
+<li>Nếu $r_1,\dots,r_m$ là HTDĐĐ modulo $m$ thì $ar_1+b,\dots,ar_m+b$ cũng vậy.</li>
+<li>Nếu $r_1,\dots,r_{\varphi(m)}$ là HTDTG modulo $m$ thì $ar_1,\dots,ar_{\varphi(m)}$ cũng vậy.</li>
+</ol>
+<details><summary>Chứng minh</summary>
+<p>Nếu $ar_i+b\equiv ar_j+b$ thì giản ước được $r_i\equiv r_j$, nên $i=j$. Số phần tử đã đủ. Ở (b), thêm nhận xét $(ar_i,m)=1$.</p></details>
+<p><b>Tính chất của $\varphi$.</b></p>
+<ul>
+<li>$\varphi(p^a)=p^{a-1}(p-1)$; $\varphi(mn)=\varphi(m)\varphi(n)$ khi $(m,n)=1$; $\varphi(n)=n\prod_{p\mid n}\left(1-\frac1p\right)$.</li>
+<li>$\varphi(n)$ chẵn khi $n > 2$; $d\mid n\Rightarrow\varphi(d)\mid\varphi(n)$; $\varphi(n) < n$ khi $n > 1$; $\sum_{d\mid n}\varphi(d)=n$.</li>
+</ul>
+<p><b>Định nghĩa 1.2 (Cấp).</b> Cho $(a,m)=1$. Số nguyên dương $h$ nhỏ nhất thỏa mãn $a^h\equiv1\pmod m$ gọi là <i>cấp</i> của $a$ modulo $m$, kí hiệu $\operatorname{ord}_m(a)$.</p>
+<p>(Cấp tồn tại: trong dãy $1,a,a^2,\dots$ có hai số $a^i\equiv a^j$, $i < j$, và giản ước được $a^{j-i}\equiv1$.)</p>
+<p><b>Định lí 1.3.</b> Cho $h=\operatorname{ord}_m(a)$. Khi đó:</p>
+<ol class="ws-p">
+<li>$a^k\equiv1\pmod m\iff h\mid k$. Tổng quát, $a^i\equiv a^j\iff i\equiv j\pmod h$.</li>
+<li>Nếu $a^k\equiv1$ và $a^l\equiv1\pmod m$ thì $a^{(k,l)}\equiv1\pmod m$.</li>
+</ol>
+<details><summary>Chứng minh</summary>
+<p>(a) Viết $k=hq+r$, $0\le r < h$. Khi đó $a^k\equiv a^r$, nên $a^k\equiv1\iff a^r\equiv1\iff r=0$ do tính nhỏ nhất của $h$. (b) $h\mid k$, $h\mid l$ nên $h\mid(k,l)$.</p></details>
+<p><b>Định lí 1.4 (Ước chung của $a^m-1$ và $a^n-1$).</b> Với $a\ge2$ và $m,n\in\mathbb{N}^*$: $(a^m-1,\,a^n-1)=a^{(m,n)}-1$.</p>
+<details><summary>Chứng minh</summary>
+<p>Đặt $d=(m,n)$ và $D=(a^m-1,a^n-1)$. Vì $d\mid m$, $d\mid n$ nên $a^d-1\mid D$. Ngược lại $a^m\equiv a^n\equiv1\pmod D$ và $(a,D)=1$ nên theo Định lí 1.3(b), $a^d\equiv1\pmod D$.</p></details>
+<p><i>Nhận xét.</i> Có thể chứng minh bằng thuật toán Euclid: $(a^m-1,a^n-1)=(a^{m-n}-1,a^n-1)$ khi $m > n$.</p>
+<p class="ws-sub" style="margin-top:22px">II. Bài tập</p>
+<ol class="ws">
+<li>(AIME 2001) Có bao nhiêu bội dương của $1001$ viết được dưới dạng $10^j-10^i$ với $0\le i < j\le99$?</li>
+<li><ol class="ws-p">
+<li>Cho $a$ lẻ, $n\in\mathbb{N}^*$. Chứng minh $2^{n+2}\mid a^{2^n}-1$. Tìm số dư của $3^{2^n}$ khi chia cho $2^{n+3}$.</li>
+<li>Chứng minh $\operatorname{ord}_{2^n}(3)=2^{n-2}$ với $n\ge3$, và $\operatorname{ord}_{3^n}(2)=2\cdot3^{n-1}$ với $n\ge1$.</li>
+</ol></li>
+</ol>`,
+    hint: R`<b>Gợi ý chung cho các bài tập</b>
+<ol>
+<li>$10^3\equiv-1\pmod{1001}$ nên $\operatorname{ord}_{1001}(10)=6$; cần $6\mid j-i$. Đáp số $784$.</li>
+<li>(a) Phân tích $a^{2^n}-1=(a-1)(a+1)(a^2+1)\cdots(a^{2^{n-1}}+1)$ và đếm số mũ của $2$. Đáp số: dư $2^{n+2}+1$. (b) Dùng câu (a) với $a=3$ để tính $v_2(3^{2^k}-1)$; với cấp của $2$ modulo $3^n$, chỉ ra cấp chẵn rồi tính $v_3(4^j-1)$.</li>
+</ol>`,
+    solution: ""
+  },
+  {
+    id: "dinh-li-fermat-euler-wilson-2", date: "2026-12-22", cat: "vmo", topic: "so-hoc", level: "VMO",
+    title: R`Các định lí Fermat, Euler, Wilson (Phần 2): Định lí Fermat nhỏ`,
+    excerpt: R`Định lí Fermat nhỏ, dạng của ước nguyên tố, ước nguyên tố nhỏ nhất, số giả nguyên tố và số Carmichael (kèm chứng minh); 33 bài tập chia 5 dạng.`,
+    problem: R`<p><b>Quy ước.</b> Chữ $p,q,r$ khi không nói gì thêm là số nguyên tố; HTDĐĐ, HTDTG là hệ thặng dư đầy đủ, hệ thặng dư thu gọn.</p>
+<p class="ws-sub">I. Lý thuyết</p>
+<p><b>Định lí 2.1 (Fermat nhỏ).</b> Cho $p$ nguyên tố và $a\in\mathbb{Z}$. Khi đó $a^p\equiv a\pmod p$. Nếu $p\nmid a$ thì $a^{p-1}\equiv1\pmod p$.</p>
+<details><summary>Chứng minh</summary>
+<p><i>Cách 1 (hệ thặng dư).</i> Cho $p\nmid a$. Theo <a href="#bai-dinh-li-fermat-euler-wilson-1">Định lí 1.2</a>, $a,2a,\dots,(p-1)a$ là một HTDTG modulo $p$, nên
+$$a^{p-1}(p-1)!=a\cdot2a\cdots(p-1)a\equiv(p-1)!\pmod p.$$
+Giản ước $(p-1)!$ được $a^{p-1}\equiv1$. Nhân với $a$ được $a^p\equiv a$, đúng cả khi $p\mid a$.</p>
+<p><i>Cách 2 (quy nạp).</i> Với $1\le k\le p-1$ thì $p\mid\binom pk$, nên $(a+1)^p\equiv a^p+1\pmod p$. Từ $a^p\equiv a$ suy ra $(a+1)^p\equiv a+1$. Vậy khẳng định đúng với mọi $a\ge0$, do đó với mọi $a$.</p></details>
+<p><b>Hệ quả 2.2.</b> Cho $p\nmid a$.</p>
+<ol class="ws-p">
+<li><i>(Rút gọn số mũ)</i> Nếu $m\equiv n\pmod{p-1}$, $m,n\ge0$, thì $a^m\equiv a^n\pmod p$.</li>
+<li>$\operatorname{ord}_p(a)\mid p-1$.</li>
+<li>Nếu $p\mid a^n-1$ thì $p\mid a^{(n,\,p-1)}-1$.</li>
+</ol>
+<details><summary>Chứng minh</summary>
+<p>(a), (b) suy ra ngay từ $a^{p-1}\equiv1$ và <a href="#bai-dinh-li-fermat-euler-wilson-1">Định lí 1.3</a>(a); (c) là <a href="#bai-dinh-li-fermat-euler-wilson-1">Định lí 1.3</a>(b).</p></details>
+<p><b>Định lí 2.3 (Nâng lên $p^k$).</b> Nếu $a\equiv b\pmod{p^k}$, $k\ge1$, thì $a^p\equiv b^p\pmod{p^{k+1}}$. Nói riêng, nếu $a^p\equiv b^p\pmod p$ thì $a^p\equiv b^p\pmod{p^2}$.</p>
+<details><summary>Chứng minh</summary>
+<p>$a^p-b^p=(a-b)\sum_{i=0}^{p-1}a^{p-1-i}b^i$, và tổng này $\equiv pa^{p-1}\equiv0\pmod p$. Ý sau: $a\equiv a^p\equiv b^p\equiv b\pmod p$ rồi áp dụng ý đầu với $k=1$.</p></details>
+<p><b>Định lí 2.4 (Dạng của ước nguyên tố).</b></p>
+<ol class="ws-p">
+<li>Cho $q$ nguyên tố, $a\ge2$. Nếu $p\mid\frac{a^q-1}{a-1}$ thì $p\equiv1\pmod q$, hoặc $p=q$ và $a\equiv1\pmod q$.</li>
+<li>Nếu $p$ lẻ và $p\mid a^{2^n}+1$ ($n\ge0$) thì $p\equiv1\pmod{2^{n+1}}$.</li>
+</ol>
+<details><summary>Chứng minh</summary>
+<p>(a) Từ $a^q\equiv1\pmod p$, cấp của $a$ là $q$ hoặc $1$. Nếu là $q$ thì $q\mid p-1$. Nếu là $1$ thì $a\equiv1$, nên $0\equiv a^{q-1}+\dots+1\equiv q\pmod p$, tức $p=q$.</p>
+<p>(b) $a^{2^n}\equiv-1\not\equiv1$ nhưng $a^{2^{n+1}}\equiv1$, nên cấp của $a$ là ước của $2^{n+1}$ mà không là ước của $2^n$, tức bằng $2^{n+1}$. Cấp này là ước của $p-1$.</p></details>
+<p><b>Định lí 2.5 (Ước nguyên tố nhỏ nhất).</b> Cho $n > 1$ và $p$ là ước nguyên tố <i>nhỏ nhất</i> của $n$.</p>
+<ol class="ws-p">
+<li>Nếu $p\mid a^n-1$ thì $p\mid a-1$.</li>
+<li>Nếu $p\mid a^n+1$ thì $p\mid a+1$.</li>
+</ol>
+<details><summary>Chứng minh</summary>
+<p>Mọi ước nguyên tố của $p-1$ nhỏ hơn $p$ nên $(n,p-1)=1$. (a) Theo Hệ quả 2.2(c), $p\mid a^{(n,p-1)}-1=a-1$. (b) $p\mid a^{2n}-1$ và $(2n,p-1)\mid2$ nên $p\mid a^2-1$. Nếu $p\mid a-1$ thì $0\equiv a^n+1\equiv2$, tức $p=2$ và $a$ lẻ, vẫn có $p\mid a+1$.</p></details>
+<p><b>Định nghĩa 2.1 (Số giả nguyên tố, số Carmichael).</b> Hợp số $n$ gọi là <i>giả nguyên tố</i> (cơ số 2) nếu $n\mid2^n-2$. Hợp số $n$ gọi là <i>số Carmichael</i> nếu $n\mid a^n-a$ với mọi $a\in\mathbb{Z}$.</p>
+<p>Như vậy <i>mệnh đề đảo của định lí Fermat nhỏ không đúng</i>: $341=11\cdot31$ là số giả nguyên tố nhỏ nhất, $561=3\cdot11\cdot17$ là số Carmichael nhỏ nhất.</p>
+<p><b>Định lí 2.6.</b> Nếu $n=p_1p_2\cdots p_k$ ($k\ge2$, $p_i$ phân biệt) và $p_i-1\mid n-1$ với mọi $i$ thì $n$ là số Carmichael.</p>
+<details><summary>Chứng minh</summary>
+<p>Nếu $p_i\mid a$ thì $p_i\mid a^n-a$. Nếu $p_i\nmid a$ thì $a^{n-1}=(a^{p_i-1})^{\frac{n-1}{p_i-1}}\equiv1\pmod{p_i}$. Vậy $p_i\mid a^n-a$ với mọi $i$, và các $p_i$ đôi một nguyên tố cùng nhau.</p></details>
+<p class="ws-sub" style="margin-top:22px">II. Bài tập</p>
+<p>Dấu (★) chỉ bài khó.</p>
+<p class="ws-sub" style="margin-top:18px">Dạng 1. Tính số dư, chứng minh chia hết</p>
+<ol class="ws">
+<li><ol class="ws-p">
+<li>Tìm số dư của $73^{21}$ khi chia cho $11$.</li>
+<li>Chứng minh $13\mid11^{12n+6}+1$ với mọi $n\ge0$.</li>
+<li>Chứng minh $7\mid1835^{1910}+1986^{2061}$.</li>
+</ol></li>
+<li><ol class="ws-p">
+<li>Cho $p$ là số nguyên tố. Chứng minh $p\mid ab^p-ba^p$ với mọi $a,b\in\mathbb{Z}$.</li>
+<li>Cho $p\ge7$ là số nguyên tố. Chứng minh số $\underbrace{11\ldots1}_{p-1}$ chia hết cho $p$.</li>
+<li>Chứng minh $p^4\equiv1\pmod{240}$ với mọi số nguyên tố $p > 5$.</li>
+<li><i>(Bulgaria 2024)</i> Cho $p > q$ nguyên tố và $240\nmid p^4-q^4$. Tìm giá trị lớn nhất của $\frac qp$.</li>
+</ol></li>
+<li>Cho $p\ne q$ là hai số nguyên tố, $a\in\mathbb{Z}$. Chứng minh:
+<ol class="ws-p">
+<li>$pq\mid p^{q-1}+q^{p-1}-1$;</li>
+<li>$pq\mid a^{pq}-a^p-a^q+a$.</li>
+</ol></li>
+<li>Cho $p > 7$ nguyên tố. Chứng minh $42p\mid3^p-2^p-1$.</li>
+<li>Chứng minh với mọi $a\in\mathbb{Z}$:
+<ol class="ws-p">
+<li>$a^{37}\equiv a\pmod{1729}$;</li>
+<li>$a^{13}\equiv a\pmod{2730}$;</li>
+<li>$2^{15}-2^3\mid a^{15}-a^3$.</li>
+</ol></li>
+<li><ol class="ws-p">
+<li>Cho $p$ là số nguyên tố và $p\mid a-b$. Chứng minh $p^2\mid a^p-b^p$ và $p^3\mid a^{p^2}-b^{p^2}$.</li>
+<li>Chứng minh $343\mid2^{147}-1$.</li>
+</ol></li>
+<li>Cho $a_1=2$, $a_{n+1}=2^{a_n}$. Tìm số dư của $a_1+a_2+\dots+a_{254}$ khi chia cho $255$.</li>
+<li>Cho $n\geq2$ sao cho $n\mid\binom nk$ với mọi $k=1,2,\dots,n-1$. Chứng minh $n$ là số nguyên tố.</li>
+</ol>
+<p class="ws-sub" style="margin-top:18px">Dạng 2. Chọn số mũ, chứng minh tồn tại</p>
+<ol class="ws" style="counter-reset:bai 8">
+<li>Chứng minh với mọi số nguyên tố $p$, tồn tại các số nguyên $a,b > 1$ không chia hết cho $p$ sao cho $p\mid a^b+b^a$.</li>
+<li>Cho $a=2^{2019}-2$. Chứng minh $a\mid2^a-64$ và $a$ có ít nhất $4$ ước nguyên tố phân biệt.</li>
+<li>Tìm một cấp số cộng vô hạn (khác hằng) gồm các số nguyên dương mà không số hạng nào là tổng của hai lập phương.</li>
+<li><ol class="ws-p">
+<li>(★) Cho $p=3k+2$ nguyên tố và $f(x)=3x^{\frac{2p-1}3}+3x^{\frac{p+1}3}+x+1$. Chứng minh $0,\ f(0),\ f(f(0)),\dots$ ($p$ số đầu tiên) là một HTDĐĐ modulo $p$.</li>
+<li>Tìm số dư của $\displaystyle\prod_{x=1}^{37}(1+x+x^2+x^3+x^4)$ khi chia cho $37$.</li>
+</ol></li>
+</ol>
+<p class="ws-sub" style="margin-top:18px">Dạng 3. Phương trình, số chính phương, lũy thừa</p>
+<ol class="ws" style="counter-reset:bai 12">
+<li><ol class="ws-p">
+<li>Tìm số nguyên tố $p$ để $7^p+9^p+259$ là lập phương của một số nguyên.</li>
+<li>Chứng minh $2^n+3^n+5^n+6^n$ không là lập phương với mọi $n\in\mathbb{N}^*$.</li>
+</ol></li>
+<li>Tìm số nguyên tố $p$ sao cho $5^p+12^p$ là lũy thừa (số mũ lớn hơn $1$) của một số nguyên.</li>
+<li>Cho $p$ nguyên tố lẻ và đa thức $x^p+ax^2+bx+c$ (hệ số nguyên) có ba nghiệm nguyên $x_1,x_2,x_3$. Chứng minh $p\mid(a+b+c+1)(x_1-x_2)(x_2-x_3)(x_3-x_1)$.</li>
+<li>Cho $p$ nguyên tố lẻ, $A=23p+3^p-4$. Chứng minh $A$ không là số chính phương và không là tích của hai số nguyên dương liên tiếp.</li>
+<li><ol class="ws-p">
+<li>Chứng minh $8^n+47$ là hợp số với mọi $n\in\mathbb{N}^*$.</li>
+<li>Chứng minh $\frac{7^n-6^n}{6^n-1}$ không là số nguyên với mọi $n\in\mathbb{N}^*$.</li>
+</ol></li>
+<li>Cho $n$ lẻ, $n > 1$. Chứng minh phương trình $x^n+2^{n-1}=y^2$ không có nghiệm nguyên dương lẻ.</li>
+</ol>
+<p class="ws-sub" style="margin-top:18px">Dạng 4. Cấp và ước nguyên tố nhỏ nhất</p>
+<ol class="ws" style="counter-reset:bai 18">
+<li><ol class="ws-p">
+<li>Cho $n > 1$ và $n\mid a^n+1$. Chứng minh $(a+1,n) > 1$.</li>
+<li>Cho $a\in\mathbb{N}^*$ và $n\mid(a+1)^n-a^n$. Chứng minh $n=1$.</li>
+</ol></li>
+<li>(★) Tìm tất cả các cặp số nguyên dương $(m,n)$ thỏa mãn $n\mid2^{m-1}+1$ và $m\mid2^{n-1}+1$.</li>
+<li>(★) (IMO 1990) Tìm tất cả $n\in\mathbb{N}^*$ sao cho $n^2\mid2^n+1$.</li>
+<li>(★) <ol class="ws-p">
+<li>Cho $p$ nguyên tố lẻ, $q,r$ nguyên tố và $p\mid q^r+1$. Chứng minh $2r\mid p-1$ hoặc $p\mid q^2-1$.</li>
+<li>Tìm các bộ ba số nguyên tố $(p,q,r)$ thỏa mãn $p\mid q^r+1$, $q\mid r^p+1$, $r\mid p^q+1$.</li>
+</ol></li>
+<li>(★) Tìm bộ ba số nguyên lớn hơn $1$, đôi một nguyên tố cùng nhau $(a,b,c)$ thỏa mãn $b\mid2^a+1$, $c\mid2^b+1$, $a\mid2^c+1$.</li>
+<li>Cho $a$ và $p=2^4+a^4$ là các số nguyên tố, trong đó $p-1$ không có ước nguyên tố nào ngoài $2$ và $a$. Chứng minh tồn tại $n\in\mathbb{N}^*$ để $p\mid2^n+1$.</li>
+<li>Số $n\in\mathbb{N}^*$ có <i>tính chất P</i> nếu với mọi $a\in\mathbb{N}^*$, $n\mid a^n-1$ kéo theo $n^2\mid a^n-1$. Chứng minh có vô số hợp số có tính chất P.</li>
+<li><ol class="ws-p">
+<li>Chứng minh $3^k\mid2^{3^k}+1$.</li>
+<li>Cho $k > 1$. Chứng minh có vô số $n$ để $n\mid k^n+1$.</li>
+</ol></li>
+<li>(★) <ol class="ws-p">
+<li>Chứng minh có vô số $n$ sao cho $n^2\mid2^n+3^n$.</li>
+<li>Chứng minh tồn tại $n$ có đúng $2013$ ước nguyên tố phân biệt và $n\mid2^n+1$.</li>
+</ol></li>
+<li>(★) Chứng minh có vô số $n\in\mathbb{N}^*$ sao cho $n\mid3^{n+1}-2^{n+1}$.</li>
+</ol>
+<p class="ws-sub" style="margin-top:18px">Dạng 5. Số Mersenne, số Fermat, số giả nguyên tố</p>
+<ol class="ws" style="counter-reset:bai 28">
+<li>Kí hiệu $M_n=2^n-1$ (số Mersenne) và $F_n=2^{2^n}+1$ (số Fermat).
+<ol class="ws-p">
+<li>Chứng minh nếu $M_n$ nguyên tố thì $n$ nguyên tố; nếu $2^k+1$ nguyên tố ($k\geq1$) thì $k$ là lũy thừa của $2$.</li>
+<li>Chứng minh hai số Fermat khác nhau nguyên tố cùng nhau.</li>
+<li>Chứng minh $641\mid F_5$.</li>
+</ol></li>
+<li>Kí hiệu $M_n=2^n-1$, $F_n=2^{2^n}+1$; $p$ là số nguyên tố.
+<ol class="ws-p">
+<li>Cho $q$ nguyên tố lẻ, $p\mid M_q$. Chứng minh $p\equiv1\pmod{2q}$.</li>
+<li><i>(Lucas)</i> (★) Cho $n\ge2$, $p\mid F_n$. Chứng minh $p\equiv1\pmod{2^{n+2}}$.</li>
+</ol></li>
+<li>(★) Cho $p\equiv3\pmod4$ và $q=2p+1$ đều là số nguyên tố. Chứng minh $q\mid2^p-1$. Suy ra $M_{11}=2^{11}-1$, $M_{23}=2^{23}-1$ là hợp số.</li>
+<li>Kí hiệu $M_n=2^n-1$, $F_n=2^{2^n}+1$. Chứng minh:
+<ol class="ws-p">
+<li>$F_n\mid2^{F_n}-2$;</li>
+<li>$M_p\mid2^{M_p}-2$ với $p$ nguyên tố;</li>
+<li>nếu $n$ là số giả nguyên tố lẻ thì $2^n-1$ cũng là số giả nguyên tố, do đó có vô số số giả nguyên tố.</li>
+</ol></li>
+<li>Cho $6k+1$, $12k+1$, $18k+1$ đều là số nguyên tố. Chứng minh tích của chúng là số Carmichael. Nêu ví dụ với $k=1$.</li>
+</ol>`,
+    hint: R`<b>Gợi ý chung cho các bài tập</b>
+<p>LTE là <a href="#bai-bo-de-lte-ly-thuyet">bổ đề nâng lũy thừa</a>.</p>
+<ol>
+<li>Rút gọn cơ số trước, rồi rút gọn số mũ theo modulo $p-1$. (a) Đáp số: dư $7$.</li>
+<li>(a) Đặt $ab$ làm nhân tử chung. (b) Số đó bằng $\frac{10^{p-1}-1}9$. (c) $240=16\cdot3\cdot5$. (d) Theo (c) phải có $q\in\{2,3,5\}$. Đáp số $\frac57$.</li>
+<li>Xét riêng theo modulo $p$ và modulo $q$.</li>
+<li>Các số $2,3,7,p$ đôi một nguyên tố cùng nhau; modulo $7$ xét $p\equiv1,5\pmod6$.</li>
+<li>Phân tích modulo thành các lũy thừa nguyên tố: $1729=7\cdot13\cdot19$, $2730=2\cdot3\cdot5\cdot7\cdot13$, $2^{15}-2^3=8\cdot9\cdot5\cdot7\cdot13$.</li>
+<li>(a) Áp dụng Định lí 2.3 hai lần. (b) $2^3\equiv1\pmod7$ và $147=3\cdot7^2$.</li>
+<li>$2^8\equiv1\pmod{255}$, xét xem từ số hạng nào thì $8\mid a_n$. Đáp số: dư $18$.</li>
+<li>Giả sử $n$ là hợp số, lấy $p$ là một ước nguyên tố của $n$ và tính $v_p\binom np$.</li>
+<li>Với $p$ lẻ, chọn $a\equiv-1$, $b\equiv1\pmod p$ sao cho $b$ lẻ.</li>
+<li>Đưa về chứng minh $2018\mid a-6$, chú ý $1009$ là số nguyên tố. Đếm ước nguyên tố: $\frac a2=(2^{1009}-1)(2^{1009}+1)$.</li>
+<li>Tìm modulo mà lập phương có ít số dư, chẳng hạn modulo $7$.</li>
+<li>Nếu $(k,p-1)=1$ thì $x\mapsto x^k$ là song ánh trên các lớp thặng dư modulo $p$. (a) Đặt $x\equiv u^3$. (b) Với $x\not\equiv1$, thừa số bằng $\frac{x^5-1}{x-1}$. Đáp số $5$.</li>
+<li>Lập phương chỉ dư $0,\pm1$ khi chia cho $7$. (a) Đáp số $p=3$. (b) Xét $n$ theo modulo $6$.</li>
+<li>Với $p$ lẻ, xét số mũ của $17$ trong $5^p+12^p$; trường hợp $p=17$ xét riêng. Đáp số $p=2$.</li>
+<li>Dùng $x_i^p\equiv x_i$ để đưa về một tam thức bậc hai có ba nghiệm modulo $p$.</li>
+<li>$A\equiv-1\pmod p$. Dùng <a href="#bai-dinh-li-fermat-euler-wilson-3">Định lí 3.1</a> cho ý đầu và <a href="#bai-dinh-li-fermat-euler-wilson-3">Định lí 3.2</a> cho ý sau.</li>
+<li>(a) Xét $n$ theo modulo $4$, lần lượt với các ước $3$, $5$, $13$. (b) Từ $5\mid6^n-1$ suy ra $4\mid n$, rồi xét modulo $7$.</li>
+<li>Đặt $n-1=2m$ và phân tích $x^n=(y-2^m)(y+2^m)$; hai thừa số nguyên tố cùng nhau.</li>
+<li>Xét ước nguyên tố nhỏ nhất $p$ của $n$ và dùng Định lí 2.5. (b) Chuyển về lũy thừa của $c\equiv(a+1)a^{-1}\pmod p$.</li>
+<li>Khi $m,n > 1$, so sánh $v_2(m-1)$ và $v_2(n-1)$ qua cấp của $2$ theo các ước nguyên tố. Đáp số $(1,1),(1,2),(2,1)$.</li>
+<li>Ước nguyên tố nhỏ nhất của $n$ là $3$; dùng LTE để có $v_3(n)=1$, rồi xét ước nguyên tố nhỏ nhất của $\frac n3$. Đáp số $n=1$, $n=3$.</li>
+<li>(a) Xét cấp của $q$ modulo $p$. (b) Áp dụng (a) cho cả ba điều kiện, xét riêng trường hợp có một số bằng $2$. Đáp số: $(2,5,3)$ và các hoán vị vòng quanh.</li>
+<li>Xét ước nguyên tố nhỏ nhất của $abc$, chỉ ra nó bằng $3$; sau đó xét ước nguyên tố nhỏ nhất tiếp theo. Đáp số: không tồn tại.</li>
+<li>Chỉ cần chứng minh cấp của $2$ modulo $p$ là số chẵn. Xét $a\nmid15$, $a=3$, $a=5$.</li>
+<li>Thử $n=2p$ với $p$ nguyên tố lẻ và dùng Định lí 2.3.</li>
+<li>(a) Định lí 2.3 với $a=2$, $b=-1$, $p=3$. (b) Tìm $n$ dạng $p^m$ với $p$ là ước nguyên tố lẻ của $k+1$; nếu $k+1$ là lũy thừa của $2$ thì dùng ước nguyên tố lẻ của $k^2+1$.</li>
+<li>Cả hai ý dùng cách <i>nhân thêm ước nguyên tố</i>: từ $n$ đã có, chọn ước nguyên tố $p\nmid n$ của $2^n+3^n$ (hoặc $2^n+1$) rồi xét $np$. (a) Bắt đầu với $n=5$. (b) Bắt đầu với $n=9$.</li>
+<li>Thử $n=3^t-2^t$ với $t=2\cdot3^k$ và chứng minh $t\mid n+1$.</li>
+<li>(a) Chỉ ra một ước thực sự khi $n$ là hợp số, hoặc khi $k$ có ước lẻ lớn hơn $1$. (b) $F_0F_1\cdots F_{n-1}=F_n-2$. (c) $641=5\cdot2^7+1=5^4+2^4$.</li>
+<li>(a) Định lí 2.4(a). (b) Tìm $x$ với $x^2\equiv2\pmod p$ rồi dùng Định lí 2.4(b); thử $x=2^{2^{n-2}}\left(2^{2^{n-1}}-1\right)$.</li>
+<li>Cần $2^{\frac{q-1}2}\equiv1\pmod q$. Xét tích $2\cdot4\cdots(q-1)$ và thay mỗi thừa số $2i > \frac{q-1}2$ bởi $-(q-2i)$.</li>
+<li>(a) $2^{n+1}\mid F_n-1$. (b) $p\mid M_p-1$. (c) $n\mid2^n-2$ kéo theo $2^n-1\mid2^{2^n-2}-1$; bắt đầu từ $341$.</li>
+<li>Dùng Định lí 2.6. Với $k=1$: $7\cdot13\cdot19=1729$.</li>
+</ol>`,
+    solution: ""
+  },
+  {
+    id: "dinh-li-fermat-euler-wilson-3", date: "2026-12-22", cat: "vmo", topic: "so-hoc", level: "VMO",
+    title: R`Các định lí Fermat, Euler, Wilson (Phần 3): Ước nguyên tố của a² + b² và a² + ab + b²`,
+    excerpt: R`Ước nguyên tố dạng $4k+3$ của $a^2+b^2$ và dạng $3k+2$ của $a^2+ab+b^2$ (kèm chứng minh); 7 bài tập.`,
+    problem: R`<p><b>Quy ước.</b> Chữ $p,q,r$ khi không nói gì thêm là số nguyên tố.</p>
+<p class="ws-sub">I. Lý thuyết</p>
+<p><b>Định lí 3.1.</b> Cho $p$ là số nguyên tố dạng $4k+3$. Nếu $p\mid a^2+b^2$ thì $p\mid a$ và $p\mid b$.</p>
+<details><summary>Chứng minh</summary>
+<p>Giả sử $p\nmid a$, khi đó $p\nmid b$. Từ $a^2\equiv-b^2$, nâng lên lũy thừa $\frac{p-1}2=2k+1$ (lẻ) được $a^{p-1}\equiv-b^{p-1}$, tức $1\equiv-1\pmod p$, vô lí. Vậy $p\mid a$, suy ra $p\mid b$.</p></details>
+<p><b>Định lí 3.2.</b> Cho $p$ là số nguyên tố dạng $3k+2$. Nếu $p\mid a^2+ab+b^2$ thì $p\mid a$ và $p\mid b$.</p>
+<details><summary>Chứng minh</summary>
+<p>Giả sử $p\nmid a$, khi đó $p\nmid b$. Từ $a^3-b^3=(a-b)(a^2+ab+b^2)$ có $a^3\equiv b^3$, nên $a^{3k}\equiv b^{3k}$. Theo định lí Fermat $a^{3k+1}\equiv b^{3k+1}\equiv1$. Suy ra $a\equiv b$, khi đó $3a^2\equiv0$, mâu thuẫn vì $p\ne3$ và $p\nmid a$.</p></details>
+<p><b>Hệ quả 3.3.</b></p>
+<ol class="ws-p">
+<li>Mọi ước nguyên tố lẻ của $n^2+1$ có dạng $4k+1$. Mọi ước nguyên tố của $n^2+n+1$ bằng $3$ hoặc có dạng $3k+1$.</li>
+<li>Nếu $p=4k+3$ nguyên tố và $a^2+b^2 > 0$ thì $v_p(a^2+b^2)$ chẵn.</li>
+<li>Nếu $(a,b)=1$ thì mọi ước lẻ dương của $a^2+b^2$ đều $\equiv1\pmod4$. Nói riêng, $a^2+b^2$ không có ước dương nào $\equiv3\pmod4$.</li>
+</ol>
+<details><summary>Chứng minh</summary>
+<p>(a) Áp dụng hai định lí trên với $b=1$. (b) Nếu $p\mid a^2+b^2$ thì $a=pa_1$, $b=pb_1$ và $a^2+b^2=p^2(a_1^2+b_1^2)$, lặp lại. (c) Mọi ước nguyên tố lẻ đều dạng $4k+1$, nên tích của chúng cũng vậy.</p></details>
+<p><i>Nhận xét.</i> Cách dùng: một số nguyên dương $\equiv3\pmod4$ luôn có ước nguyên tố dạng $4k+3$ với <i>số mũ lẻ</i>. Vì vậy, muốn chứng minh phương trình vô nghiệm, ta biến đổi để một thừa số $\equiv3\pmod4$ trở thành ước của một tổng hai bình phương.</p>
+<p class="ws-sub" style="margin-top:22px">II. Bài tập</p>
+<p>Dấu (★) chỉ bài khó.</p>
+<p class="ws-sub" style="margin-top:18px">Dạng 1. Dùng trực tiếp</p>
+<ol class="ws">
+<li>(THPN 2018) Cho $x,y\in\mathbb{Z}$ thỏa mãn $11\mid x^4+x^2y^2+y^4$. Chứng minh $11^4\mid x^4+x^2y^2+y^4$.</li>
+<li>Cho $n > 1$, $3\nmid n$ và $n\mid a^2+a+1$ với $a\in\mathbb{N}^*$. Chứng minh $n$ có ước nguyên tố dạng $3k+1$.</li>
+<li>Cho $a,b,c\in\mathbb{N}^*$ và số nguyên tố $p$ thỏa mãn $p\mid a^2+ab+b^2$, $p\mid a^5+b^5+c^5$, $p\nmid a+b+c$. Chứng minh $p$ có dạng $6k+1$.</li>
+</ol>
+<p class="ws-sub" style="margin-top:18px">Dạng 2. Phương trình nghiệm nguyên</p>
+<ol class="ws" style="counter-reset:bai 3">
+<li>(Euler) Chứng minh phương trình $4xy-x-y=z^2$ không có nghiệm nguyên dương.</li>
+<li>(★) Tìm $k$ lớn nhất sao cho tồn tại $n > 1$ để tất cả các số $n,n^2,\dots,n^k$ đều viết được dưới dạng $1+x^2+y^2$ ($x,y\in\mathbb{N}$).</li>
+<li>(★) Cho $p=4k+3$ nguyên tố và $x,y,z,t\in\mathbb{N}^*$ thỏa mãn $x^{2p}+y^{2p}+z^{2p}=t^{2p}$. Chứng minh ít nhất một trong các số $x,y,z,t$ chia hết cho $p$.</li>
+<li>(★) Cho $y\in\mathbb{N}^*$. Chứng minh có vô số số nguyên tố $p\equiv3\pmod4$ sao cho $p\mid2^ny+1$ với một $n\in\mathbb{N}^*$ nào đó.</li>
+</ol>`,
+    hint: R`<b>Gợi ý chung cho các bài tập</b>
+<ol>
+<li>$11\equiv2\pmod3$; áp dụng Định lí 3.2 cho $x^2$ và $y^2$.</li>
+<li>Hệ quả 3.3(a).</li>
+<li>Loại lần lượt các trường hợp $p=3k+2$ (kể cả $p=2$) và $p=3$.</li>
+<li>Nhân hai vế với $4$ và đưa về $(4x-1)(4y-1)=(2z)^2+1$.</li>
+<li>Thử $n=3$. Với $k\ge6$, dùng Hệ quả 3.3(b) cho các số $n^i-1$ để tìm số dư của $n^2+n+1$ và $n^2-n+1$ modulo $4$. Đáp số $k=5$.</li>
+<li>Giả sử ước chung của bốn số bằng $1$, xét modulo $4$ rồi chuyển một số hạng để có $(y^p)^2+(z^p)^2=(t^2-x^2)T$. Chứng minh $T\equiv3\pmod4$.</li>
+<li>Đưa về $y$ lẻ. Giả sử chỉ có hữu hạn số như vậy, dùng định lí Euler chọn $n\ge2$ để $2^ny+1$ và $2y+1$ có cùng số mũ của các số nguyên tố đó, rồi so sánh modulo $4$.</li>
+</ol>`,
+    solution: ""
+  },
+  {
+    id: "dinh-li-fermat-euler-wilson-4", date: "2026-12-22", cat: "vmo", topic: "so-hoc", level: "VMO",
+    title: R`Các định lí Fermat, Euler, Wilson (Phần 4): Định lí Wilson`,
+    excerpt: R`Định lí Wilson và định lí đảo, các hệ quả, số nguyên tố dạng $4k+1$ và tổng hai bình phương (kèm chứng minh); 18 bài tập chia 3 dạng.`,
+    problem: R`<p><b>Quy ước.</b> Chữ $p,q,r$ khi không nói gì thêm là số nguyên tố; HTDĐĐ, HTDTG là hệ thặng dư đầy đủ, hệ thặng dư thu gọn.</p>
+<p class="ws-sub">I. Lý thuyết</p>
+<p><b>Định lí 4.1 (Wilson).</b> Nếu $p$ nguyên tố thì $(p-1)!\equiv-1\pmod p$.</p>
+<details><summary>Chứng minh</summary>
+<p><i>Cách 1 (ghép cặp nghịch đảo).</i> Với $p=2,3$ kiểm tra trực tiếp. Cho $p\ge5$. Mỗi $a\in\{1,\dots,p-1\}$ có đúng một nghịch đảo $a'$ trong tập này. Ta có $a=a'\iff p\mid a^2-1\iff a\in\{1,p-1\}$. Các số $2,3,\dots,p-2$ chia được thành các cặp có tích $\equiv1$. Vậy $(p-1)!\equiv1\cdot(p-1)\equiv-1$.</p>
+<p><i>Cách 2 (đa thức, dùng Fermat).</i> Đa thức $x^{p-1}-1-(x-1)(x-2)\cdots(x-p+1)$ có bậc nhỏ hơn $p-1$ nhưng có $p-1$ nghiệm $1,2,\dots,p-1$ modulo $p$, nên mọi hệ số chia hết cho $p$. Cho $x=0$ được $-1-(-1)^{p-1}(p-1)!\equiv0$, từ đó có kết quả.</p></details>
+<p><b>Định lí 4.2 (Đảo của định lí Wilson).</b> Cho $n > 1$. Nếu $n\mid(n-1)!+1$ thì $n$ nguyên tố. Hơn nữa, nếu $n\ge6$ là hợp số thì $n\mid(n-1)!$.</p>
+<details><summary>Chứng minh</summary>
+<p>Nếu $n$ là hợp số, lấy ước nguyên tố $p < n$ của $n$. Khi đó $p\mid(n-1)!$ nên $p\nmid(n-1)!+1$, mâu thuẫn.</p>
+<p>Cho $n\ge6$ là hợp số. Nếu $n=ab$ với $1 < a < b < n$ thì $a,b$ là hai thừa số khác nhau của $(n-1)!$. Nếu không, $n=p^2$ với $p\ge3$, khi đó $p$ và $2p$ là hai thừa số khác nhau của $(n-1)!$ vì $2p < p^2$.</p></details>
+<p><i>Nhận xét.</i> Khác với định lí Fermat nhỏ, định lí Wilson cho điều kiện <i>cần và đủ</i>: với $n > 1$, $n$ nguyên tố $\iff n\mid(n-1)!+1$.</p>
+<p><b>Hệ quả 4.3.</b> Cho $p$ nguyên tố.</p>
+<ol class="ws-p">
+<li>$(p-2)!\equiv1\pmod p$.</li>
+<li>$(n-1)!\,(p-n)!\equiv(-1)^n\pmod p$ với $1\le n\le p$.</li>
+<li>Nếu $p$ lẻ thì $\left(\left(\frac{p-1}2\right)!\right)^2\equiv(-1)^{\frac{p+1}2}\pmod p$.</li>
+<li>Nếu $a_1,\dots,a_{p-1}$ là một HTDTG modulo $p$ thì $a_1a_2\cdots a_{p-1}\equiv-1\pmod p$.</li>
+</ol>
+<details><summary>Chứng minh</summary>
+<p>(a) Giản ước $p-1\equiv-1$. (b) Ta có $(p-1)!=(p-n)!\cdot(p-n+1)\cdots(p-1)\equiv(p-n)!\cdot(-1)^{n-1}(n-1)!$. (c) Thay $n=\frac{p+1}2$ vào (b). (d) Tích đó đồng dư với $(p-1)!$.</p></details>
+<p><b>Định lí 4.4.</b> Cho $p$ nguyên tố lẻ. Tồn tại $x$ để $p\mid x^2+1$ khi và chỉ khi $p\equiv1\pmod4$. Khi đó có thể lấy $x=\left(\frac{p-1}2\right)!$.</p>
+<details><summary>Chứng minh</summary>
+<p>Nếu $p\equiv1\pmod4$ thì $\frac{p+1}2$ lẻ, dùng Hệ quả 4.3(c). Nếu $p\equiv3\pmod4$ thì không tồn tại do <a href="#bai-dinh-li-fermat-euler-wilson-3">Định lí 3.1</a>.</p></details>
+<p><b>Định lí 4.5 (Fermat, về tổng hai bình phương).</b> Mọi số nguyên tố $p\equiv1\pmod4$ viết được dưới dạng $p=c^2+d^2$ với $c,d\in\mathbb{N}^*$.</p>
+<details><summary>Chứng minh</summary>
+<p>Lấy $x$ với $x^2\equiv-1\pmod p$ và $K=\lfloor \sqrt p\rfloor $. Có $(K+1)^2 > p$ cặp $(u,v)$ với $0\le u,v\le K$, nên theo nguyên lí Dirichlet có hai cặp khác nhau mà $u_1+xv_1\equiv u_2+xv_2$. Đặt $c=|u_1-u_2|$, $d=|v_1-v_2|$, không cùng bằng $0$ và đều nhỏ hơn $\sqrt p$. Khi đó $c^2\equiv x^2d^2\equiv-d^2$, nên $p\mid c^2+d^2$ và $0 < c^2+d^2 < 2p$. Vậy $c^2+d^2=p$, và $c,d\neq0$ vì $p$ không chính phương.</p></details>
+<p class="ws-sub" style="margin-top:22px">II. Bài tập</p>
+<p>Dấu (★) chỉ bài khó.</p>
+<p class="ws-sub" style="margin-top:18px">Dạng 1. Tính toán với giai thừa theo modulo nguyên tố</p>
+<ol class="ws">
+<li><ol class="ws-p">
+<li>Tìm số dư của $15!$ khi chia cho $17$, của $2\cdot26!$ khi chia cho $29$.</li>
+<li>Chứng minh $18!\equiv-1\pmod{437}$.</li>
+<li>Chứng minh $31\mid4\cdot29!+5!$.</li>
+</ol></li>
+<li>Cho $p$ nguyên tố lẻ. Chứng minh:
+<ol class="ws-p">
+<li>$k!\,(p-k-1)!\equiv(-1)^{k+1}\pmod p$ với $0\le k\le p-1$;</li>
+<li>$\binom{p-1}k\equiv(-1)^k\pmod p$.</li>
+</ol></li>
+<li>Cho $p$ nguyên tố lẻ. Chứng minh:
+<ol class="ws-p">
+<li>$1^2\cdot3^2\cdots(p-2)^2\equiv2^2\cdot4^2\cdots(p-1)^2\equiv(-1)^{\frac{p+1}2}\pmod p$;</li>
+<li>nếu $p=2q+1$ thì $p\mid(q!)^2+(-1)^q$.</li>
+</ol></li>
+<li>Cho $p$ nguyên tố lẻ.
+<ol class="ws-p">
+<li>Chứng minh $(p-1)!$ chia cho $p(p-1)$ dư $p-1$.</li>
+<li>Suy ra $(p-1)!\equiv p-1\pmod{1+2+\dots+(p-1)}$.</li>
+</ol></li>
+<li>Cho $p$ nguyên tố, $n\in\mathbb{N}^*$. Chứng minh $\dfrac{(np)!}{n!\,p^n}\equiv(-1)^n\pmod p$.</li>
+<li>Tìm $n\in\mathbb{N}^*$ sao cho $n!\left(1+\frac12+\dots+\frac1n+\frac1{n!}\right)$ chia hết cho $n$.</li>
+<li><ol class="ws-p">
+<li>Chứng minh $n+1$ nguyên tố thì $n+1\mid n!+1$.</li>
+<li>Cho $n > 2$. Chứng minh $n$ nguyên tố khi và chỉ khi $(n-2)!\equiv1\pmod n$.</li>
+<li>Cho $p$ là số nguyên tố. Chứng minh $p\mid a^p+(p-1)!\,a$ với mọi $a\in\mathbb{Z}$.</li>
+</ol></li>
+<li>(Clement, số nguyên tố sinh đôi) Cho $p$ và $p+2$ đều là số nguyên tố. Chứng minh $4\bigl((p-1)!+1\bigr)+p\equiv0\pmod{p(p+2)}$.</li>
+</ol>
+<p class="ws-sub" style="margin-top:18px">Dạng 2. Hệ thặng dư và tích các phần tử</p>
+<ol class="ws" style="counter-reset:bai 8">
+<li>Cho $p$ nguyên tố lẻ và $a_1,\dots,a_p$ là một HTDĐĐ modulo $p$. Chứng minh có chỉ số $i$ để $a_i+a_1a_2\cdots a_p\equiv0\pmod{p^2}$.</li>
+<li>(Romania TST 1986) Cho $p\ge3$ nguyên tố và $\sigma$ là một hoán vị của $\{1,2,\dots,p-1\}$. Chứng minh có $i\ne j$ để $p\mid i\sigma(i)-j\sigma(j)$.</li>
+<li>Cho $p$ nguyên tố dạng $4k+1$.
+<ol class="ws-p">
+<li>Chứng minh có $n\in\mathbb{N}^*$ để $p\mid n^2+1$.</li>
+<li>Chứng minh có $n\in\mathbb{N}^*$ để $p\mid n^2+2^n$.</li>
+</ol></li>
+<li>Cho $p$ nguyên tố dạng $4k+1$. Có bao nhiêu cặp $(x,y)$, $x,y\in\{0,1,\dots,p-1\}$, thỏa mãn đồng thời $x^2+y^2\equiv4$ và $2xy\equiv5\pmod p$?</li>
+<li>(★) Cho $p$ nguyên tố lẻ. Chứng minh có duy nhất số nguyên $k$, $0\le k < p^2$, sao cho $p^2\mid k(k+1)(k+2)\cdots(k+p-3)-1$.</li>
+</ol>
+<p class="ws-sub" style="margin-top:18px">Dạng 3. Ước chung, dãy số và phương trình chứa giai thừa</p>
+<ol class="ws" style="counter-reset:bai 13">
+<li>(Irish MO 1996) Với mỗi $n\in\mathbb{N}^*$, tìm $\bigl(n!+1,\,(n+1)!\bigr)$.</li>
+<li>Cho $n > 3$ và $n+2$ là số nguyên tố. Chứng minh $n!-1$ là hợp số.</li>
+<li>Cho dãy $x_0=3$, $x_{n+1}-x_n=n(x_n-1)$ với $n\ge0$.
+<ol class="ws-p">
+<li>Chứng minh $x_n=2\cdot n!+1$.</li>
+<li>Tìm các số nguyên $k\ge2$ nguyên tố cùng nhau với mọi $x_n$.</li>
+</ol></li>
+<li>(Trại hè Hùng Vương 2019) Tìm $x,y\in\mathbb{N}^*$ thỏa mãn $y^x-1=(y-1)!$.</li>
+<li>(★) (Áo – Ba Lan 1996) Chứng minh không có $k,m\in\mathbb{N}$ thỏa mãn $k!+48=48(k+1)^m$.</li>
+</ol>`,
+    hint: R`<b>Gợi ý chung cho các bài tập</b>
+<ol>
+<li>(a) Đáp số: $1$ và $28$. (b) $437=19\cdot23$. (c) $29!\equiv1\pmod{31}$.</li>
+<li>(a) Hệ quả 4.3(b). (b) Dùng $p-i\equiv-i\pmod p$.</li>
+<li>(a) So sánh $1\cdot3\cdots(p-2)$ với $2\cdot4\cdots(p-1)$, rồi dùng định lí Wilson. (b) Hệ quả 4.3(c).</li>
+<li>(a) Xét riêng theo modulo $p$ và $p-1$. (b) $1+2+\dots+(p-1)=\frac{p(p-1)}2$.</li>
+<li>Tách các bội của $p$ ra khỏi $(np)!$; phần còn lại gồm $n$ hệ thặng dư thu gọn.</li>
+<li>Xét số hạng $\frac{n!}k$ với $k\le n-1$ và với $k=n$. Đáp số: $n=1$ hoặc $n$ nguyên tố.</li>
+<li>(b) Nhân hai vế với $n-1$ và dùng Định lí 4.2. (c) Dùng Fermat và Wilson.</li>
+<li>Xét riêng theo modulo $p$ và $p+2$; chú ý $p\equiv-2\pmod{p+2}$.</li>
+<li>Chọn $a_i$ là số chia hết cho $p$.</li>
+<li>Phản chứng: nếu không, các số $i\sigma(i)$ lập thành một hệ thặng dư thu gọn. Tính tích của chúng theo hai cách.</li>
+<li>(a) Định lí 4.4. (b) Chọn $n$ là bội của $p-1$.</li>
+<li>Đưa hệ về $(x+y)^2\equiv9$, $(x-y)^2\equiv-1\pmod p$. Đáp số: $4$ cặp.</li>
+<li>Trước hết xét modulo $p$ để có $k\equiv1\pmod p$, sau đó đặt $k=1+pt$ và khai triển theo modulo $p^2$.</li>
+<li>Ước nguyên tố của $n!+1$ đều lớn hơn $n$. Đáp số: $n+1$ nếu $n+1$ nguyên tố, ngược lại bằng $1$.</li>
+<li>Hệ quả 4.3(a).</li>
+<li>(a) $x_{n+1}-1=(n+1)(x_n-1)$. (b) Với $p$ lẻ, xét $x_{p-3}$. Đáp số: $k=2^m$, $m\ge1$.</li>
+<li>$y$ phải là số nguyên tố. Với $y\ge7$, chia hai vế cho $y-1$ rồi xét modulo $y-1$. Đáp số $(x,y)\in\{(1,2),(1,3),(2,5)\}$.</li>
+<li>$48\mid k!$ nên $k\ge6$. Xét riêng $k+1$ là hợp số và $k+1$ là số nguyên tố; trường hợp sau dẫn tới $k=46$, khi đó xét số mũ của $2$.</li>
+</ol>`,
+    solution: ""
+  },
+  {
+    id: "dinh-li-fermat-euler-wilson-5", date: "2026-12-22", cat: "vmo", topic: "so-hoc", level: "VMO",
+    title: R`Các định lí Fermat, Euler, Wilson (Phần 5): Định lí Euler`,
+    excerpt: R`Định lí Euler, nghịch đảo và căn bậc $k$ theo modulo $m$, trường hợp không nguyên tố cùng nhau, ghép hai modulo (kèm chứng minh); 21 bài tập chia 3 dạng.`,
+    problem: R`<p><b>Quy ước.</b> Chữ $p,q,r$ khi không nói gì thêm là số nguyên tố; HTDĐĐ, HTDTG là hệ thặng dư đầy đủ, hệ thặng dư thu gọn.</p>
+<p class="ws-sub">I. Lý thuyết</p>
+<p><b>Định lí 5.1 (Euler).</b> Cho $m\in\mathbb{N}^*$ và $(a,m)=1$. Khi đó $a^{\varphi(m)}\equiv1\pmod m$.</p>
+<details><summary>Chứng minh</summary>
+<p>Cho $r_1,\dots,r_{\varphi(m)}$ là một HTDTG modulo $m$. Theo <a href="#bai-dinh-li-fermat-euler-wilson-1">Định lí 1.2</a>, $ar_1,\dots,ar_{\varphi(m)}$ cũng là HTDTG. Nhân lại:
+$$a^{\varphi(m)}r_1r_2\cdots r_{\varphi(m)}\equiv r_1r_2\cdots r_{\varphi(m)}\pmod m.$$
+Giản ước tích $r_1\cdots r_{\varphi(m)}$ (nguyên tố cùng nhau với $m$) được điều phải chứng minh.</p></details>
+<p><i>Nhận xét.</i> Với $m=p$, $\varphi(p)=p-1$, ta được định lí Fermat nhỏ. Ngược lại có thể suy ra Euler từ Fermat: từ $a^{p-1}\equiv1\pmod p$, dùng <a href="#bai-dinh-li-fermat-euler-wilson-2">Định lí 2.3</a> liên tiếp được $a^{p^{k-1}(p-1)}\equiv1\pmod{p^k}$, rồi ghép các lũy thừa nguyên tố trong $m$.</p>
+<p><b>Hệ quả 5.2.</b> Cho $(a,m)=1$.</p>
+<ol class="ws-p">
+<li>$\operatorname{ord}_m(a)\mid\varphi(m)$. Nếu $k\equiv l\pmod{\varphi(m)}$, $k,l\ge0$, thì $a^k\equiv a^l\pmod m$.</li>
+<li>Nghịch đảo của $a$ là $a^{\varphi(m)-1}$. Phương trình $ax\equiv b\pmod m$ có nghiệm duy nhất $x\equiv ba^{\varphi(m)-1}$.</li>
+<li><i>(Căn bậc $k$)</i> Nếu $(k,\varphi(m))=1$ thì với mọi $N$ nguyên tố cùng nhau với $m$, tồn tại $n$ để $n^k\equiv N\pmod m$.</li>
+</ol>
+<details><summary>Chứng minh</summary>
+<p>(a) và (b) suy ra trực tiếp. (c) Chọn $e\in\mathbb{N}^*$ với $ke\equiv1\pmod{\varphi(m)}$ và lấy $n=N^e$.</p></details>
+<p><b>Định lí 5.3 (Khi $a$ không nguyên tố cùng nhau với $m$).</b> Với mọi $a,m\in\mathbb{N}^*$ và mọi $n$ đủ lớn (chỉ cần $n\ge v_p(m)$ với mọi ước nguyên tố $p$ của $m$): $a^{n+\varphi(m)}\equiv a^n\pmod m$.</p>
+<details><summary>Chứng minh</summary>
+<p>Xét từng lũy thừa $p^k$, $k=v_p(m)$. Nếu $p\mid a$ thì hai vế đều chia hết cho $p^k$ khi $n\ge k$. Nếu $p\nmid a$ thì $a^{\varphi(p^k)}\equiv1\pmod{p^k}$ và $\varphi(p^k)\mid\varphi(m)$.</p></details>
+<p><b>Định lí 5.4 (Ghép hai modulo).</b> Nếu $(a,b)=1$, $a,b\in\mathbb{N}^*$, thì $a^{\varphi(b)}+b^{\varphi(a)}\equiv1\pmod{ab}$. Tổng quát, cho $m_1,\dots,m_k$ đôi một nguyên tố cùng nhau, $M=m_1\cdots m_k$, $t_i=\frac M{m_i}$, thì
+$$t_1^{\varphi(m_1)}+t_2^{\varphi(m_2)}+\dots+t_k^{\varphi(m_k)}\equiv1\pmod M.$$</p>
+<details><summary>Chứng minh</summary>
+<p>Theo modulo $m_i$: $t_i^{\varphi(m_i)}\equiv1$, còn $m_i\mid t_j$ khi $j\ne i$. Vậy tổng $\equiv1$ theo từng $m_i$, do đó theo $M$. Với $k=2$, $m_1=b$, $m_2=a$ ta được ý đầu.</p></details>
+<p class="ws-sub" style="margin-top:22px">II. Bài tập</p>
+<p>Dấu (★) chỉ bài khó.</p>
+<p class="ws-sub" style="margin-top:18px">Dạng 1. Tính số dư, chữ số tận cùng</p>
+<ol class="ws">
+<li><ol class="ws-p">
+<li>Chứng minh $109^{345}\equiv1\pmod{14}$.</li>
+<li>Tìm số dư của $2^{100000}$ khi chia cho $77$.</li>
+<li>Chứng minh $1776^{1492!}\equiv1376\pmod{2000}$.</li>
+<li>Chứng minh $51\mid10^{32n+9}-7$.</li>
+</ol></li>
+<li>(★) Tìm hai chữ số tận cùng của $\left\lfloor \left(\sqrt{29}+\sqrt{21}\right)^{2000}\right\rfloor $.</li>
+<li><ol class="ws-p">
+<li>Chứng minh $n\mid(4-2)(4^2-2^2)\cdots(4^{n-1}-2^{n-1})$ với mọi $n\ge2$.</li>
+<li>Cho $n\in\mathbb{N}^*$ chẵn. Chứng minh $n^2-1\mid2^{n!}-1$.</li>
+</ol></li>
+<li>Cho $p$ nguyên tố, $a\in\mathbb{N}^*$, $(a,p!)=1$. Chứng minh $p!\mid a^{(p-1)!}-1$.</li>
+<li><ol class="ws-p">
+<li>Cho $4n+1$ là số nguyên tố. Chứng minh $4n+1\mid n^{2n}-1$.</li>
+<li>Cho $n > 1$ và $(a,n)=(a-1,n)=1$. Chứng minh $n\mid1+a+a^2+\dots+a^{\varphi(n)-1}$.</li>
+</ol></li>
+<li>Cho $n\ge2$. Chứng minh $n$ lẻ khi và chỉ khi $n\mid1^n+2^n+\dots+(n-1)^n$.</li>
+<li><ol class="ws-p">
+<li>Tìm hai cặp số nguyên dương $(x,y)$, $x,y < 30$, đều không chia hết cho $30$ và không nguyên tố cùng nhau với $30$, thỏa mãn $x^3+y^7\equiv1\pmod{30}$.</li>
+<li>Chỉ ra $x,y$ không nguyên tố cùng nhau với $35$ để $x^{17}+y^{19}\equiv1\pmod{35}$.</li>
+<li>Chỉ ra $x,y,z,t$ không chia hết cho $60$ để $x^4+y^4+z^4\equiv t^4\pmod{60}$.</li>
+</ol></li>
+</ol>
+<p class="ws-sub" style="margin-top:18px">Dạng 2. Chọn số mũ để chứng minh tồn tại</p>
+<ol class="ws" style="counter-reset:bai 7">
+<li><ol class="ws-p">
+<li>Cho $n$ lẻ, không chia hết cho $5$. Chứng minh $n$ có một bội gồm toàn chữ số $1$.</li>
+<li>Chứng minh mọi $n\in\mathbb{N}^*$ có một bội với tổng các chữ số đúng bằng $n$.</li>
+</ol></li>
+<li><ol class="ws-p">
+<li>Chứng minh dãy $2^n-3$ ($n\ge2$) chứa vô hạn số hạng đôi một nguyên tố cùng nhau.</li>
+<li>Cho $a > 1$. Chứng minh điều tương tự cho dãy $a^{n+1}+a^n-1$ ($n\ge1$).</li>
+</ol></li>
+<li>Cho $a,b\in\mathbb{N}^*$. Chứng minh cấp số cộng $\{ak+b:\ k=0,1,2,\dots\}$ có vô hạn số hạng có cùng tập các ước nguyên tố.</li>
+<li>Tìm các chữ số $z$ sao cho với mỗi $k\in\mathbb{N}^*$ tồn tại $n\in\mathbb{N}^*$ để $n^9$ có ít nhất $k$ chữ số tận cùng đều bằng $z$.</li>
+<li>(IMO Shortlist 2003) Tìm $k$ nhỏ nhất để có các số nguyên $x_1,\dots,x_k$ thỏa mãn $x_1^3+\dots+x_k^3=2002^{2002}$.</li>
+<li>Cho $m,n > 1$ và $(m,n-1)=(m,n)=1$. Xét dãy $n_1=mn+1$, $n_{k+1}=n\cdot n_k+1$. Chứng minh $m-1$ số hạng đầu không thể đều là số nguyên tố.</li>
+<li>(★) (USA TST 2007) Có tồn tại hay không các số nguyên dương $a,b$ sao cho $a\nmid b^n-n$ với mọi $n\in\mathbb{N}^*$?</li>
+<li>(★) Chứng minh có vô số $n\in\mathbb{N}^*$ sao cho $n\mid2^{\sigma(n)}-1$, với $\sigma(n)$ là tổng các ước dương của $n$.</li>
+</ol>
+<p class="ws-sub" style="margin-top:18px">Dạng 3. Cấp và các tính chất chia hết của phi hàm Euler</p>
+<ol class="ws" style="counter-reset:bai 15">
+<li>Cho $n > 1$. Chứng minh $n\mid\varphi(n^n-1)$ và $2n\mid\varphi(n^n+1)$.</li>
+<li>(★) Cho $n\in\mathbb{N}^*$ và $p_1,\dots,p_k$ là tất cả các ước nguyên tố của $n^n+1$. Chứng minh $n\mid(p_1-1)(p_2-1)\cdots(p_k-1)$.</li>
+<li>(Balkan Shortlist 2016) Tìm tất cả $n\in\mathbb{N}^*$ sao cho $1^{\varphi(n)}+2^{\varphi(n)}+\dots+n^{\varphi(n)}$ nguyên tố cùng nhau với $n$.</li>
+<li>Tìm tất cả $n\in\mathbb{N}^*$ sao cho:
+<ol class="ws-p">
+<li>$\varphi(n)=2p$, với $p > 3$ là số nguyên tố cho trước;</li>
+<li>$4\mid\varphi(n)$;</li>
+<li>$\varphi(n)\mid n$;</li>
+<li>$\varphi(n)$ là lũy thừa của $2$.</li>
+</ol></li>
+<li>(★) Cho $n > 1$. Chứng minh $n$ nguyên tố khi và chỉ khi $\varphi(n)\mid n-1$ và $n+1\mid\sigma(n)$.</li>
+<li>(JBMO Shortlist 2024) Tìm các cặp số nguyên tố phân biệt $(p,q)$ sao cho $q^p\mid p+p^q+p^{q^p}$.</li>
+</ol>`,
+    hint: R`<b>Gợi ý chung cho các bài tập</b>
+<ol>
+<li>Tách modulo thành các thừa số nguyên tố cùng nhau. (b) Đáp số $23$. (c) $2000=16\cdot125$. (d) $51=3\cdot17$.</li>
+<li>Đặt $\alpha=(\sqrt{29}+\sqrt{21})^2$, $\beta=(\sqrt{29}-\sqrt{21})^2$ và lập hệ thức truy hồi cho $u_k=\alpha^k+\beta^k$. Đáp số $51$.</li>
+<li>(a) Viết $n=2^km$ với $m$ lẻ, chú ý thừa số ứng với $i=\varphi(m)$. (b) $\varphi(n\pm1)\le n$.</li>
+<li>Xét từng lũy thừa nguyên tố $q^e$ trong $p!$ và chứng minh $\varphi(q^e)\mid(p-1)!$.</li>
+<li>(a) Đặt $p=4n+1$, dùng $4n\equiv-1\pmod p$. (b) Nhân tổng với $a-1$.</li>
+<li>$n$ lẻ: ghép $i^n+(n-i)^n$. $n$ chẵn: viết $n=2^km$ với $m$ lẻ và xét modulo $2^k$.</li>
+<li>Tách modulo thành $ab$ với $(a,b)=1$, chọn $x\equiv1\pmod a$, $x\equiv0\pmod b$ và $y$ ngược lại (xem Định lí 5.4).</li>
+<li>(a) Xét $10^{\varphi(9n)}-1$. (b) Lấy tổng của $n$ lũy thừa phân biệt của $10$ cùng dư $1$ theo phần nguyên tố cùng nhau với $10$ của $n$, rồi nhân với một lũy thừa của $10$.</li>
+<li>Giả sử đã có $k$ số hạng với tích $M$; chọn $n$ là bội đủ lớn của $\varphi(M)$.</li>
+<li>Đặt $d=(a,b)$, $a=da_1$, $b=db_1$ và xét các lũy thừa của $a_1+b_1$ theo modulo $a_1$.</li>
+<li>Với $z\in\{1,3,7,9\}$ dùng Hệ quả 5.2(c); các chữ số khác xét số mũ của $2$ và $5$. Đáp số $z\in\{0,1,3,7,9\}$.</li>
+<li>Xét modulo $9$, và chú ý $2002=10^3+10^3+1+1$. Đáp số $k=4$.</li>
+<li>Tìm công thức của $n_k$. Lấy $p$ là một ước nguyên tố của $m$ và xét $n_{p-1}$.</li>
+<li>Đáp số: không. Quy nạp mạnh theo $a$ rằng có vô hạn $n$ để $a\mid b^n-n$, dùng $\varphi(a) < a$ và Định lí 5.3.</li>
+<li>Thử $n=2^{2^k}-1$, viết thành tích các số Fermat rồi chứng minh $2^k\mid\sigma(n)$.</li>
+<li>Tìm cấp của $n$ theo modulo $n^n-1$ và $n^n+1$, rồi dùng Hệ quả 5.2(a).</li>
+<li>Chứng minh cho từng lũy thừa nguyên tố $q^s$ trong $n$. Với $q=2$ dùng <a href="#bai-dinh-li-fermat-euler-wilson-2">Định lí 2.4</a>(b); với $q$ lẻ, đặt $x=n^{n/q^s}$ và tìm ước nguyên tố của $\frac{x^{q^j}+1}{x^{q^{j-1}}+1}$, $j=1,\dots,s$.</li>
+<li>Với mỗi ước nguyên tố $p$ của $n$, tính tổng theo modulo $p$. Đáp số: các $n$ không có ước chính phương lớn hơn $1$.</li>
+<li>Dùng công thức $\varphi(n)$ theo phân tích nguyên tố. Đáp số: (a) $n\in\{2p+1,4p+2\}$ nếu $2p+1$ nguyên tố, ngược lại không có. (b) Mọi $n$ trừ $1,2,4,q^a,2q^a$ với $q\equiv3\pmod4$ nguyên tố. (c) $n=1$, $n=2^a$, $n=2^a3^b$ ($a,b\ge1$). (d) $n=2^aq_1\cdots q_k$ với $q_i$ là các số nguyên tố Fermat phân biệt, $a,k\ge0$.</li>
+<li>Chiều ngược: chỉ ra $n$ không có ước chính phương lớn hơn $1$ và lẻ (nếu $n\ne2$). Nếu $n$ có $k\ge2$ ước nguyên tố, chứng minh $\sigma(n)\ge2^{k-1}(n+1)$ rồi đánh giá $\frac{\sigma(n)}n$.</li>
+<li>Xét modulo $q$ để có $q=3$, rồi dùng định lí Euler theo modulo $3^p$. Đáp số $(2,3)$.</li>
+</ol>`,
+    solution: ""
+  },
+  {
+    id: "dinh-li-fermat-euler-wilson-6", date: "2026-12-22", cat: "vmo", topic: "so-hoc", level: "VMO",
+    title: R`Các định lí Fermat, Euler, Wilson (Phần 6): Thương Fermat (nâng cao)`,
+    excerpt: R`Thương Fermat $\frac{a^{p-1}-1}{p}$ và các đồng dư theo modulo $p^2$ (kèm chứng minh); 5 bài tập.`,
+    problem: R`<p><b>Quy ước.</b> Chữ $p,q,r$ khi không nói gì thêm là số nguyên tố; HTDĐĐ, HTDTG là hệ thặng dư đầy đủ, hệ thặng dư thu gọn.</p>
+<p class="ws-sub">I. Lý thuyết</p>
+<p>Trong mục này $p$ là số nguyên tố lẻ. Kí hiệu $\frac1i$ là nghịch đảo của $i$ modulo $p$. Vì $i\mapsto\frac1i$ là hoán vị của HTDTG nên $\sum_{i=1}^{p-1}\frac1i\equiv0\pmod p$.</p>
+<p><b>Định nghĩa 6.1.</b> Cho $p\nmid a$. Số nguyên $q_p(a)=\dfrac{a^{p-1}-1}p$ gọi là <i>thương Fermat</i> của $a$. (Tổng quát, với $(a,m)=1$, đặt $q_m(a)=\frac{a^{\varphi(m)}-1}m$.)</p>
+<p><b>Định lí 6.1.</b> Cho $p\nmid ab$, $k\in\mathbb{Z}$. Khi đó theo modulo $p$:</p>
+<ol class="ws-p">
+<li>$q_p(ab)\equiv q_p(a)+q_p(b)$;</li>
+<li>$q_p(a+kp)\equiv q_p(a)-\dfrac ka$.</li>
+</ol>
+<details><summary>Chứng minh</summary>
+<p>(a) $(ab)^{p-1}-1=(a^{p-1}-1)(b^{p-1}-1)+(a^{p-1}-1)+(b^{p-1}-1)$ và số hạng đầu chia hết cho $p^2$. (b) $(a+kp)^{p-1}\equiv a^{p-1}+(p-1)kp\,a^{p-2}\pmod{p^2}$, và $(p-1)k\,a^{p-2}\equiv-\frac ka\pmod p$.</p></details>
+<p><b>Định lí 6.2.</b> Với $1\le i\le p-1$: $\dfrac1p\dbinom pi\equiv\dfrac{(-1)^{i-1}}i\pmod p$.</p>
+<details><summary>Chứng minh</summary>
+<p>$\frac1p\binom pi=\frac1i\binom{p-1}{i-1}$ và $\binom{p-1}{i-1}\equiv(-1)^{i-1}\pmod p$.</p></details>
+<p><b>Định lí 6.3.</b> Theo modulo $p$:</p>
+<ol class="ws-p">
+<li>$\dfrac{a^p-a}p\equiv\displaystyle\sum_{i=1}^{p-1}\frac1i\left\lfloor \frac{ia}p\right\rfloor $ với $a\in\mathbb{N}^*$, $p\nmid a$;</li>
+<li>$\dfrac{2^p-2}p\equiv\displaystyle\sum_{i=1}^{p-1}\frac{(-1)^{i-1}}i\equiv-\sum_{i=1}^{\frac{p-1}2}\frac1i$;</li>
+<li>$\dfrac{2^{p-1}-1}p\equiv-\dfrac13\displaystyle\sum_{0 < i < \frac p4}\frac1i$ và $\dfrac{3^p-3}p\equiv-2\displaystyle\sum_{0 < i < \frac p3}\frac1i$ (với $p > 3$).</li>
+</ol>
+<details><summary>Chứng minh</summary>
+<p>(a) Viết $ia=p\left\lfloor \frac{ia}p\right\rfloor +r_i$. Khi $i$ chạy qua $1,\dots,p-1$ thì $r_i$ cũng vậy. Nhân lại, theo modulo $p^2$:
+$$a^{p-1}(p-1)!=\prod_{i=1}^{p-1}\left(r_i+p\left\lfloor \tfrac{ia}p\right\rfloor \right)\equiv(p-1)!\left(1+p\sum_{i=1}^{p-1}\frac1{r_i}\left\lfloor \tfrac{ia}p\right\rfloor \right).$$
+Vì $r_i\equiv ia$ nên $q_p(a)\equiv\sum\frac1{ia}\left\lfloor \frac{ia}p\right\rfloor $, nhân với $a$.</p>
+<p>(b) Đồng dư đầu: $2^p-2=\sum_{i=1}^{p-1}\binom pi$ và Định lí 6.2. Đồng dư sau: tổng đan dấu bằng $\sum_{i=1}^{p-1}\frac1i-2\sum_{j=1}^{(p-1)/2}\frac1{2j}$.</p>
+<p>(c) Đặt $A=\sum_{0 < i < p/4}\frac1i$, $B=\sum_{p/4 < i < p/2}\frac1i$. Thay $i$ bởi $p-i$, tổng các nghịch đảo trên $\left(\frac p2,\frac{3p}4\right)$ và $\left(\frac{3p}4,p\right)$ lần lượt là $-B$ và $-A$. Áp dụng (a) với $a=4$:
+$$4q_p(4)\equiv B+2(-B)+3(-A)=-B-3A.$$
+Mà $4q_p(4)\equiv8q_p(2)$, còn theo (b) thì $2q_p(2)\equiv-A-B$. Trừ vế: $6q_p(2)\equiv-2A$, suy ra công thức đầu. Công thức sau: áp dụng (a) với $a=3$, tổng nghịch đảo trên khoảng giữa $\left(\frac p3,\frac{2p}3\right)$ bằng $0$ do đối xứng, trên khoảng cuối nhân hệ số $2$.</p></details>
+<p class="ws-sub" style="margin-top:22px">II. Bài tập</p>
+<p>Dấu (★) chỉ bài khó.</p>
+<ol class="ws">
+<li>Cho $p$ nguyên tố lẻ. Chứng minh $p^2\mid2(2+p)^{p-1}-2^p+p$.</li>
+<li>Cho $p$ nguyên tố lẻ. Chứng minh $\displaystyle\frac{2^p-2}p\equiv-\sum_{i=1}^{p-1}\frac{2^i}i\pmod p$.</li>
+<li>(Putnam 1996) Cho $p > 3$ nguyên tố. Chứng minh $\displaystyle\sum_{0 < i < \frac{2p}3}\binom pi\equiv0\pmod{p^2}$.</li>
+<li>(★) (ELMO 2009) Cho $p > 3$ nguyên tố, $a\in\mathbb{Z}$ với $p\mid a^3-1$, $p\nmid a-1$. Chứng minh $\displaystyle a-\frac{a^2}2+\frac{a^3}3-\dots-\frac{a^{p-1}}{p-1}\equiv0\pmod p$.</li>
+<li>(★) (ELMO Shortlist 2011) Cho $p > 3$ nguyên tố. Chứng minh $\displaystyle\sum_{i=0}^{\frac{p-1}2}\binom pi3^i\equiv2^p-1\pmod{p^2}$.</li>
+</ol>`,
+    hint: R`<b>Gợi ý chung cho các bài tập</b>
+<ol>
+<li>Định lí 6.1(b) với $a=2$, $k=1$.</li>
+<li>Khai triển $-1=(1-2)^p$ và dùng Định lí 6.2.</li>
+<li>Dùng Định lí 6.2 để đưa về tổng các nghịch đảo, rồi dùng tính đối xứng $i\leftrightarrow p-i$.</li>
+<li>Vế trái $\equiv\frac{(1+a)^p-1-a^p}p$. Có thể thay $a$ bởi $a^p$ để có $a^3\equiv1\pmod{p^2}$.</li>
+<li>Đặt $s=\sqrt{-3}$ và đưa tổng về $\frac{2-(1-s)^p-(1+s)^p}p$; biểu diễn $1\pm s$ qua căn bậc ba của đơn vị.</li>
+</ol>`,
+    solution: ""
+  },
+  {
     id: "diem-humpty-dumpty-1", date: "2026-12-11", cat: "vmo", topic: "hinh-hoc", level: "VMO", puzzle: false,
     tex: "tai-lieu/diem-humpty-dumpty.tex",
     title: R`Điểm Humpty – Dumpty (Phần 1): Định nghĩa và tính chất`,
@@ -662,6 +1228,14 @@ const ROADMAPS = {
         { title: "Bổ đề nâng lũy thừa (LTE)", lessons: [
           { title: "Bổ đề nâng lũy thừa (LTE) — Lý thuyết", desc: R`Định nghĩa $v_p$, các dạng LTE kèm chứng minh, 4 bài mẫu có lời giải và 33 bài thử thách.`, post: "bo-de-lte-ly-thuyet" },
           { title: "Bổ đề nâng lũy thừa (LTE) — Bài tập", desc: R`19 bài: ước lượng số mũ, phương trình nghiệm nguyên, gọi ước nguyên tố và đánh giá.`, post: "bo-de-lte" }
+        ] },
+        { title: "Các định lí Fermat, Euler, Wilson", lessons: [
+          { title: R`Phần 1: Kiến thức chuẩn bị`, desc: R`Quy tắc giản ước và nghịch đảo, hệ thặng dư, cấp của một số theo modulo $m$, ước chung của $a^m-1$ và $a^n-1$ (kèm chứng minh); 2 bài tập.`, post: "dinh-li-fermat-euler-wilson-1" },
+          { title: R`Phần 2: Định lí Fermat nhỏ`, desc: R`Định lí Fermat nhỏ, dạng của ước nguyên tố, ước nguyên tố nhỏ nhất, số giả nguyên tố và số Carmichael (kèm chứng minh); 33 bài tập chia 5 dạng.`, post: "dinh-li-fermat-euler-wilson-2" },
+          { title: R`Phần 3: Ước nguyên tố của a² + b² và a² + ab + b²`, desc: R`Ước nguyên tố dạng $4k+3$ của $a^2+b^2$ và dạng $3k+2$ của $a^2+ab+b^2$ (kèm chứng minh); 7 bài tập.`, post: "dinh-li-fermat-euler-wilson-3" },
+          { title: R`Phần 4: Định lí Wilson`, desc: R`Định lí Wilson và định lí đảo, các hệ quả, số nguyên tố dạng $4k+1$ và tổng hai bình phương (kèm chứng minh); 18 bài tập chia 3 dạng.`, post: "dinh-li-fermat-euler-wilson-4" },
+          { title: R`Phần 5: Định lí Euler`, desc: R`Định lí Euler, nghịch đảo và căn bậc $k$ theo modulo $m$, trường hợp không nguyên tố cùng nhau, ghép hai modulo (kèm chứng minh); 21 bài tập chia 3 dạng.`, post: "dinh-li-fermat-euler-wilson-5" },
+          { title: R`Phần 6: Thương Fermat (nâng cao)`, desc: R`Thương Fermat $\frac{a^{p-1}-1}{p}$ và các đồng dư theo modulo $p^2$ (kèm chứng minh); 5 bài tập.`, post: "dinh-li-fermat-euler-wilson-6" }
         ] }
       ] },
       { name: "Hình học", modules: [
